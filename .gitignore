@@ -1,0 +1,29 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+.vercel/
+
+# Secrets — ne jamais commiter
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# Éditeurs / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

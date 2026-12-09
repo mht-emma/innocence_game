@@ -1,0 +1,75 @@
+# Sécurité et confidentialité — INNOCENCE
+
+## 1. Modèle de menace
+
+| Menace | Exemple | Protection |
+|---|---|---|
+| Triche d'un joueur | Modifier son score ou ses jokers depuis la console | Aucune écriture directe ; toutes les règles sont appliquées dans les RPC serveur |
+| Intrusion dans une salle | Deviner un code, lire les données d'une autre salle | RLS : lecture réservée aux membres ; codes aléatoires ; limitation des tentatives de `join_room` |
+| Usurpation | Agir à la place d'un autre joueur | Toute RPC déduit le joueur de `auth.uid()`, jamais d'un paramètre |
+| Lecture anticipée des cartes | Lire la banque `cards` ou les tours futurs | `cards` illisible par les clients ; `turns.card_text` rempli seulement au démarrage du tour |
+| Fichiers malveillants dans le chat | SVG avec script, fichier exécutable déguisé | Liste blanche de types MIME, vérification de la signature binaire, taille limitée, pas de SVG, bucket privé, URL signées à durée courte |
+| Injection (XSS) | Pseudo ou message contenant du HTML | Rendu React (échappement), aucun `dangerouslySetInnerHTML`, nettoyage côté serveur, CSP |
+| Spam du chat | Flot de messages | Limite de débit par joueur (ex. 5 messages / 5 s), longueur ≤ 500 caractères |
+| Fuite de secrets | Clé `service_role` dans le dépôt | `.gitignore`, aucune clé secrète côté client, analyse des secrets sur GitHub |
+
+## 2. Row Level Security (principes)
+
+RLS est **activée sur toutes les tables**.
+
+| Table | SELECT | INSERT / UPDATE / DELETE (client) |
+|---|---|---|
+| rooms | Membres de la salle | ❌ (RPC uniquement) |
+| players | Membres de la salle | ❌ |
+| turns | Membres de la salle, tours déjà démarrés uniquement | ❌ |
+| turn_results, level_validations, player_badges, challenge_votes | Membres de la salle | ❌ |
+| chat_messages | Membres de la salle | ❌ (RPC `send_message`) |
+| cards | ❌ | ❌ |
+
+Fonction utilitaire : `private.is_room_member(room_id)`, qui teste l'existence d'une ligne `players` où `user_id = auth.uid()`, avec un statut autre que `kicked` et `left`.
+
+Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms entièrement qualifiés, pour éviter le détournement du chemin de recherche.
+
+## 3. Storage (chat)
+
+- Bucket **privé** `chat-media`, chemins `{room_id}/{uuid}.{ext}`.
+- Upload via URL signée, délivrée par `request_upload` après vérification : membre de la salle, type autorisé, taille.
+- Types autorisés 💡 : `image/jpeg`, `image/png`, `image/webp`, `image/gif`. Taille maximale : 5 Mo. 💡 Redimensionnement et suppression des métadonnées EXIF (localisation) **côté client avant l'envoi**.
+- Lecture : URL signées à courte durée (ex. 1 h), réservées aux membres de la salle.
+- Suppression de tous les fichiers de la salle lors de la purge.
+
+## 4. GIF
+
+- Recherche via une fonction Edge qui garde la clé d'API côté serveur et applique le filtre de contenu du fournisseur.
+- `send_message` n'accepte que des URL du domaine du fournisseur (liste blanche).
+
+## 5. Confidentialité et conservation (D-S1)
+
+**Ce qui n'est jamais stocké :** les réponses, le contenu des défis réalisés, l'adresse IP en base, l'email, la localisation.
+
+**Ce qui est stocké temporairement :** voir le cahier des charges §4.
+
+| Événement | Purge proposée |
+|---|---|
+| L'hôte ferme la salle | Immédiate (salle, joueurs, tours, chat, fichiers) |
+| Salle inactive (aucune activité) | Après **2 h** |
+| Partie terminée, pas de nouvelle partie | Après **1 h** |
+| Utilisateurs anonymes Supabase sans salle | Purge hebdomadaire |
+
+Note : les journaux techniques de Supabase et de Vercel (requêtes, erreurs) sont conservés par ces services selon leurs propres règles. Ils ne contiennent aucune réponse, puisque les réponses ne transitent jamais par l'application.
+
+## 6. Âge et consentement (D-P1)
+
+💡 Une confirmation 18+ est requise avant d'entrer dans une salle. Une option permet de limiter la partie au niveau 3. Le droit de refus est rappelé à l'écran avant les niveaux 4 et 5.
+
+## 7. En-têtes et configuration Vercel (Phase 8)
+
+- `Content-Security-Policy` stricte (scripts du domaine uniquement ; connexions vers `*.supabase.co` et le fournisseur de GIF).
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimale.
+- `X-Frame-Options: DENY` (pas d'intégration dans une iframe).
+
+## 8. Gestion des secrets
+
+- `.env.local` est ignoré par Git ; `.env.example` ne contient que des noms de variables.
+- Les secrets sont stockés dans Vercel (variables d'environnement) et dans Supabase (secrets des fonctions Edge).
+- Ne jamais demander ni coller de mot de passe ou de clé secrète dans une conversation ou un fichier Markdown.

@@ -1,0 +1,65 @@
+# Plan de test — INNOCENCE
+
+## 1. Stratégie
+
+| Niveau | Outil | Cible |
+|---|---|---|
+| Règles serveur (SQL) | **pgTAP** sur une base Supabase locale | Chaque RPC : cas nominal, refus d'autorisation, idempotence, concurrence |
+| Logique client | **Vitest** | Calcul du chronomètre, mapping d'état, validation Zod |
+| Composants | Vitest + Testing Library | Rendu des états (prêt, déconnecté, joker…) |
+| Bout en bout multijoueur | **Playwright** avec 2 à 4 contextes de navigateur simultanés | Parcours complets, déconnexions simulées |
+| Visuel / responsive | Playwright (captures iPhone SE, iPhone 15, Pixel 7, iPad, desktop 1440 px) | Pas de débordement, cibles ≥ 44 px |
+| Sécurité | Tests pgTAP « attaquant » + appels directs à l'API REST avec une clé anonyme | Aucune écriture hors RPC, aucune lecture hors salle |
+| Manuel | Sessions réelles sur téléphones | Ressenti, latence, audio, iOS Safari |
+
+**Règle :** une tâche n'est « Terminée » dans `PLAN.md` que si ses tests passent et que le résultat est noté dans la section « Tests effectués ».
+
+## 2. Scénarios obligatoires (Phase 7)
+
+| ID | Scénario | Résultat attendu |
+|---|---|---|
+| T-01 | Partie complète à 2 joueurs | 50 tours, désignations équilibrées (écart ≤ 1), écran final correct |
+| T-02 | Partie complète à 3 joueurs | Idem |
+| T-03 | Partie complète à 4 joueurs | Idem ; 5e joueur refusé (« salle pleine ») |
+| T-04 | Déconnexion de moins de 2 min | Statut « déconnecté » visible ; retour à l'identique (score, jokers, tour) |
+| T-05 | Déconnexion de plus de 2 min | Statut « absent » ; plus désigné ; ne bloque pas la fin de niveau |
+| T-06 | Fermeture du navigateur, puis réouverture du lien | Reprise de la place (même identité anonyme) |
+| T-07 | L'hôte quitte | Transfert au joueur connecté présent depuis le plus longtemps |
+| T-08 | L'hôte est déconnecté | Transfert selon D-G9 |
+| T-09 | Expulsion | Le joueur expulsé est sorti et ne peut plus rejoindre |
+| T-10 | Expiration du chronomètre | 0 point, joker non consommé, passage automatique — même si tous les clients sont fermés (`pg_cron`) |
+| T-11 | Utilisation des jokers | Décrément visible par tous en < 1 s ; 3e joker impossible |
+| T-12 | Refus sans joker | 0 point, aucune pénalité, aucun impact sur « Sans faute » |
+| T-13 | Déblocage de niveau | Impossible tant qu'un joueur connecté n'a pas validé |
+| T-14 | Cartes surprises | 1–2 par niveau, total toujours 10 tours, effets et points corrects |
+| T-15 | Égalité finale | Départage lancé ; égalité persistante = rang partagé |
+| T-16 | Badges | Critères respectés, unicité par partie, ex æquo tous récompensés, bonus ajoutés |
+| T-17 | Fin de partie | Classement, scores et badges cohérents avec l'historique |
+| T-18 | Rejouer | Remise à zéro complète, aucune carte répétée (dans la limite de la banque) |
+| T-19 | Sécurité : modifier `players.score` via l'API | Refusé |
+| T-20 | Sécurité : lire une salle dont on n'est pas membre | Aucune ligne renvoyée |
+| T-21 | Sécurité : lire `cards` / les tours futurs | Refusé / champs vides |
+| T-22 | Sécurité : agir à la place d'un autre joueur | Refusé |
+| T-23 | Chat : image de 10 Mo, SVG, fichier .exe renommé | Refusés |
+| T-24 | Chat : XSS dans un message ou un pseudo | Affiché comme texte brut |
+| T-25 | Concurrence : 4 joueurs valident à la même milliseconde | État cohérent, aucun point en double |
+| T-26 | Double clic sur « Valider » | Un seul enregistrement |
+| T-27 | Mobile / desktop | Tous les écrans utilisables sur les appareils de la matrice |
+| T-28 | Préférences animations / sons désactivées | Respectées ; `prefers-reduced-motion` respecté |
+| T-29 | Purge | Salle fermée = données et fichiers supprimés ; salle inactive purgée selon D-S1 |
+| T-30 | Confidentialité | Revue du schéma : aucune colonne ne peut contenir une réponse |
+
+## 3. Matrice d'appareils
+
+| Appareil | Navigateur |
+|---|---|
+| iPhone (iOS récent) | Safari |
+| Android milieu de gamme | Chrome |
+| Ordinateur | Chrome, Firefox, Safari |
+| Tablette | Safari / Chrome |
+
+## 4. Journal des tests effectués
+
+| Date | Phase | Tests | Résultat |
+|---|---|---|---|
+| 2026-12-09 | 0–1 | Revue de cohérence de la documentation (croisement règles / schéma / sécurité) | ✅ Aucune incohérence interne ; contradictions du mandat listées dans DECISIONS.md |
