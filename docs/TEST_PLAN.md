@@ -73,3 +73,7 @@
 | 2026-12-10 | 1.14 | Tirage : 2 000 parties aléatoires (niveau max 3/4/5, surprises oui/non, parties courtes et complètes) + 3 parties consécutives | ✅ Toujours 10 cartes par niveau, 3 défis, 1–2 surprises jamais en 1re position ni consécutives, aucun doublon ; 0 répétition sur 3 parties |
 | 2026-12-10 | 3.10 | PWA (Chromium) : service worker activé et contrôlant la page, manifeste valide, 3 icônes servies, rechargement hors connexion | ✅ La coque s'affiche hors connexion |
 | 2026-12-10 | 3 | Partie complète sur la vraie banque (carte surprise, refus, joker, défis à 60 s) | ✅ Aucune erreur console |
+| 2026-12-10 | 3.11–3.15 | Navigation : barre du bas sur les 4 écrans, absente en salle ; bouton retour en salle → confirmation sans sortie ; « Quitter » → accueil ; règles dans le menu | ✅ Aucune erreur console |
+| 2026-12-10 | 3.13 | Sons : moteur instrumenté (comptage des oscillateurs créés) pendant une partie | ✅ 19 sons déclenchés sur un tour, aucun plantage. ⚠ Le rendu à l'oreille reste à juger par le PO sur téléphone |
+| 2026-12-10 | 1.11 | Banque 360 cartes : validateur + 2 000 tirages + 6 parties consécutives | ✅ 0 répétition sur 6 parties |
+| 2026-12-10 | 3.14 | Mémoire des cartes vues après une partie courte | ✅ 15 identifiants enregistrés, rien d'autre |

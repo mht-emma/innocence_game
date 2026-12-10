@@ -36,15 +36,16 @@ innocence_game/
 │   │   └── base.css              Reset, coque « table de nuit » + lueur du niveau, mise en page des écrans
 │   ├── lib/
 │   │   ├── router.tsx            Mini-routeur (navigate, useLocation, matchPath, Link)
-│   │   ├── storage.ts            Préférences et profil local (localStorage protégé)
+│   │   ├── storage.ts            Préférences, profil local, cartes déjà vues (localStorage protégé)
 │   │   ├── levels.ts             Les 5 niveaux : nom, couleur, réplique d'intro
 │   │   ├── deck.ts               Banque de cartes + tirage d'une partie (règles §2)
 │   │   ├── install.ts            Installation PWA (invite Android, consigne iPhone)
+│   │   ├── sound.ts              Sons synthétisés (Web Audio) + vibrations
 │   │   └── color.ts              Utilitaires de couleur pour l'ombrage des illustrations
 │   ├── components/
 │   │   ├── mascot/               Mascotte Innocence (SVG, 7 expressions) + animations CSS
 │   │   ├── avatars/              Catalogue des 12 avatars + composant de rendu
-│   │   └── ui/                   Button, champs, Segmented, Toggle, Sheet, GameCard, TimerRing,
+│   │   └── ui/                   Button, champs, Segmented, Toggle, Sheet, GameCard, TimerRing, Nav (barre du bas, menu de partie),
 │   │                             JokerTokens, PlayerChip, MascotSays + ui.css
 │   └── features/
 │       ├── home/                 E1 Accueil
@@ -52,7 +53,8 @@ innocence_game/
 │       ├── lobby/                E5–E6 Salle : écran unique à états (lobby → partie → fin)
 │       ├── game/                 E7–E12 Intro de niveau, tour, fin de niveau + moteur de DÉMO provisoire
 │       ├── results/              E14 Écran final (podium, scores, badges, rejouer)
-│       ├── settings/             E16 Préférences (sons, animations, installer l'application)
+│       ├── rules/                Comment jouer (écran /regles + contenu réutilisé dans le menu)
+│       ├── settings/             Réglages (écran /reglages + panneau réutilisé dans le menu)
 │       ├── design/               Référence vivante du design system (route /design)
 │       └── screens.css           Styles des écrans
 └── docs/                         Spécifications (voir README) ; CARTES.md = relecture des cartes (généré)

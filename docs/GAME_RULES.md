@@ -44,6 +44,8 @@
 
 Valider le tour reste une action séparée : écrire une réponse ne valide pas automatiquement.
 
+✅ **Savoir que c'est son tour** : la mascotte fait un clin d'œil et annonce « À toi de jouer », ton avatar est mis en valeur, les boutons d'action n'apparaissent que chez toi, un son spécial retentit et le téléphone vibre (Android). Sur une carte collective, tout le monde reçoit le signal.
+
 ## 4. Formats de question
 
 | Format | Qui est concerné | Qui valide | Points (✅ barème) |
@@ -154,4 +156,4 @@ Valider le tour reste une action séparée : écrire une réponse ne valide pas 
 
 ## 14. Rejouer
 
-- ✅ Mêmes joueurs, cartes renouvelées (💡 aucune carte déjà vue dans la session de salle tant que la banque le permet), ordre aléatoire, remise à zéro des scores, des jokers, des niveaux et des badges.
+- ✅ Mêmes joueurs, cartes renouvelées : aucune carte déjà vue par le groupe tant que la banque le permet (D-C4 : banque de 360 cartes et mémoire des cartes vues sur chaque appareil), ordre aléatoire, remise à zéro des scores, des jokers, des niveaux et des badges.

@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import { LuCheck, LuHand, LuFlaskConical } from 'react-icons/lu';
 import { Mascot, type MascotExpression } from '../../components/mascot/Mascot';
 import { Button } from '../../components/ui/Button';
+import { GameMenu } from '../../components/ui/Nav';
+import { navigate } from '../../lib/router';
+import { play, vibrate } from '../../lib/sound';
 import { GameCard, JokerTokens, MascotSays, PlayerChip, TimerRing } from '../../components/ui/GameBits';
 import type { Level } from '../../lib/levels';
 import { FORMAT_LABEL, useCountdown, type useDemoGame } from './demoEngine';
@@ -19,16 +22,26 @@ export function GameView({ state, dispatch, level }: { state: Game['state']; dis
   return <Turn state={state} dispatch={dispatch} level={level} />;
 }
 
+const quit = () => navigate('/');
+
 function LevelIntro({ level, onGo }: { level: Level; onGo: () => void }) {
   const go = useRef(onGo);
   go.current = onGo;
   useEffect(() => {
-    const t = setTimeout(() => go.current(), 4200);
-    return () => clearTimeout(t);
+    play('level');
+    const laugh = level.id >= 3 ? setTimeout(() => play('giggle'), 1300) : undefined;
+    const t = setTimeout(() => go.current(), 4600);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(laugh);
+    };
   }, [level.id]);
   const expression: MascotExpression = level.id >= 4 ? 'laugh' : level.id === 3 ? 'wink' : 'malice';
   return (
     <main className="screen level-intro" key={level.id}>
+      <div className="topbar topbar--end">
+        <GameMenu onQuit={quit} />
+      </div>
       <div className="level-intro__stage">
         <p className="level-intro__step tabular">Niveau {level.id} sur 5</p>
         <h1 className="level-intro__name">{level.name}</h1>
@@ -45,6 +58,35 @@ function LevelIntro({ level, onGo }: { level: Level; onGo: () => void }) {
 function Turn({ state, dispatch, level }: { state: Game['state']; dispatch: Game['dispatch']; level: Level }) {
   const t = state.turn;
   const remaining = useCountdown(t?.endsAt ?? null, () => dispatch({ type: 'timeout' }));
+  const you0 = state.players.find((p) => p.isYou);
+  const turnKey = t ? `${t.card.id}-${t.targetId}` : '';
+  const mineNow = !!t && !!you0 && (t.targetId ? t.targetId === you0.id : true);
+
+  // Sons : révélation de la carte, puis signal « à toi » (son + vibration)
+  useEffect(() => {
+    if (!turnKey) return;
+    play('reveal');
+    const id = mineNow ? setTimeout(() => {
+      play('yourTurn');
+      vibrate([70, 50, 110]);
+    }, 450) : undefined;
+    return () => clearTimeout(id);
+  }, [turnKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Tic-tac des 5 dernières secondes
+  const lastTick = useRef<number | null>(null);
+  const sec = Math.ceil(remaining);
+  useEffect(() => {
+    if (!t?.endsAt || sec > 5 || sec <= 0 || lastTick.current === sec) return;
+    lastTick.current = sec;
+    play('tick');
+  }, [sec, t?.endsAt]);
+
+  // Sons des résultats d'action (points, joker, refus, temps écoulé)
+  useEffect(() => {
+    if (state.flash?.sfx) play(state.flash.sfx);
+  }, [state.flash?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!t) return null;
 
   const you = state.players.find((p) => p.isYou)!;
@@ -69,7 +111,8 @@ function Turn({ state, dispatch, level }: { state: Game['state']; dispatch: Game
   return (
     <main className="screen turn">
       <header className="turn__head">
-        <div>
+        <GameMenu onQuit={quit} />
+        <div className="turn__title">
           <p className="turn__level">{level.name}</p>
           <p className="turn__count muted tabular">
             Carte {pos} sur {levelCards.length}
@@ -133,12 +176,16 @@ function Turn({ state, dispatch, level }: { state: Game['state']; dispatch: Game
 }
 
 function LevelEnd({ state, dispatch }: { state: Game['state']; dispatch: Game['dispatch'] }) {
+  useEffect(() => play('levelEnd'), []);
   const you = state.players.find((p) => p.isYou)!;
   const ranked = [...state.players].sort((a, b) => b.score - a.score);
   const youReady = state.levelReady.includes(you.id);
   return (
     <main className="screen level-end">
-      <h1 className="page-title">Niveau terminé</h1>
+      <div className="topbar">
+        <h1 className="page-title">Niveau terminé</h1>
+        <GameMenu onQuit={quit} />
+      </div>
       <MascotSays expression="laugh">La température monte. Tout le monde suit ?</MascotSays>
       <ol className="level-end__ranking">
         {ranked.map((p) => (

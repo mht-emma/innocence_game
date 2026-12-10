@@ -78,7 +78,9 @@ Note : les journaux techniques de Supabase et de Vercel (requêtes, erreurs) son
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimale.
 - `X-Frame-Options: DENY` (pas d'intégration dans une iframe).
 
-## 9. PWA
+## 9. PWA et stockage local
+
+- Le stockage local du navigateur contient uniquement : préférences (sons, vibrations, animations), profil (pseudo, avatar, mode invité ou compte) et **identifiants des cartes déjà vues** (ex. `L3-Q-007`, 1 000 au maximum). Aucune réponse, aucun score, aucun nom d'autre joueur.
 
 - Le service worker ne met en cache que les fichiers de l'application (même origine) : jamais les requêtes Supabase, jamais de données de partie.
 - Navigation « réseau d'abord » : la version en ligne est toujours prioritaire ; le cache ne sert qu'à démarrer plus vite et en cas de coupure.

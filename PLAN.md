@@ -19,7 +19,7 @@
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le PO relit les cartes (`docs/CARTES.md`, ou en jouant la démo) et signale les identifiants à modifier. Ensuite : **Phase 4** (Supabase, multijoueur réel).
+**Prochaine action :** le PO teste la navigation et les sons sur téléphone, et relit les cartes (`docs/CARTES.md`). Ensuite : **Phase 4** (Supabase, multijoueur réel).
 
 ---
 
@@ -45,7 +45,7 @@
 | 1.8 | Plan de test | ✅ | `TEST_PLAN.md` |
 | 1.9 | Organisation des fichiers | ✅ | `FICHIERS.md`, `.gitignore`, `.env.example` |
 | 1.10 | Charte éditoriale du contenu (D-C2) | ✅ | Principes dans DECISIONS D-C2 |
-| 1.11 | Banque de cartes v1 (D-C1) | ✅ | 180 cartes + 6 départages, `supabase/seed/cards/` ; validateur `npm run cards:check` (exécuté à chaque build) |
+| 1.11 | Banque de cartes (D-C1, D-C4) | ✅ | **360 cartes** + 6 départages (6 parties sans répétition), `supabase/seed/cards/` ; validateur `npm run cards:check` (exécuté à chaque build) |
 | 1.13 | Relecture de la banque par le PO | ⬜ | `docs/CARTES.md` ; la démo pioche dans la vraie banque |
 | 1.14 | Algorithme de tirage d'une partie | ✅ | `src/lib/deck.ts` (spécification exécutable, portée en SQL en Phase 5) ; 2 000 tirages aléatoires testés |
 | 1.12 | Intégrer les arbitrages du PO dans tous les documents | ✅ | 2026-12-09 |
@@ -76,6 +76,11 @@
 | 3.8 | Moteur de démo local (provisoire) | ✅ | `features/game/demoEngine.ts`, supprimé en Phase 5 |
 | 3.9 | Mise en page desktop enrichie (chat en colonne) | ⬜ | Avec le chat, Phase 6 |
 | 3.10 | PWA : manifest, icônes, service worker, bouton d'installation (D-P11) | ✅ | Testé : service worker actif, icônes servies, démarrage hors connexion de la coque |
+| 3.11 | Navigation (D-P12) : barre du bas, menu de partie, retour Android intercepté | ✅ | Testé : le retour ouvre la confirmation, « Quitter » ramène à l'accueil |
+| 3.12 | Écran « Comment jouer » + page Réglages | ✅ | Aussi accessibles depuis le menu de partie |
+| 3.13 | Sons d'interface et vibration (D-A5, avancé depuis la Phase 6) | ✅ | Synthétisés (aucun fichier) ; à écouter sur téléphone par le PO |
+| 3.14 | Mémoire des cartes vues (D-C4) | ✅ | Identifiants seulement, stockage local |
+| 3.15 | Rythme réaliste de la démo | ✅ | Joueurs simulés : 5 à 9 s pour répondre |
 
 ## Phase 4 — Backend et multijoueur
 | # | Tâche | Statut | Dépend de |
@@ -115,8 +120,8 @@
 | 6.2 | Images (Storage, validation) | ⬜ | 6.1 |
 | 6.3 | GIF (fonction Edge proxy) | ⬜ | D-T4 |
 | 6.4 | Notifications de nouveaux messages | ⬜ | 6.1 |
-| 6.5 | Préférences sons / animations | ⬜ | — |
-| 6.6 | Sons et animations de la mascotte | ⬜ | 2.9 |
+| 6.5 | Préférences sons / animations | ✅ | Fait en Phase 3 |
+| 6.6 | Rire de la mascotte en vraie voix | ⬜ | Remplace la version synthétique provisoire (D-A5) |
 | 6.7 | Gestion des erreurs (E17) | ⬜ | — |
 | 6.8 | Purge planifiée | ⬜ | D-S1 |
 

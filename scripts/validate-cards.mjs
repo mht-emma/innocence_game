@@ -4,9 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 const DIR = new URL('../supabase/seed/cards/', import.meta.url);
 const EFFECTS = ['vote', 'flash', 'gift_joker', 'together', 'swap', 'double'];
 const FORMATS = ['individual', 'collective', 'nomination'];
-// Stock minimal pour 3 parties sans répétition (D-C1) : par partie et par niveau,
+// Stock minimal pour 6 parties sans répétition (D-C1, étendu le 2026-12-10) : par partie et par niveau,
 // 7 questions (dont 1 à 2 remplacées par des surprises), 3 défis, jusqu'à 2 surprises.
-const MIN = { question: 21, challenge: 9, surprise: 6 };
+const MIN = { question: 42, challenge: 18, surprise: 12 };
 
 const errors = [];
 const ids = new Set();

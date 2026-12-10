@@ -14,6 +14,8 @@ import { useEffect, useReducer, useRef, useState } from 'react';
  */
 
 import { BANK, buildGameDeck, type Card, type Format } from '../../lib/deck';
+import type { SoundName } from '../../lib/sound';
+import { rememberSeen, seenCards } from '../../lib/storage';
 
 export type DemoCard = Card;
 
@@ -59,6 +61,7 @@ export interface Flash {
   key: number;
   text: string;
   tone: 'good' | 'neutral';
+  sfx?: SoundName;
 }
 
 export interface DemoState {
@@ -176,17 +179,17 @@ function reducer(state: DemoState, action: Action): DemoState {
               ...state,
               players: players.map((p) => (p.id === next ? { ...p, designations: p.designations + 1 } : p)),
               turn: { ...t, targetId: next, passedFromId: player.id, acted: {}, endsAt: t.totalSeconds ? Date.now() + t.totalSeconds * 1000 : null },
-              flash: { key: Date.now(), text: `${player.nickname} joue un joker. La carte passe à ${nextName}.`, tone: 'neutral' },
+              flash: { key: Date.now(), text: `${player.nickname} joue un joker. La carte passe à ${nextName}.`, tone: 'neutral', sfx: 'joker' },
             };
           }
         }
-        flash = { key: Date.now(), text: `${player.nickname} joue un joker.`, tone: 'neutral' };
+        flash = { key: Date.now(), text: `${player.nickname} joue un joker.`, tone: 'neutral', sfx: 'joker' };
       } else if (action.outcome === 'success') {
         const gift = t.card.effect?.type === 'gift_joker';
         players = players.map((p) => (p.id === player.id ? { ...p, score: p.score + t.card.points, jokers: gift ? Math.min(2, p.jokers + 1) : p.jokers } : p));
-        flash = { key: Date.now(), text: `+${t.card.points} pour ${player.nickname}${gift && player.jokers < 2 ? ', et un joker récupéré' : ''}`, tone: 'good' };
+        flash = { key: Date.now(), text: `+${t.card.points} pour ${player.nickname}${gift && player.jokers < 2 ? ', et un joker récupéré' : ''}`, tone: 'good', sfx: 'points' };
       } else {
-        flash = { key: Date.now(), text: `${player.nickname} passe son tour. Aucun souci.`, tone: 'neutral' };
+        flash = { key: Date.now(), text: `${player.nickname} passe son tour. Aucun souci.`, tone: 'neutral', sfx: 'pass' };
       }
       const acted = { ...t.acted, [player.id]: action.outcome };
       return { ...state, players, turn: { ...t, acted }, flash };
@@ -198,7 +201,7 @@ function reducer(state: DemoState, action: Action): DemoState {
       concerned(state).forEach((id) => {
         if (!acted[id]) acted[id] = 'timeout';
       });
-      return { ...state, turn: { ...t, acted, endsAt: null }, flash: { key: Date.now(), text: 'Temps écoulé. 0 point, jokers conservés.', tone: 'neutral' } };
+      return { ...state, turn: { ...t, acted, endsAt: null }, flash: { key: Date.now(), text: 'Temps écoulé. 0 point, jokers conservés.', tone: 'neutral', sfx: 'timeout' } };
     }
     case 'nextTurn': {
       const next = state.cardIndex + 1;
@@ -242,8 +245,13 @@ export function useDemoGame(you: { nickname: string; avatarId: string }) {
     turn: null,
     levelReady: [],
     flash: null,
-    seen: [],
+    // Cartes déjà vues sur cet appareil : piochées en dernier
+    seen: seenCards.get().ids,
   }));
+
+  useEffect(() => {
+    if (state.phase === 'intro' && state.cardIndex === 0) rememberSeen(state.deck.map((c) => c.id));
+  }, [state.phase, state.cardIndex, state.deck]);
 
   // Lobby : les amis simulés arrivent puis se déclarent prêts
   useEffect(() => {
@@ -266,12 +274,12 @@ export function useDemoGame(you: { nickname: string; avatarId: string }) {
     const ids = turn.targetId ? [turn.targetId] : state.players.filter((p) => p.status === 'connected').map((p) => p.id);
     const pending = ids.filter((id) => !turn.acted[id]);
     if (pending.length === 0) {
-      const t = setTimeout(() => dispatch({ type: 'nextTurn' }), 1500);
+      const t = setTimeout(() => dispatch({ type: 'nextTurn' }), 2600);
       return () => clearTimeout(t);
     }
     const timers = pending
       .filter((id) => id.startsWith('bot-'))
-      .map((id, i) => setTimeout(() => dispatch({ type: 'act', playerId: id, outcome: Math.random() < 0.85 ? 'success' : turn.card.personal ? 'refusal' : 'success' }), 1800 + i * 700));
+      .map((id, i) => setTimeout(() => dispatch({ type: 'act', playerId: id, outcome: Math.random() < 0.85 ? 'success' : turn.card.personal ? 'refusal' : 'success' }), 5000 + Math.random() * 4000 + i * 1200));
     return () => timers.forEach(clearTimeout);
   }, [state.phase, turn, state.players]);
 
@@ -279,7 +287,7 @@ export function useDemoGame(you: { nickname: string; avatarId: string }) {
   useEffect(() => {
     if (state.phase !== 'levelEnd') return;
     const bots = state.players.filter((p) => !p.isYou && p.status === 'connected' && !state.levelReady.includes(p.id));
-    const timers = bots.map((b, i) => setTimeout(() => dispatch({ type: 'levelReady', playerId: b.id }), 900 + i * 600));
+    const timers = bots.map((b, i) => setTimeout(() => dispatch({ type: 'levelReady', playerId: b.id }), 1600 + i * 900));
     return () => timers.forEach(clearTimeout);
   }, [state.phase, state.levelReady, state.players]);
 

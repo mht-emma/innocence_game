@@ -11,7 +11,7 @@ Une mascotte malicieuse, maître du jeu, guide les joueurs à travers 5 niveaux 
 
 | Élément | État |
 |---|---|
-| Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (frontend en mode démo, PWA) · banque de 186 cartes |
+| Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (frontend en mode démo, PWA, navigation, sons) · banque de 366 cartes |
 | À valider par le PO | Banque de cartes (`docs/CARTES.md`) |
 | Prochaine phase | Phase 4 : backend Supabase et multijoueur réel |
 | Dépôt GitHub `innocence_game` | Créé, vide avant ce premier commit |
@@ -75,6 +75,8 @@ L'application tourne **sans serveur** : la salle se remplit de trois joueurs sim
 | `/rejoindre` | Saisie d'un code de salle |
 | `/profil` | Âge, invité ou compte, pseudo, avatar |
 | `/salle/CODE` | Salle d'attente → partie → écran final |
+| `/regles` | Comment jouer |
+| `/reglages` | Réglages (sons, vibrations, animations, installation) |
 | `/design` | Référence du design system (couleurs, typo, mascotte, avatars, composants) |
 
 ### Déploiement Vercel

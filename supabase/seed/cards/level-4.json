@@ -192,6 +192,195 @@
    "text": "Désigne le joueur avec qui tu partirais en voyage demain, et dis pourquoi."
   },
   {
+   "id": "L4-Q-022",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est la chose la plus égoïste que tu aies faite récemment ?"
+  },
+  {
+   "id": "L4-Q-023",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel jugement as-tu porté sur quelqu’un et regrettes-tu aujourd’hui ?"
+  },
+  {
+   "id": "L4-Q-024",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà trahi un secret ? Raconte, sans nom."
+  },
+  {
+   "id": "L4-Q-025",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce que tu n’oses pas dire à tes parents ?"
+  },
+  {
+   "id": "L4-Q-026",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Sur quoi as-tu changé d’avis récemment, et qu’est-ce qui t’a fait changer ?"
+  },
+  {
+   "id": "L4-Q-027",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle erreur refais-tu sans cesse ?"
+  },
+  {
+   "id": "L4-Q-028",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est ta conviction la plus tranchée sur l’amitié ?"
+  },
+  {
+   "id": "L4-Q-029",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà disparu sans prévenir d’une conversation ou d’une relation ? Pourquoi ?"
+  },
+  {
+   "id": "L4-Q-030",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce qui te met mal à l’aise chez toi-même ?"
+  },
+  {
+   "id": "L4-Q-031",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quand t’es-tu senti vraiment seul pour la dernière fois ?"
+  },
+  {
+   "id": "L4-Q-032",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle rumeur flatteuse aimerais-tu voir circuler sur toi ?"
+  },
+  {
+   "id": "L4-Q-033",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce que tu regrettes de ne pas avoir dit à quelqu’un ?"
+  },
+  {
+   "id": "L4-Q-034",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quelle est votre pire habitude en couple ou en amitié ?"
+  },
+  {
+   "id": "L4-Q-035",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quelle croyance de jeunesse avez-vous abandonnée ?"
+  },
+  {
+   "id": "L4-Q-036",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : qu’est-ce qui vous inquiète le plus pour l’avenir ?"
+  },
+  {
+   "id": "L4-Q-037",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quel reproche vous fait-on le plus souvent ?"
+  },
+  {
+   "id": "L4-Q-038",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quelle règle de politesse trouvez-vous absurde ?"
+  },
+  {
+   "id": "L4-Q-039",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus diplomate, et explique pourquoi."
+  },
+  {
+   "id": "L4-Q-040",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui assume le mieux ses opinions."
+  },
+  {
+   "id": "L4-Q-041",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur à qui tu demanderais un avis honnête sur ton look."
+  },
+  {
+   "id": "L4-Q-042",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible de tout plaquer pour partir à l’autre bout du monde."
+  },
+  {
    "id": "L4-D-001",
    "level": 4,
    "kind": "challenge",
@@ -273,6 +462,87 @@
    "text": "Rejoue ta propre réaction quand tu reçois un message d’une personne qui te plaît."
   },
   {
+   "id": "L4-D-010",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre le dernier message reçu de ta famille, ou résume-le."
+  },
+  {
+   "id": "L4-D-011",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Défends pendant trente secondes une opinion que tu ne partages pas du tout."
+  },
+  {
+   "id": "L4-D-012",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Raconte ton plus gros fou rire au mauvais moment."
+  },
+  {
+   "id": "L4-D-013",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Résume ta pire habitude en trois mots, puis explique-la."
+  },
+  {
+   "id": "L4-D-014",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Accepte une question de chaque joueur, et réponds sans détour."
+  },
+  {
+   "id": "L4-D-015",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre ton temps d’écran de la semaine et commente-le."
+  },
+  {
+   "id": "L4-D-016",
+   "level": 4,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": true,
+   "points": 3,
+   "text": "Tout le monde : confiez chacun un petit plaisir dont vous avez un peu honte."
+  },
+  {
+   "id": "L4-D-017",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Raconte la dernière fois que tu as été pris la main dans le sac."
+  },
+  {
+   "id": "L4-D-018",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Fais un compliment sincère au joueur avec qui tu es le plus souvent en désaccord."
+  },
+  {
    "id": "L4-S-001",
    "level": 4,
    "kind": "surprise",
@@ -341,6 +611,79 @@
    "personal": false,
    "points": 2,
    "text": "Double ou rien… sans rien : relève ta prochaine carte et tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  },
+  {
+   "id": "L4-S-007",
+   "level": 4,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui garderait le moins bien un secret ce soir ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L4-S-008",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Vérité éclair : ta dernière grosse colère, en dix secondes.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L4-S-009",
+   "level": 4,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tous ensemble : révélez votre plus grand défaut en un mot. Si tout le monde joue le jeu, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L4-S-010",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose au joueur de ton choix la question qu’il redoute. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L4-S-011",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : la franchise paie. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L4-S-012",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : réussis ta prochaine carte et tes points seront doublés.",
    "effect": {
     "type": "double"
    }

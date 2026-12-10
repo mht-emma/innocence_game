@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { LuArrowLeft } from 'react-icons/lu';
-import { Button, IconButton } from '../../components/ui/Button';
+import { Button } from '../../components/ui/Button';
 import { TextField } from '../../components/ui/Controls';
 import { MascotSays } from '../../components/ui/GameBits';
 import { navigate } from '../../lib/router';
@@ -33,12 +32,7 @@ export function JoinScreen() {
   };
 
   return (
-    <main className="screen">
-      <div className="topbar">
-        <IconButton label="Retour" onClick={() => navigate('/')}>
-          <LuArrowLeft />
-        </IconButton>
-      </div>
+    <main className="screen screen--nav">
       <form
         className="stack join"
         onSubmit={(e) => {

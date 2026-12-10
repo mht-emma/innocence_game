@@ -42,6 +42,7 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-P8 | 🟢 | Paramètres de l'hôte : chronomètre (15/30/45/60/90 s ou désactivé), niveau maximal (3/4/5), cartes surprises oui/non. |
 | D-P9 | 🟢 | Français en V1 ; textes centralisés pour une traduction future. |
 | D-P10 | 🟢 (2026-12-10) | **Réponses à distance : A + B + C.** (A) réponse orale, en présentiel ou par un appel à côté (WhatsApp, etc.) ; (B) **réponse écrite éphémère** facultative : le joueur concerné tape sa réponse, elle s'affiche en direct sur la carte de tous les joueurs et disparaît au tour suivant, **sans jamais être enregistrée** (diffusion temps réel uniquement) ; (C) chat de salle (Phase 6). Pas d'appel vocal ou vidéo intégré en V1. |
+| D-P12 | 🟢 (2026-12-10) | **Navigation** : barre en bas sur les écrans hors partie (Accueil, Rejoindre, Comment jouer, Réglages) ; dans une salle, pas de barre (pour éviter les sorties accidentelles) mais un **menu toujours visible** (Reprendre, Comment jouer, Réglages, Quitter avec confirmation). Le bouton retour d'Android ou du navigateur ouvre la confirmation au lieu de quitter. |
 | D-P11 | 🟢 (2026-12-10) | **PWA** : application installable sur l'écran d'accueil (manifest, icônes, service worker). Pas de mode hors ligne pour le jeu, qui demande une connexion. |
 
 ### 2.2 Règles du jeu
@@ -68,6 +69,7 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-C1 | 🟢 | Claude rédige la banque v1 (~180 cartes, 3 parties sans répétition) ; le PO relit et valide. |
 | D-C2 | 🟢 | Charte : jamais humiliant, jamais d'atteinte à un tiers absent, pas de contenu sexuel explicite, toute carte personnelle ou intime refusable. |
 | D-C3 | 🟢 | Cartes en JSON versionnés dans `supabase/seed/cards/`, importées par script. |
+| D-C4 | 🟢 (2026-12-10) | **Contre la lassitude** : banque portée à **360 cartes** (6 parties sans répétition) et **mémoire des cartes déjà vues** sur chaque appareil (identifiants seulement) : le tirage pioche d'abord les cartes jamais vues, même dans une nouvelle salle. En Phase 5, chaque joueur transmet ses identifiants vus au démarrage, et le serveur privilégie les cartes jamais vues par le groupe. Idée pour plus tard : cartes personnalisées par l'hôte, valables le temps d'une partie. |
 
 ### 2.4 Technique
 | ID | Statut | Décision retenue |
@@ -94,7 +96,7 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-A2 | 🟢 | Palette : voir DESIGN_SYSTEM §2. |
 | D-A3 | 🟢 | Typographies : **Gelasio** (titres, serif éditoriale) + **DM Sans** (interface), auto-hébergées, licence OFL. |
 | D-A4 | 🟢 | 12 avatars : créatures originales du même univers que la mascotte (pas d'humains, ce qui évite les stéréotypes et donne une identité de marque cohérente). |
-| D-A5 | 🟡 | Sons, Phase 6 : sons d'interface générés dans le navigateur (Web Audio) ; rire « Héhéhé… » enregistré par une vraie voix (PO, proche ou comédien), 3 ou 4 variantes. Source de la voix à confirmer. |
+| D-A5 | 🟢 partiel (2026-12-10) | **Sons avancés en Phase 3** : sons d'interface synthétisés (Web Audio, aucun fichier) pour la révélation, ton tour, les points, le joker, le refus, le tic-tac, le temps écoulé, le niveau, le badge, la victoire, l'arrivée d'un joueur ; vibration à ton tour (Android). Rire « Héhéhé… » **provisoire synthétique**, à remplacer par une vraie voix (source à confirmer). |
 
 ---
 
@@ -109,3 +111,4 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | 2026-12-09 | D-T6 à D-T9 | Choix techniques signalés | Lead Developer |
 | 2026-12-10 | D-P10, D-P11 | Réponses à distance A + B + C ; PWA | Product Owner |
 | 2026-12-10 | Ordre | Banque de cartes avant la Phase 4 | Product Owner |
+| 2026-12-10 | D-P12, D-C4, D-A5 | Navigation, banque 360 + mémoire des cartes vues, sons avancés | Product Owner → Lead Developer |

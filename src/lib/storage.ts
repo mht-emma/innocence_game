@@ -36,7 +36,20 @@ export function useStore<T extends object>(store: ReturnType<typeof createStore<
 }
 
 /** Préférences de l'appareil (F-29). */
-export const prefs = createStore('innocence.prefs', { sound: true, motion: true });
+export const prefs = createStore('innocence.prefs', { sound: true, motion: true, haptics: true });
+
+/**
+ * Cartes déjà jouées sur cet appareil (identifiants uniquement, jamais de réponse).
+ * Permet de piocher d'abord des cartes jamais vues, même dans une nouvelle salle.
+ */
+export const seenCards = createStore('innocence.seen', { ids: [] as string[] });
+
+export function rememberSeen(ids: string[]) {
+  const set = new Set(seenCards.get().ids);
+  ids.forEach((id) => set.add(id));
+  // Plafond : au-delà, on oublie les plus anciennes
+  seenCards.set({ ids: [...set].slice(-1000) });
+}
 
 /** Profil local : pseudo, avatar, mode d'identité choisi (D-T2). Aucune réponse de jeu n'est stockée. */
 export const profile = createStore('innocence.profile', {

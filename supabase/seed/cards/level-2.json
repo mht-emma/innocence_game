@@ -192,6 +192,195 @@
    "text": "Désigne le joueur qui garde le mieux les secrets."
   },
   {
+   "id": "L2-Q-022",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est le secret de famille le plus drôle que tu puisses raconter ?"
+  },
+  {
+   "id": "L2-Q-023",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle est la chose la plus enfantine que tu fais encore ?"
+  },
+  {
+   "id": "L2-Q-024",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Combien de notifications non lues as-tu en ce moment, et pourquoi ?"
+  },
+  {
+   "id": "L2-Q-025",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est ta plus grande manie quand tu es stressé ?"
+  },
+  {
+   "id": "L2-Q-026",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quand as-tu menti pour la dernière fois pour éviter une soirée ?"
+  },
+  {
+   "id": "L2-Q-027",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel est ton rituel avant de dormir ?"
+  },
+  {
+   "id": "L2-Q-028",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Sur quel sujet as-tu passé des heures sur internet récemment ?"
+  },
+  {
+   "id": "L2-Q-029",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle chose fais-tu différemment de tout le monde ?"
+  },
+  {
+   "id": "L2-Q-030",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle est la plus grosse bêtise que tu aies faite enfant ?"
+  },
+  {
+   "id": "L2-Q-031",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel trait de caractère as-tu hérité de tes parents, malgré toi ?"
+  },
+  {
+   "id": "L2-Q-032",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Qu’est-ce qui te fait perdre patience en moins de dix secondes ?"
+  },
+  {
+   "id": "L2-Q-033",
+   "level": 2,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est ton moyen infaillible pour te remonter le moral ?"
+  },
+  {
+   "id": "L2-Q-034",
+   "level": 2,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel objet traînez-vous partout sans raison ?"
+  },
+  {
+   "id": "L2-Q-035",
+   "level": 2,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : de quel achat récent êtes-vous le plus fier ?"
+  },
+  {
+   "id": "L2-Q-036",
+   "level": 2,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quelle est votre astuce de vie la plus utile ?"
+  },
+  {
+   "id": "L2-Q-037",
+   "level": 2,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : qui appelez-vous en premier quand il vous arrive quelque chose ?"
+  },
+  {
+   "id": "L2-Q-038",
+   "level": 2,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : de quoi avez-vous eu un peu honte la semaine dernière ?"
+  },
+  {
+   "id": "L2-Q-039",
+   "level": 2,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus têtu, et donne un exemple."
+  },
+  {
+   "id": "L2-Q-040",
+   "level": 2,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui a le plus d’applications inutiles sur son téléphone."
+  },
+  {
+   "id": "L2-Q-041",
+   "level": 2,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur à qui tu confierais ton plus gros secret."
+  },
+  {
+   "id": "L2-Q-042",
+   "level": 2,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible d’enchaîner une série entière en une nuit."
+  },
+  {
    "id": "L2-D-001",
    "level": 2,
    "kind": "challenge",
@@ -273,6 +462,87 @@
    "text": "Fais une critique gastronomique très sérieuse de ton dernier repas."
   },
   {
+   "id": "L2-D-010",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre l’application la plus étrange de ton téléphone, ou décris-la."
+  },
+  {
+   "id": "L2-D-011",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Fais l’inventaire de ce que tu as dans tes poches ou ton sac en ce moment."
+  },
+  {
+   "id": "L2-D-012",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Raconte une anecdote de ton enfance en moins de trente secondes."
+  },
+  {
+   "id": "L2-D-013",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Imite ta propre voix au réveil."
+  },
+  {
+   "id": "L2-D-014",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre ton fond d’écran et raconte son histoire."
+  },
+  {
+   "id": "L2-D-015",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Lis tes trois dernières recherches de musique ou de vidéos, ou résume-les."
+  },
+  {
+   "id": "L2-D-016",
+   "level": 2,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Tout le monde : donnez chacun votre humeur du jour sur 10, et expliquez pourquoi."
+  },
+  {
+   "id": "L2-D-017",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Explique un sujet que tu maîtrises en trente secondes, comme un professeur passionné."
+  },
+  {
+   "id": "L2-D-018",
+   "level": 2,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Raconte ta dernière dispute pour un détail ridicule, façon tragédie grecque."
+  },
+  {
    "id": "L2-S-001",
    "level": 2,
    "kind": "surprise",
@@ -341,6 +611,79 @@
    "personal": false,
    "points": 2,
    "text": "Double ou rien… sans rien : relève ta prochaine carte et tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  },
+  {
+   "id": "L2-S-007",
+   "level": 2,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui est le plus susceptible de répondre à un message trois jours plus tard ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L2-S-008",
+   "level": 2,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Vérité éclair : ton plus vieux souvenir, en dix secondes.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L2-S-009",
+   "level": 2,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tous ensemble : montrez chacun votre émoji le plus utilisé. Si tout le monde joue le jeu, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L2-S-010",
+   "level": 2,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose au joueur de ton choix la question que tu meurs d’envie de lui poser. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L2-S-011",
+   "level": 2,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : ta curiosité plaît à la mascotte. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L2-S-012",
+   "level": 2,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : réussis ta prochaine carte et tes points seront doublés.",
    "effect": {
     "type": "double"
    }

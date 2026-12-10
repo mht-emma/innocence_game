@@ -9,7 +9,12 @@
 | `/` | Accueil |
 | `/r/:code` | Lien d'invitation : rejoindre directement la salle |
 | `/room/:code` | Salle d'attente, puis partie, puis écran final (un seul écran à états, piloté par `rooms.status`) |
+| `/regles` | Comment jouer |
+| `/reglages` | Réglages (sons, vibrations, animations, installation) |
+| `/design` | Référence du design system |
 | `*` | Page 404 avec la mascotte |
+
+**Navigation (D-P12)** : barre en bas sur `/`, `/rejoindre`, `/regles`, `/reglages`. Dans une salle : bouton menu en haut (Reprendre, Comment jouer, Réglages, Quitter avec confirmation) ; le bouton retour ouvre la confirmation.
 
 💡 Un seul écran `/room/:code` qui change d'état évite les navigations, et donc les pertes d'abonnement, entre lobby et partie.
 

@@ -1,7 +1,10 @@
 import { LuRotateCcw, LuDoorOpen } from 'react-icons/lu';
 import { Avatar } from '../../components/avatars/Avatar';
 import { Mascot } from '../../components/mascot/Mascot';
+import { useEffect } from 'react';
 import { Button } from '../../components/ui/Button';
+import { GameMenu } from '../../components/ui/Nav';
+import { play } from '../../lib/sound';
 import type { useDemoGame } from '../game/demoEngine';
 
 type Game = ReturnType<typeof useDemoGame>;
@@ -35,8 +38,21 @@ export function ResultsView({ state, onReplay, onQuit }: { state: Game['state'];
   const you = state.players.find((p) => p.isYou)!;
   const podiumOrder = [ranked[1], ranked[0], ranked[2]].filter(Boolean);
 
+  useEffect(() => {
+    play('victory');
+    const a = setTimeout(() => play('giggle'), 1200);
+    const b = setTimeout(() => play('badge'), 2000);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, []);
+
   return (
     <main className="screen results">
+      <div className="topbar topbar--end">
+        <GameMenu onQuit={onQuit} quitNote="La partie est terminée. Tu peux quitter la salle sans risque." />
+      </div>
       <section className="results__hero">
         <Mascot expression="victory" size={170} />
         <h1 className="results__title">{winners.length > 1 ? 'Égalité au sommet' : `${winners[0].nickname} remporte la partie`}</h1>

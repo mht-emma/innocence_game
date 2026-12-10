@@ -4,6 +4,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté — 2026-12-10 (soir) · Navigation, sons, banque étendue
+- **Navigation** : barre en bas (Accueil, Rejoindre, Comment jouer, Réglages) hors partie ; **menu de partie** toujours visible dans une salle (Reprendre, Comment jouer, Réglages, Quitter avec confirmation). Le bouton retour d'Android ou du navigateur ouvre la confirmation au lieu de quitter.
+- Écran **Comment jouer** et page **Réglages** (sons, vibrations, animations, installation).
+- **Sons** synthétisés : révélation de carte, « à toi de jouer », points, joker, refus, tic-tac des 5 dernières secondes, temps écoulé, intro et fin de niveau, badges, victoire, arrivée d'un joueur, rire provisoire de la mascotte (touche-la sur l'accueil). **Vibration** quand c'est ton tour (Android).
+- **Banque portée à 360 cartes** (6 parties sans répétition) et **mémoire des cartes vues** sur l'appareil.
+
+### Modifié — 2026-12-10 (soir)
+- Démo : les joueurs simulés prennent 5 à 9 secondes pour répondre (rythme réaliste).
+
+
 ### Ajouté — 2026-12-10 · Banque de cartes et PWA
 - **Banque de cartes v1** : 180 cartes (par niveau : 21 questions, 9 défis, 6 surprises) et 6 mini-défis de départage, de quoi jouer **3 parties complètes sans répétition**. Fichiers JSON dans `supabase/seed/cards/`.
 - `scripts/validate-cards.mjs` : contrôle automatique des quantités, identifiants, barème, effets et typographie française. Il est exécuté avant chaque build, donc une carte mal formée bloque le déploiement.

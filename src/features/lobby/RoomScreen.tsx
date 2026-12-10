@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { LuArrowLeft, LuCopy, LuShare2, LuSettings2, LuSlidersHorizontal, LuFlaskConical } from 'react-icons/lu';
-import { Button, IconButton } from '../../components/ui/Button';
+import { useEffect, useRef, useState } from 'react';
+import { LuCopy, LuShare2, LuSlidersHorizontal, LuFlaskConical } from 'react-icons/lu';
+import { Button } from '../../components/ui/Button';
+import { GameMenu, useBackGuard } from '../../components/ui/Nav';
 import { Segmented, Sheet, Toggle } from '../../components/ui/Controls';
 import { MascotSays, PlayerChip } from '../../components/ui/GameBits';
 import { getLevel } from '../../lib/levels';
@@ -9,7 +10,7 @@ import { profile, useStore } from '../../lib/storage';
 import { useDemoGame, type Settings } from '../game/demoEngine';
 import { GameView } from '../game/GameView';
 import { ResultsView } from '../results/ResultsView';
-import { PrefsSheet } from '../settings/PrefsSheet';
+import { play } from '../../lib/sound';
 
 /**
  * Écran unique de la salle : lobby → partie → résultats, piloté par l'état (SCREENS_AND_FLOWS §1).
@@ -26,6 +27,7 @@ export function RoomScreen({ code }: { code: string }) {
 
 function Room({ code, nickname, avatarId }: { code: string; nickname: string; avatarId: string }) {
   const { state, dispatch } = useDemoGame({ nickname, avatarId });
+  useBackGuard();
   const levelId = state.phase === 'lobby' ? 1 : state.deck[state.cardIndex]?.level ?? 5;
   const level = getLevel(levelId);
 
@@ -49,7 +51,12 @@ type Game = ReturnType<typeof useDemoGame>;
 
 function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; dispatch: Game['dispatch'] }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [prefsOpen, setPrefsOpen] = useState(false);
+  // Son d'arrivée d'un joueur
+  const count = useRef(state.players.length);
+  useEffect(() => {
+    if (state.players.length > count.current) play('join');
+    count.current = state.players.length;
+  }, [state.players.length]);
   const [copied, setCopied] = useState(false);
   const you = state.players.find((p) => p.isYou)!;
   const allReady = state.players.length >= 2 && state.players.every((p) => p.ready);
@@ -81,15 +88,10 @@ function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; 
   return (
     <main className="screen lobby">
       <div className="topbar">
-        <IconButton label="Quitter la salle" onClick={() => navigate('/')}>
-          <LuArrowLeft />
-        </IconButton>
         <span className="demo-flag">
           <LuFlaskConical aria-hidden="true" /> Démo locale, joueurs simulés
         </span>
-        <IconButton label="Préférences" onClick={() => setPrefsOpen(true)}>
-          <LuSettings2 />
-        </IconButton>
+        <GameMenu onQuit={() => navigate('/')} quitNote="Tu quittes la salle d’attente. Tu pourras revenir avec le code tant que la partie n’a pas commencé." />
       </div>
 
       <section className="invite">
@@ -141,7 +143,10 @@ function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; 
 
       <div className="lobby__footer stack">
         {!allReady && state.players.length >= 2 && you.ready && <MascotSays expression="sleepy" size={72}>On attend les retardataires…</MascotSays>}
-        <Button variant={you.ready ? 'ghost' : 'paper'} size="lg" block onClick={() => dispatch({ type: 'toggleReady' })}>
+        <Button variant={you.ready ? 'ghost' : 'paper'} size="lg" block onClick={() => {
+            play(you.ready ? 'pass' : 'points');
+            dispatch({ type: 'toggleReady' });
+          }}>
           {you.ready ? 'Je ne suis plus prêt' : 'Je suis prêt'}
         </Button>
         {you.isHost && (
@@ -177,7 +182,6 @@ function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; 
           Enregistrer
         </Button>
       </Sheet>
-      <PrefsSheet open={prefsOpen} onClose={() => setPrefsOpen(false)} />
     </main>
   );
 }

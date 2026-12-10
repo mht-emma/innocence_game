@@ -192,6 +192,195 @@
    "text": "Désigne le joueur qui a le sourire le plus craquant."
   },
   {
+   "id": "L3-Q-022",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel compliment t’a fait le plus d’effet ?"
+  },
+  {
+   "id": "L3-Q-023",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce qui te rend jaloux en amour, même un peu ?"
+  },
+  {
+   "id": "L3-Q-024",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Pour séduire, plutôt message vocal, SMS ou appel ?"
+  },
+  {
+   "id": "L3-Q-025",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle qualité cherches-tu avant tout chez un partenaire ?"
+  },
+  {
+   "id": "L3-Q-026",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà eu un coup de cœur au premier regard ? Raconte."
+  },
+  {
+   "id": "L3-Q-027",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est le geste le plus mignon que tu aies fait pour quelqu’un ?"
+  },
+  {
+   "id": "L3-Q-028",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle chanson te rappelle une histoire d’amour passée ?"
+  },
+  {
+   "id": "L3-Q-029",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Combien de temps attends-tu avant de répondre à quelqu’un qui te plaît ?"
+  },
+  {
+   "id": "L3-Q-030",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est ton type, en trois mots ?"
+  },
+  {
+   "id": "L3-Q-031",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà écrit une lettre ou un poème d’amour ?"
+  },
+  {
+   "id": "L3-Q-032",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce qui te fait fondre instantanément ?"
+  },
+  {
+   "id": "L3-Q-033",
+   "level": 3,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle est la pire excuse qu’on t’ait donnée pour annuler un rendez-vous ?"
+  },
+  {
+   "id": "L3-Q-034",
+   "level": 3,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : le premier pas, plutôt par message ou en face ?"
+  },
+  {
+   "id": "L3-Q-035",
+   "level": 3,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel film d’amour vous a le plus marqués ?"
+  },
+  {
+   "id": "L3-Q-036",
+   "level": 3,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quel est votre petit geste romantique préféré ?"
+  },
+  {
+   "id": "L3-Q-037",
+   "level": 3,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : avez-vous déjà joué les confidents pour le crush de quelqu’un d’autre ?"
+  },
+  {
+   "id": "L3-Q-038",
+   "level": 3,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel est le pire endroit pour un premier rendez-vous ?"
+  },
+  {
+   "id": "L3-Q-039",
+   "level": 3,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui écrirait les plus beaux messages d’amour."
+  },
+  {
+   "id": "L3-Q-040",
+   "level": 3,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible de craquer pour un serveur ou une serveuse."
+  },
+  {
+   "id": "L3-Q-041",
+   "level": 3,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui serait le plus romantique en couple."
+  },
+  {
+   "id": "L3-Q-042",
+   "level": 3,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui ferait le meilleur entremetteur."
+  },
+  {
    "id": "L3-D-001",
    "level": 3,
    "kind": "challenge",
@@ -273,6 +462,87 @@
    "text": "Fais la voix off d’une scène de film romantique avec ce qui se passe autour de toi."
   },
   {
+   "id": "L3-D-010",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Fais une déclaration d’amour à ton téléphone."
+  },
+  {
+   "id": "L3-D-011",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Fais un compliment au joueur de ton choix, uniquement avec des émojis."
+  },
+  {
+   "id": "L3-D-012",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Décris ton crush idéal comme une fiche de personnage de jeu vidéo : atouts, charme, défauts."
+  },
+  {
+   "id": "L3-D-013",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Rejoue ton premier rendez-vous en accéléré."
+  },
+  {
+   "id": "L3-D-014",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre ta façon de flirter, sans retenue."
+  },
+  {
+   "id": "L3-D-015",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Invente un surnom affectueux pour chaque joueur."
+  },
+  {
+   "id": "L3-D-016",
+   "level": 3,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Tout le monde : votez pour le joueur qui a le plus de style ce soir."
+  },
+  {
+   "id": "L3-D-017",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Compose un petit poème romantique de trois lignes en trente secondes, puis lis-le."
+  },
+  {
+   "id": "L3-D-018",
+   "level": 3,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Lis une phrase de ton choix avec la voix la plus séduisante possible."
+  },
+  {
    "id": "L3-S-001",
    "level": 3,
    "kind": "surprise",
@@ -341,6 +611,79 @@
    "personal": false,
    "points": 2,
    "text": "Double ou rien… sans rien : relève ta prochaine carte et tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  },
+  {
+   "id": "L3-S-007",
+   "level": 3,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui est le plus susceptible d’envoyer un message à minuit ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L3-S-008",
+   "level": 3,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Vérité éclair : le dernier compliment que tu as fait, en dix secondes.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L3-S-009",
+   "level": 3,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tous ensemble : notez votre charme de ce soir de 1 à 10. Si tout le monde joue le jeu, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L3-S-010",
+   "level": 3,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose au joueur de ton choix une question sur sa vie amoureuse. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L3-S-011",
+   "level": 3,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : la mascotte a craqué pour toi. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L3-S-012",
+   "level": 3,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : réussis ta prochaine carte et tes points seront doublés.",
    "effect": {
     "type": "double"
    }
