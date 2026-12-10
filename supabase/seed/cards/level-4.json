@@ -1,0 +1,349 @@
+{
+ "level": 4,
+ "name": "Sans filtre",
+ "cards": [
+  {
+   "id": "L4-Q-001",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle opinion impopulaire défends-tu en secret ?"
+  },
+  {
+   "id": "L4-Q-002",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est la situation la plus gênante que tu aies vécue devant un inconnu ?"
+  },
+  {
+   "id": "L4-Q-003",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce que tu ne pardonnerais jamais dans une relation ?"
+  },
+  {
+   "id": "L4-Q-004",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est le plus gros mensonge que tu aies dit pour te sortir d’une situation ?"
+  },
+  {
+   "id": "L4-Q-005",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà regretté une rupture ? Pourquoi ?"
+  },
+  {
+   "id": "L4-Q-006",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle critique t’a vraiment touché, et pourquoi ?"
+  },
+  {
+   "id": "L4-Q-007",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Sur quel sujet changes-tu d’avis selon la personne en face de toi ?"
+  },
+  {
+   "id": "L4-Q-008",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel est ton plus grand complexe, et comment vis-tu avec ?"
+  },
+  {
+   "id": "L4-Q-009",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Que fais-tu en cachette et n’assumerais-tu jamais en public ?"
+  },
+  {
+   "id": "L4-Q-010",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’as-tu appris de ta dernière rupture ou de ta dernière grosse déception ?"
+  },
+  {
+   "id": "L4-Q-011",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est la chose la plus jalouse que tu aies faite ?"
+  },
+  {
+   "id": "L4-Q-012",
+   "level": 4,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "À quel moment t’es-tu senti le plus vulnérable ces derniers temps ?"
+  },
+  {
+   "id": "L4-Q-013",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel sujet évitez-vous absolument aux repas de famille ?"
+  },
+  {
+   "id": "L4-Q-014",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quel est votre plus gros défaut, sans détour ?"
+  },
+  {
+   "id": "L4-Q-015",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quand avez-vous pleuré pour la dernière fois, et pourquoi ?"
+  },
+  {
+   "id": "L4-Q-016",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : jaloux, possessif ou indépendant : où vous situez-vous vraiment ?"
+  },
+  {
+   "id": "L4-Q-017",
+   "level": 4,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : qu’est-ce qui est surcoté selon vous, alors que tout le monde adore ?"
+  },
+  {
+   "id": "L4-Q-018",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible de lire les messages de son partenaire, et explique pourquoi."
+  },
+  {
+   "id": "L4-Q-019",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur dont l’avis compte le plus pour toi."
+  },
+  {
+   "id": "L4-Q-020",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui cache le mieux ses émotions."
+  },
+  {
+   "id": "L4-Q-021",
+   "level": 4,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur avec qui tu partirais en voyage demain, et dis pourquoi."
+  },
+  {
+   "id": "L4-D-001",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Ouvre ton historique de recherche et lis à voix haute la troisième recherche."
+  },
+  {
+   "id": "L4-D-002",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre les trois derniers émojis que tu as utilisés et explique le contexte de chacun."
+  },
+  {
+   "id": "L4-D-003",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Raconte une anecdote gênante que personne ici ne connaît."
+  },
+  {
+   "id": "L4-D-004",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Pendant une minute, réponds sans filtre à toutes les questions des autres."
+  },
+  {
+   "id": "L4-D-005",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Présente ton dernier achat en ligne comme s’il s’agissait d’un aveu au tribunal."
+  },
+  {
+   "id": "L4-D-006",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Dis à chaque joueur une chose vraie que tu n’as jamais osé lui dire, en restant bienveillant."
+  },
+  {
+   "id": "L4-D-007",
+   "level": 4,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Tout le monde : lancez chacun une opinion qui divise, puis débat express de trente secondes."
+  },
+  {
+   "id": "L4-D-008",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Montre ta dernière capture d’écran, ou explique pourquoi tu refuses."
+  },
+  {
+   "id": "L4-D-009",
+   "level": 4,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Rejoue ta propre réaction quand tu reçois un message d’une personne qui te plaît."
+  },
+  {
+   "id": "L4-S-001",
+   "level": 4,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui ment le mieux autour de cette table ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L4-S-002",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Vérité éclair : ta plus grande honte de l’année, en dix secondes.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L4-S-003",
+   "level": 4,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tous ensemble : chacun avoue un petit secret. Si tout le monde joue le jeu, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L4-S-004",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose la question sans filtre de ton choix au joueur de ton choix. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L4-S-005",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : même sans filtre, la mascotte est généreuse. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L4-S-006",
+   "level": 4,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : relève ta prochaine carte et tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  }
+ ]
+}

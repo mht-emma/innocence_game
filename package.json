@@ -6,9 +6,11 @@
   "description": "INNOCENCE — jeu social multijoueur privé (2 à 4 joueurs)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/validate-cards.mjs && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cards:check": "node scripts/validate-cards.mjs",
+    "cards:report": "node scripts/cards-report.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

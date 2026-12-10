@@ -68,3 +68,8 @@
 | 2026-12-10 | 3 | Partie complète de démo jouée par l'automate (5 niveaux, joker avec renvoi, refus d'une carte personnelle, validations de fin de niveau) | ✅ Partie terminée ; rang partagé correct (1, 2, 2, 4) ; 2 défauts trouvés et corrigés (bulle du tour précédent persistante, 4e joueur absent de l'écran final) |
 | 2026-12-10 | 3 | Petit écran 320×640 + `prefers-reduced-motion` ; ordinateur 1440×900 | ✅ Aucun débordement horizontal ; libellés trop longs raccourcis |
 | 2026-12-10 | 3 | Vérification de type TypeScript (`tsc`) et build Vite réel | ⚠ **Non exécutés** : pas d'accès au registre npm dans l'environnement de l'agent (`@types/react` et `vite` absents). À exécuter au premier `npm install` / déploiement Vercel |
+| 2026-12-10 | 3 | Build Vite sur Vercel | ✅ Réussi en 20 s ; site validé par le PO |
+| 2026-12-10 | 1.11 | Validateur de la banque (quantités, identifiants, barème, effets, typographie) ; test négatif avec une carte volontairement fausse | ✅ 186 cartes valides ; les erreurs injectées sont bien détectées |
+| 2026-12-10 | 1.14 | Tirage : 2 000 parties aléatoires (niveau max 3/4/5, surprises oui/non, parties courtes et complètes) + 3 parties consécutives | ✅ Toujours 10 cartes par niveau, 3 défis, 1–2 surprises jamais en 1re position ni consécutives, aucun doublon ; 0 répétition sur 3 parties |
+| 2026-12-10 | 3.10 | PWA (Chromium) : service worker activé et contrôlant la page, manifeste valide, 3 icônes servies, rechargement hors connexion | ✅ La coque s'affiche hors connexion |
+| 2026-12-10 | 3 | Partie complète sur la vraie banque (carte surprise, refus, joker, défis à 60 s) | ✅ Aucune erreur console |

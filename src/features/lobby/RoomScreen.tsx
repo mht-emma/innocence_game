@@ -76,7 +76,7 @@ function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; 
   };
 
   const s = state.settings;
-  const settingsSummary = `${s.timer ? `${s.timer} s par carte` : 'Sans chrono'}, jusqu’au niveau ${s.maxLevel}${s.surprises ? ', surprises activées' : ''}`;
+  const settingsSummary = `${s.timer ? `${s.timer} s par carte` : 'Sans chrono'}, jusqu’au niveau ${s.maxLevel}${s.surprises ? ', surprises activées' : ''}${s.shortGame ? ', partie courte' : ', partie complète'}`;
 
   return (
     <main className="screen lobby">
@@ -172,6 +172,7 @@ function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; 
           ]}
         />
         <Toggle label="Cartes surprises" description="Une ou deux par niveau, à la place d’une question." checked={s.surprises} onChange={(surprises) => dispatch({ type: 'settings', patch: { surprises } })} />
+        <Toggle label="Démo : partie courte" description="3 cartes par niveau au lieu de 10, pour tester vite." checked={s.shortGame} onChange={(shortGame) => dispatch({ type: 'settings', patch: { shortGame } })} />
         <Button variant="turquoise" block onClick={() => setSettingsOpen(false)}>
           Enregistrer
         </Button>

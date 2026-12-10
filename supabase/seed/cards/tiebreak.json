@@ -1,0 +1,60 @@
+{
+ "level": 0,
+ "name": "Départage",
+ "cards": [
+  {
+   "id": "TB-001",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Le premier qui fait rire l’autre a perdu. Les autres joueurs arbitrent."
+  },
+  {
+   "id": "TB-002",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Citez à tour de rôle des mots qui commencent par « in ». Le premier qui sèche a perdu."
+  },
+  {
+   "id": "TB-003",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Faites chacun votre meilleure imitation de la mascotte. Les autres joueurs votent."
+  },
+  {
+   "id": "TB-004",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Racontez chacun une blague en dix secondes. Les autres joueurs votent pour la meilleure."
+  },
+  {
+   "id": "TB-005",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Résumez chacun la partie en une seule phrase. Les autres joueurs votent."
+  },
+  {
+   "id": "TB-006",
+   "level": 0,
+   "kind": "tiebreak",
+   "format": "collective",
+   "personal": false,
+   "points": 0,
+   "text": "Concours de regard : le premier qui cligne des yeux a perdu."
+  }
+ ]
+}

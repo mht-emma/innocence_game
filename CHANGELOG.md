@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté — 2026-12-10 · Banque de cartes et PWA
+- **Banque de cartes v1** : 180 cartes (par niveau : 21 questions, 9 défis, 6 surprises) et 6 mini-défis de départage, de quoi jouer **3 parties complètes sans répétition**. Fichiers JSON dans `supabase/seed/cards/`.
+- `scripts/validate-cards.mjs` : contrôle automatique des quantités, identifiants, barème, effets et typographie française. Il est exécuté avant chaque build, donc une carte mal formée bloque le déploiement.
+- `docs/CARTES.md` : version lisible de la banque pour la relecture (générée par `npm run cards:report`).
+- `src/lib/deck.ts` : tirage d'une partie conforme aux règles (7 questions et 3 défis par niveau, 1 à 2 surprises à la place de questions, jamais en premier ni consécutives, pas de répétition quand on rejoue).
+- La démo pioche dans la vraie banque ; option « partie courte » (3 cartes par niveau) ; effets simulés : chrono de 10 s pour la vérité éclair, joker cadeau.
+- **PWA** : manifeste, icônes à l'effigie de la mascotte, service worker, bouton « Installer l'application » (Android) et consigne pour iPhone.
+
+### Modifié — 2026-12-10
+- Décisions D-P10 (réponses à distance : orale, écrite éphémère, chat) et D-P11 (PWA) documentées dans les règles, la sécurité et le temps réel.
+
+
 ### Ajouté — 2026-12-10 · Phases 2 et 3
 - **Design system v1** : palette « table de nuit » avec une couleur par niveau, typographies auto-hébergées (Gelasio, DM Sans), jetons CSS, page de référence `/design`.
 - **Mascotte Innocence** en SVG volumétrique, avec 7 expressions animées et le médaillon à spirale asymétrique.

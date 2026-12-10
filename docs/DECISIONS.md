@@ -41,6 +41,8 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-P7 | 🟢 | Pas d'entrée en cours de partie ; seuls les joueurs inscrits peuvent revenir. |
 | D-P8 | 🟢 | Paramètres de l'hôte : chronomètre (15/30/45/60/90 s ou désactivé), niveau maximal (3/4/5), cartes surprises oui/non. |
 | D-P9 | 🟢 | Français en V1 ; textes centralisés pour une traduction future. |
+| D-P10 | 🟢 (2026-12-10) | **Réponses à distance : A + B + C.** (A) réponse orale, en présentiel ou par un appel à côté (WhatsApp, etc.) ; (B) **réponse écrite éphémère** facultative : le joueur concerné tape sa réponse, elle s'affiche en direct sur la carte de tous les joueurs et disparaît au tour suivant, **sans jamais être enregistrée** (diffusion temps réel uniquement) ; (C) chat de salle (Phase 6). Pas d'appel vocal ou vidéo intégré en V1. |
+| D-P11 | 🟢 (2026-12-10) | **PWA** : application installable sur l'écran d'accueil (manifest, icônes, service worker). Pas de mode hors ligne pour le jeu, qui demande une connexion. |
 
 ### 2.2 Règles du jeu
 | ID | Statut | Décision retenue |
@@ -92,7 +94,7 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-A2 | 🟢 | Palette : voir DESIGN_SYSTEM §2. |
 | D-A3 | 🟢 | Typographies : **Gelasio** (titres, serif éditoriale) + **DM Sans** (interface), auto-hébergées, licence OFL. |
 | D-A4 | 🟢 | 12 avatars : créatures originales du même univers que la mascotte (pas d'humains, ce qui évite les stéréotypes et donne une identité de marque cohérente). |
-| D-A5 | 🟡 | Sons : à produire en Phase 6. |
+| D-A5 | 🟡 | Sons, Phase 6 : sons d'interface générés dans le navigateur (Web Audio) ; rire « Héhéhé… » enregistré par une vraie voix (PO, proche ou comédien), 3 ou 4 variantes. Source de la voix à confirmer. |
 
 ---
 
@@ -105,3 +107,5 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | 2026-12-09 | D-A1 | Assets créés par Claude, alternative vectorielle | Product Owner → Lead Developer |
 | 2026-12-09 | Toutes les autres décisions 🟡 | Délégation au Lead Developer | Product Owner |
 | 2026-12-09 | D-T6 à D-T9 | Choix techniques signalés | Lead Developer |
+| 2026-12-10 | D-P10, D-P11 | Réponses à distance A + B + C ; PWA | Product Owner |
+| 2026-12-10 | Ordre | Banque de cartes avant la Phase 4 | Product Owner |

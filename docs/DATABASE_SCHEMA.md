@@ -58,16 +58,17 @@ create type chat_kind         as enum ('text','image','gif','system');
 ### `cards` — banque de cartes (catalogue, **non lisible** par les clients)
 | Colonne | Type | Notes |
 |---|---|---|
-| id | text PK | ex. `L3-Q-017` |
-| level | smallint 1–5 | |
+| id | text PK | ex. `L3-Q-017`, départage `TB-001` |
+| level | smallint 0–5 | 0 = cartes de départage |
 | kind | card_kind | |
 | format | question_format null | Pour les questions |
 | is_personal | boolean | Ouvre le droit de refus (selon D-G1) |
 | text | text | Peut contenir `{player}` / `{nominee}` |
-| effect | jsonb null | Effet des cartes surprises |
+| effect | jsonb null | Effet des cartes surprises : `{type: vote|flash|gift_joker|together|swap|double, seconds?}` |
 | points | smallint | 2 ou 3 |
 | active | boolean | |
 
+> Source : `supabase/seed/cards/*.json` (champ `personal` → colonne `is_personal`), importés par migration en Phase 4.
 > Les clients ne lisent pas `cards` (ils pourraient sinon voir les cartes à venir). Le texte de la carte est **copié** dans `turns` au moment où le tour démarre.
 
 ### `turns` — les 50 tours d'une partie (pré-tirés au démarrage)

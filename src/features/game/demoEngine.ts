@@ -3,7 +3,9 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 /**
  * MOTEUR DE DÉMONSTRATION — LOCAL ET PROVISOIRE (Phase 3).
  *
- * Il fait vivre les écrans sans serveur : joueurs simulés, quelques cartes d'exemple.
+ * Il fait vivre les écrans sans serveur : joueurs simulés, tirage dans la vraie banque de cartes.
+ * Effets de cartes surprises simulés : chrono de la vérité éclair, joker cadeau. Les autres
+ * effets (vote, échange, double) seront traités par le serveur en Phase 5.
  * Il applique les règles validées (barème, joker qui renvoie la carte, refus réservé aux
  * cartes personnelles, temps écoulé à 0 point sans perte de joker) pour que le PO puisse
  * juger l'expérience.
@@ -11,32 +13,9 @@ import { useEffect, useReducer, useRef, useState } from 'react';
  * En Phase 5, toute cette logique part côté serveur (RPC PostgreSQL) et ce fichier est supprimé.
  */
 
-export type CardKind = 'question' | 'challenge' | 'surprise';
-export type Format = 'individual' | 'collective' | 'nomination';
+import { BANK, buildGameDeck, type Card, type Format } from '../../lib/deck';
 
-export interface DemoCard {
-  id: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  kind: CardKind;
-  format: Format;
-  text: string;
-  points: 2 | 3;
-  personal: boolean;
-}
-
-/** Cartes d'exemple (2 par niveau). La banque complète (~180 cartes) est une tâche à part (D-C1). */
-export const DEMO_DECK: DemoCard[] = [
-  { id: 'L1-Q-001', level: 1, kind: 'question', format: 'individual', text: 'Quel est le surnom le plus gênant qu’on t’ait jamais donné ?', points: 2, personal: false },
-  { id: 'L1-D-001', level: 1, kind: 'challenge', format: 'individual', text: 'Imite pendant dix secondes un animal choisi par les autres joueurs.', points: 3, personal: false },
-  { id: 'L2-Q-001', level: 2, kind: 'question', format: 'collective', text: 'Tout le monde : quelle habitude bizarre cachez-vous à vos proches ?', points: 2, personal: false },
-  { id: 'L2-Q-002', level: 2, kind: 'question', format: 'nomination', text: 'Désigne le joueur qui ferait le pire colocataire, et explique pourquoi.', points: 2, personal: false },
-  { id: 'L3-Q-001', level: 3, kind: 'question', format: 'individual', text: 'Raconte ton pire premier rendez-vous, sans rien enjoliver.', points: 2, personal: true },
-  { id: 'L3-D-001', level: 3, kind: 'challenge', format: 'individual', text: 'Fais un compliment sincère à chaque joueur, une phrase chacun.', points: 3, personal: false },
-  { id: 'L4-Q-001', level: 4, kind: 'question', format: 'individual', text: 'Quelle opinion impopulaire défends-tu en secret ?', points: 2, personal: true },
-  { id: 'L4-S-001', level: 4, kind: 'surprise', format: 'collective', text: 'Le vote de la mascotte : qui est le plus susceptible de lire les messages d’un autre ?', points: 3, personal: false },
-  { id: 'L5-Q-001', level: 5, kind: 'question', format: 'individual', text: 'Quel message regrettes-tu le plus d’avoir envoyé ?', points: 2, personal: true },
-  { id: 'L5-D-001', level: 5, kind: 'challenge', format: 'individual', text: 'Dilemme : montrer ta dernière recherche internet ou ta dernière photo. Choisis, et assume.', points: 3, personal: true },
-];
+export type DemoCard = Card;
 
 export const FORMAT_LABEL: Record<Format, string> = {
   individual: 'Individuelle',
@@ -61,6 +40,8 @@ export interface Settings {
   timer: number; // secondes, 0 = sans chrono
   maxLevel: 3 | 4 | 5;
   surprises: boolean;
+  /** Démo uniquement : 3 cartes par niveau au lieu de 10. */
+  shortGame: boolean;
 }
 
 export type Outcome = 'success' | 'joker' | 'refusal' | 'timeout';
@@ -89,6 +70,8 @@ export interface DemoState {
   turn: TurnState | null;
   levelReady: string[];
   flash: Flash | null;
+  /** Cartes déjà jouées dans cette salle, pour rejouer sans répétition. */
+  seen: string[];
 }
 
 const BOTS: Array<Pick<DemoPlayer, 'nickname' | 'avatarId'>> = [
@@ -112,8 +95,8 @@ type Action =
   | { type: 'replay' }
   | { type: 'toggleDisconnect'; playerId: string };
 
-function buildDeck(s: Settings) {
-  return DEMO_DECK.filter((c) => c.level <= s.maxLevel && (s.surprises || c.kind !== 'surprise'));
+function buildDeck(s: Settings, seen: string[]) {
+  return buildGameDeck(BANK, { maxLevel: s.maxLevel, surprises: s.surprises, cardsPerLevel: s.shortGame ? 3 : 10, exclude: new Set(seen) });
 }
 
 /** Désignation équilibrée : parmi les joueurs connectés les moins désignés (GAME_RULES §6). */
@@ -129,7 +112,7 @@ function startTurn(state: DemoState, index: number): DemoState {
   const card = state.deck[index];
   const collective = card.format === 'collective';
   const targetId = collective ? null : pickTarget(state.players);
-  const secs = state.settings.timer === 0 ? 0 : card.kind === 'challenge' ? state.settings.timer * 2 : state.settings.timer;
+  const secs = state.settings.timer === 0 ? 0 : card.effect?.seconds ?? (card.kind === 'challenge' ? state.settings.timer * 2 : state.settings.timer);
   return {
     ...state,
     phase: 'turn',
@@ -166,8 +149,10 @@ function reducer(state: DemoState, action: Action): DemoState {
       return { ...state, players: state.players.map((p) => (p.isYou ? { ...p, ready: !p.ready } : p)) };
     case 'settings':
       return { ...state, settings: { ...state.settings, ...action.patch } };
-    case 'start':
-      return { ...state, phase: 'intro', deck: buildDeck(state.settings), cardIndex: 0, turn: null };
+    case 'start': {
+      const deck = buildDeck(state.settings, state.seen);
+      return { ...state, phase: 'intro', deck, cardIndex: 0, turn: null, seen: [...state.seen, ...deck.map((c) => c.id)] };
+    }
     case 'beginLevel':
       return startTurn({ ...state, levelReady: [] }, state.cardIndex);
     case 'act': {
@@ -197,8 +182,9 @@ function reducer(state: DemoState, action: Action): DemoState {
         }
         flash = { key: Date.now(), text: `${player.nickname} joue un joker.`, tone: 'neutral' };
       } else if (action.outcome === 'success') {
-        players = players.map((p) => (p.id === player.id ? { ...p, score: p.score + t.card.points } : p));
-        flash = { key: Date.now(), text: `+${t.card.points} pour ${player.nickname}`, tone: 'good' };
+        const gift = t.card.effect?.type === 'gift_joker';
+        players = players.map((p) => (p.id === player.id ? { ...p, score: p.score + t.card.points, jokers: gift ? Math.min(2, p.jokers + 1) : p.jokers } : p));
+        flash = { key: Date.now(), text: `+${t.card.points} pour ${player.nickname}${gift && player.jokers < 2 ? ', et un joker récupéré' : ''}`, tone: 'good' };
       } else {
         flash = { key: Date.now(), text: `${player.nickname} passe son tour. Aucun souci.`, tone: 'neutral' };
       }
@@ -250,12 +236,13 @@ export function useDemoGame(you: { nickname: string; avatarId: string }) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
     phase: 'lobby' as const,
     players: [{ id: 'you', nickname: you.nickname, avatarId: you.avatarId, isHost: true, ready: false, status: 'connected' as const, score: 0, jokers: 2, designations: 0, isYou: true }],
-    settings: { timer: 30, maxLevel: 5 as const, surprises: true },
+    settings: { timer: 30, maxLevel: 5 as const, surprises: true, shortGame: true },
     deck: [],
     cardIndex: 0,
     turn: null,
     levelReady: [],
     flash: null,
+    seen: [],
   }));
 
   // Lobby : les amis simulés arrivent puis se déclarent prêts

@@ -1,0 +1,349 @@
+{
+ "level": 5,
+ "name": "Zone rouge",
+ "cards": [
+  {
+   "id": "L5-Q-001",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel message regrettes-tu le plus d’avoir envoyé ?"
+  },
+  {
+   "id": "L5-Q-002",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quel rêve romantique n’as-tu encore jamais réalisé ?"
+  },
+  {
+   "id": "L5-Q-003",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est la chose la plus audacieuse que tu aies faite par amour ou par attirance ?"
+  },
+  {
+   "id": "L5-Q-004",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Dilemme : connaître toutes les pensées de ton partenaire, ou qu’il connaisse toutes les tiennes ?"
+  },
+  {
+   "id": "L5-Q-005",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce qui te rend irrésistible, selon toi ?"
+  },
+  {
+   "id": "L5-Q-006",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "As-tu déjà été attiré par quelqu’un qui n’aurait pas dû te plaire ? Raconte, sans nom."
+  },
+  {
+   "id": "L5-Q-007",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle limite ne franchirais-tu jamais en couple ?"
+  },
+  {
+   "id": "L5-Q-008",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Dilemme : revivre ton premier amour, ou rencontrer le grand amour demain ?"
+  },
+  {
+   "id": "L5-Q-009",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Quelle est la chose la plus intime que tu es prêt à partager ce soir ?"
+  },
+  {
+   "id": "L5-Q-010",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "À quel moment de ta vie t’es-tu senti le plus séduisant ?"
+  },
+  {
+   "id": "L5-Q-011",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Dilemme : un dernier rendez-vous avec ton ex, ou un premier rendez-vous avec un inconnu parfait ?"
+  },
+  {
+   "id": "L5-Q-012",
+   "level": 5,
+   "kind": "question",
+   "format": "individual",
+   "personal": true,
+   "points": 2,
+   "text": "Qu’est-ce que tu n’as jamais osé demander à quelqu’un qui te plaisait ?"
+  },
+  {
+   "id": "L5-Q-013",
+   "level": 5,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quel est le lieu le plus insolite de votre premier baiser ?"
+  },
+  {
+   "id": "L5-Q-014",
+   "level": 5,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : qu’est-ce qui vous attire physiquement en premier chez quelqu’un ?"
+  },
+  {
+   "id": "L5-Q-015",
+   "level": 5,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : jusqu’où iriez-vous pour reconquérir quelqu’un ?"
+  },
+  {
+   "id": "L5-Q-016",
+   "level": 5,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : quel secret êtes-vous prêt à révéler ce soir ?"
+  },
+  {
+   "id": "L5-Q-017",
+   "level": 5,
+   "kind": "question",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tout le monde : coup de foudre ou amour qui se construit, à quoi croyez-vous vraiment ?"
+  },
+  {
+   "id": "L5-Q-018",
+   "level": 5,
+   "kind": "question",
+   "format": "nomination",
+   "personal": true,
+   "points": 2,
+   "text": "Désigne le joueur qui a le plus de charme selon toi, et dis ce qui te fait penser ça."
+  },
+  {
+   "id": "L5-Q-019",
+   "level": 5,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui garde le secret le plus intrigant, d’après toi."
+  },
+  {
+   "id": "L5-Q-020",
+   "level": 5,
+   "kind": "question",
+   "format": "nomination",
+   "personal": true,
+   "points": 2,
+   "text": "Désigne le joueur avec qui tu passerais une soirée sur une île déserte, et justifie ton choix."
+  },
+  {
+   "id": "L5-Q-021",
+   "level": 5,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible d’avoir une vie amoureuse secrète."
+  },
+  {
+   "id": "L5-D-001",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Dilemme : montrer ta dernière recherche internet ou ta dernière photo. Choisis, et assume."
+  },
+  {
+   "id": "L5-D-002",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Fais au joueur de ton choix le compliment le plus audacieux possible, tout en restant respectueux."
+  },
+  {
+   "id": "L5-D-003",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Décris en trois mots ce que tu ressens pour la personne qui occupe tes pensées en ce moment."
+  },
+  {
+   "id": "L5-D-004",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Fais une déclaration enflammée et théâtrale au joueur suivant dans l’ordre du jeu."
+  },
+  {
+   "id": "L5-D-005",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Raconte ton souvenir le plus romantique, avec le plus de détails possible et rien d’explicite."
+  },
+  {
+   "id": "L5-D-006",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Regarde le joueur de ton choix dans les yeux pendant trente secondes, en vrai ou à la caméra, sans rire."
+  },
+  {
+   "id": "L5-D-007",
+   "level": 5,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": true,
+   "points": 3,
+   "text": "Tout le monde : révélez chacun votre plus grand « red flag » assumé."
+  },
+  {
+   "id": "L5-D-008",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Lis à voix haute la dernière note de ton téléphone, ou invente-en une plus scandaleuse."
+  },
+  {
+   "id": "L5-D-009",
+   "level": 5,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Révèle quelque chose que tu n’as jamais dit à personne ici."
+  },
+  {
+   "id": "L5-S-001",
+   "level": 5,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui est le plus susceptible d’écrire à son ex ce soir ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L5-S-002",
+   "level": 5,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": true,
+   "points": 3,
+   "text": "Vérité éclair : ton secret le mieux gardé, en dix secondes.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L5-S-003",
+   "level": 5,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": true,
+   "points": 2,
+   "text": "Tous ensemble : racontez chacun votre rêve le plus étrange de ces derniers mois. Si tout le monde participe, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L5-S-004",
+   "level": 5,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose la question la plus audacieuse de ton choix au joueur de ton choix. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L5-S-005",
+   "level": 5,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : tu en auras besoin ici. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L5-S-006",
+   "level": 5,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : relève ta prochaine carte et tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  }
+ ]
+}

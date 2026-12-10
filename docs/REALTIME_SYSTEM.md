@@ -19,7 +19,7 @@ Un canal **privé** par salle : `room:{room_id}`. L'accès est autorisé par les
 |---|---|---|
 | **Broadcast depuis la base** (déclencheurs qui appellent `realtime.send` / `realtime.broadcast_changes`) | Changements de `rooms`, `players`, `turns`, `turn_results`, `player_badges`, `chat_messages` | Déclencheurs PostgreSQL — le client ne peut pas émettre de faux événements de jeu |
 | **Presence** | Indicateur « connecté » instantané, détection de fermeture d'onglet | Clients |
-| Broadcast client | Facultatif : effets éphémères sans importance (ex. « X est en train d'écrire ») | Clients — **jamais** pour l'état de jeu |
+| Broadcast client | **Réponses écrites éphémères** (D-P10, événement `answer`) et effets sans importance (« X est en train d'écrire ») | Clients — **jamais** pour l'état de jeu ; non persistés |
 
 💡 Broadcast depuis la base plutôt que *Postgres Changes* : meilleure montée en charge, et contrôle explicite du contenu diffusé (on ne diffuse jamais `cards`).
 

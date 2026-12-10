@@ -37,7 +37,12 @@
 5. Le tour se termine quand tous les joueurs concernés ont agi **ou** quand le temps est écoulé.
 6. Les points sont attribués par le serveur, puis le tour suivant commence.
 
-💡 La réponse elle-même se donne à l'oral (présentiel ou appel) ou dans le chat. Le jeu n'a **aucun champ de saisie de réponse**, ce qui garantit qu'aucune réponse n'est enregistrée.
+✅ **Comment on répond (D-P10)** :
+- **À l'oral** : en présentiel, ou à distance avec un appel à côté.
+- **Par écrit, de façon éphémère** (facultatif) : le joueur concerné tape sa réponse dans la carte ; elle apparaît en direct sur la carte de tous les joueurs, puis **disparaît au tour suivant**. Elle transite par la diffusion temps réel et n'est **jamais écrite en base**.
+- **Dans le chat** de la salle (Phase 6), lui aussi temporaire.
+
+Valider le tour reste une action séparée : écrire une réponse ne valide pas automatiquement.
 
 ## 4. Formats de question
 

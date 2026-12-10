@@ -11,9 +11,9 @@ Une mascotte malicieuse, maître du jeu, guide les joueurs à travers 5 niveaux 
 
 | Élément | État |
 |---|---|
-| Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (fondations frontend, en mode démo) |
-| À valider par le PO | Rendu visuel (route `/design`) et écrans (parcours complet en démo) |
-| Prochaine phase | Banque de cartes, puis Phase 4 : backend Supabase et multijoueur réel |
+| Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (frontend en mode démo, PWA) · banque de 186 cartes |
+| À valider par le PO | Banque de cartes (`docs/CARTES.md`) |
+| Prochaine phase | Phase 4 : backend Supabase et multijoueur réel |
 | Dépôt GitHub `innocence_game` | Créé, vide avant ce premier commit |
 | Supabase « Jeu de l'innocence » | Créé, vide (aucune migration, aucune table) |
 | Vercel | Créé, aucun déploiement |
@@ -38,6 +38,7 @@ Le suivi détaillé se trouve dans [`PLAN.md`](PLAN.md). Les décisions en atten
 | [`docs/SCREENS_AND_FLOWS.md`](docs/SCREENS_AND_FLOWS.md) | Écrans et parcours utilisateurs |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | Sécurité, confidentialité, conservation des données |
 | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Stratégie et scénarios de test |
+| [`docs/CARTES.md`](docs/CARTES.md) | Banque de cartes, version lisible pour la relecture |
 
 ## Stack
 
@@ -56,11 +57,17 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # build de production dans dist/
 npm run typecheck  # vérification TypeScript
+npm run cards:check   # vérifie la banque de cartes
+npm run cards:report  # régénère docs/CARTES.md après modification des cartes
 ```
+
+### Modifier une carte
+
+Les cartes sont dans `supabase/seed/cards/level-N.json`. Après modification : `npm run cards:check`, puis `npm run cards:report`. Le build refuse une banque invalide.
 
 ### Ce que l'on voit aujourd'hui (mode démo)
 
-L'application tourne **sans serveur** : la salle se remplit de trois joueurs simulés et une partie de démonstration (10 cartes d'exemple, 2 par niveau) se joue en local avec les règles validées. Rien n'est envoyé nulle part. Le multijoueur réel arrive en Phase 4.
+L'application tourne **sans serveur** : la salle se remplit de trois joueurs simulés et une partie se joue en local avec les règles validées, en piochant dans la vraie banque de cartes (partie courte de 3 cartes par niveau par défaut, partie complète dans les paramètres). Rien n'est envoyé nulle part. Le multijoueur réel arrive en Phase 4.
 
 | Route | Écran |
 |---|---|
@@ -75,7 +82,7 @@ L'application tourne **sans serveur** : la salle se remplit de trois joueurs sim
 1. Importer le dépôt `innocence_game` dans Vercel (préréglage **Vite** détecté ; `vercel.json` fournit build, réécriture SPA et en-têtes).
 2. Variables d'environnement (utiles à partir de la Phase 4) : `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
 
-> Note : dans l'environnement de l'agent, le registre npm n'était pas accessible. L'application a été compilée et testée (Playwright, mobile et desktop) avec esbuild, mais `npm install`, `tsc` et `vite build` seront exécutés pour la première fois par Vercel. En cas d'erreur de build, le journal de déploiement suffit pour corriger.
+Chaque push sur `main` redéploie automatiquement. Le jeu est installable sur l'écran d'accueil (PWA) depuis les préférences, ou via le lien de la page d'accueil.
 
 ## Règles de sécurité du dépôt
 

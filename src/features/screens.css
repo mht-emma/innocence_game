@@ -785,3 +785,8 @@
   min-width: 2ch;
   text-align: right;
 }
+
+.home__install {
+  color: var(--turquoise-light);
+  font-size: var(--fs-sm);
+}

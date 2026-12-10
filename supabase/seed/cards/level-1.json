@@ -1,0 +1,349 @@
+{
+ "level": 1,
+ "name": "Innocence",
+ "cards": [
+  {
+   "id": "L1-Q-001",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel est le surnom le plus gênant qu’on t’ait jamais donné ?"
+  },
+  {
+   "id": "L1-Q-002",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Si ta vie était un film, quel en serait le titre ?"
+  },
+  {
+   "id": "L1-Q-003",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle est la chose la plus inutile que tu sais faire parfaitement ?"
+  },
+  {
+   "id": "L1-Q-004",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel plat pourrais-tu manger tous les jours sans jamais t’en lasser ?"
+  },
+  {
+   "id": "L1-Q-005",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel métier rêvais-tu de faire enfant, et qu’est-ce qui t’en a éloigné ?"
+  },
+  {
+   "id": "L1-Q-006",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle chanson chantes-tu à fond quand personne ne t’écoute ?"
+  },
+  {
+   "id": "L1-Q-007",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Si tu pouvais avoir un super-pouvoir complètement ridicule, lequel choisirais-tu ?"
+  },
+  {
+   "id": "L1-Q-008",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel est le pire cadeau que tu aies reçu, et quelle tête as-tu faite ?"
+  },
+  {
+   "id": "L1-Q-009",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle mode as-tu suivie à fond et regrettes-tu aujourd’hui ?"
+  },
+  {
+   "id": "L1-Q-010",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quel animal te ressemble le plus, en toute honnêteté ?"
+  },
+  {
+   "id": "L1-Q-011",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Quelle est ta plus grande catastrophe en cuisine ?"
+  },
+  {
+   "id": "L1-Q-012",
+   "level": 1,
+   "kind": "question",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Si tu gagnais au loto demain, quelle serait ta toute première dépense ?"
+  },
+  {
+   "id": "L1-Q-013",
+   "level": 1,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel est votre talent caché le plus étrange ?"
+  },
+  {
+   "id": "L1-Q-014",
+   "level": 1,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : racontez votre chute la plus mémorable en public."
+  },
+  {
+   "id": "L1-Q-015",
+   "level": 1,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel émoji utilisez-vous beaucoup trop souvent ?"
+  },
+  {
+   "id": "L1-Q-016",
+   "level": 1,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quel film avez-vous vu le plus grand nombre de fois ?"
+  },
+  {
+   "id": "L1-Q-017",
+   "level": 1,
+   "kind": "question",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tout le monde : quelle est la dernière chose qui vous a fait rire aux larmes ?"
+  },
+  {
+   "id": "L1-Q-018",
+   "level": 1,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui survivrait le moins longtemps sur une île déserte, et explique pourquoi."
+  },
+  {
+   "id": "L1-Q-019",
+   "level": 1,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur le plus susceptible de devenir célèbre, et dis pour quelle raison."
+  },
+  {
+   "id": "L1-Q-020",
+   "level": 1,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur à qui tu confierais tes clés, tes plantes et ton chat pendant un mois."
+  },
+  {
+   "id": "L1-Q-021",
+   "level": 1,
+   "kind": "question",
+   "format": "nomination",
+   "personal": false,
+   "points": 2,
+   "text": "Désigne le joueur qui rit le plus fort à ses propres blagues."
+  },
+  {
+   "id": "L1-D-001",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Imite pendant dix secondes un animal choisi par les autres joueurs."
+  },
+  {
+   "id": "L1-D-002",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Raconte ta journée d’hier comme un commentateur sportif surexcité."
+  },
+  {
+   "id": "L1-D-003",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Parle avec l’accent de ton choix pendant trente secondes, sans t’arrêter."
+  },
+  {
+   "id": "L1-D-004",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Fais deviner un film aux autres en mimant, sans un mot, en trente secondes."
+  },
+  {
+   "id": "L1-D-005",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Fredonne un air connu en remplaçant toutes les paroles par « miaou ». Les autres doivent trouver le titre."
+  },
+  {
+   "id": "L1-D-006",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Présente-toi comme si tu passais un entretien d’embauche pour devenir licorne professionnelle."
+  },
+  {
+   "id": "L1-D-007",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Fais ta meilleure imitation de la mascotte, rire compris."
+  },
+  {
+   "id": "L1-D-008",
+   "level": 1,
+   "kind": "challenge",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Tout le monde : inventez une histoire ensemble, une phrase chacun, en commençant par « Il était une fois un joker… »."
+  },
+  {
+   "id": "L1-D-009",
+   "level": 1,
+   "kind": "challenge",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Décris ton plat préféré comme s’il s’agissait d’une grande histoire d’amour."
+  },
+  {
+   "id": "L1-S-001",
+   "level": 1,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 3,
+   "text": "Le vote de la mascotte : qui est le plus susceptible de se perdre même avec un GPS ?",
+   "effect": {
+    "type": "vote"
+   }
+  },
+  {
+   "id": "L1-S-002",
+   "level": 1,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 3,
+   "text": "Vérité éclair : ta pire petite habitude, en dix secondes chrono.",
+   "effect": {
+    "type": "flash",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "L1-S-003",
+   "level": 1,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Joker cadeau : la mascotte t’a à la bonne. Tu récupères un joker si tu en as perdu un.",
+   "effect": {
+    "type": "gift_joker"
+   }
+  },
+  {
+   "id": "L1-S-004",
+   "level": 1,
+   "kind": "surprise",
+   "format": "collective",
+   "personal": false,
+   "points": 2,
+   "text": "Tous ensemble : faites la même grimace au même moment. Si tout le monde joue le jeu, chacun gagne.",
+   "effect": {
+    "type": "together"
+   }
+  },
+  {
+   "id": "L1-S-005",
+   "level": 1,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Échange de rôle : pose la question de ton choix au joueur de ton choix. S’il répond, vous gagnez tous les deux.",
+   "effect": {
+    "type": "swap"
+   }
+  },
+  {
+   "id": "L1-S-006",
+   "level": 1,
+   "kind": "surprise",
+   "format": "individual",
+   "personal": false,
+   "points": 2,
+   "text": "Double ou rien… sans rien : si tu relèves ta prochaine carte, tes points seront doublés.",
+   "effect": {
+    "type": "double"
+   }
+  }
+ ]
+}

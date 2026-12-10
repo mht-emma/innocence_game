@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { LuSettings2 } from 'react-icons/lu';
+import { LuDownload, LuSettings2 } from 'react-icons/lu';
 import { Mascot } from '../../components/mascot/Mascot';
 import { Button, IconButton } from '../../components/ui/Button';
+import { useInstall } from '../../lib/install';
 import { navigate } from '../../lib/router';
 import { PrefsSheet } from '../settings/PrefsSheet';
 
 export function HomeScreen() {
   const [prefsOpen, setPrefsOpen] = useState(false);
+  const { status } = useInstall();
   return (
     <main className="screen home">
       <div className="topbar">
@@ -32,6 +34,11 @@ export function HomeScreen() {
           Rejoindre avec un code
         </Button>
         <p className="home__fine muted">De 2 à 4 joueurs, réservé aux adultes. Chaque joueur sur son téléphone, ensemble ou à distance.</p>
+        {(status === 'prompt' || status === 'ios') && (
+          <button className="demo-link home__install" onClick={() => setPrefsOpen(true)}>
+            <LuDownload aria-hidden="true" /> Installer l’application sur ce téléphone
+          </button>
+        )}
       </section>
 
       <PrefsSheet open={prefsOpen} onClose={() => setPrefsOpen(false)} />

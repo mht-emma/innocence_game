@@ -10,16 +10,16 @@
 | Phase | Intitulé | Statut | Dépend de |
 |---|---|---|---|
 | 0 | Audit et prise de connaissance | ✅ (accès directs indisponibles ; état confirmé par le PO) | — |
-| 1 | Documentation et architecture | ✅ Arbitrée par le PO le 2026-12-09 (reste : banque de cartes 1.11) | 0 |
-| 2 | Identité visuelle et design system | 🔄 v1 livrée, **à valider par le PO** (route `/design`) | 1 |
-| 3 | Fondations frontend | 🔄 Livrées en mode démo, **à valider** ; build Vite à confirmer sur Vercel | 2 |
+| 1 | Documentation et architecture | ✅ Arbitrée ; banque de cartes rédigée, **relecture PO en attente** | 0 |
+| 2 | Identité visuelle et design system | ✅ v1 validée par le PO (« le projet fonctionne bien ») ; sons en Phase 6 | 1 |
+| 3 | Fondations frontend | ✅ Validées par le PO (2026-12-10) ; déployées sur Vercel ; PWA ajoutée | 2 |
 | 4 | Backend et infrastructure multijoueur | ⬜ | 1, D-T2 |
 | 5 | Moteur de jeu | ⬜ | 4, 1.11 |
 | 6 | Chat et fonctionnalités complémentaires | ⬜ | 4, D-T4 |
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le PO pousse le dépôt, connecte Vercel, ouvre l'URL de déploiement et valide le design (Phase 2) et les écrans (Phase 3). Ensuite : banque de cartes (1.11) et Phase 4 (backend).
+**Prochaine action :** le PO relit les cartes (`docs/CARTES.md`, ou en jouant la démo) et signale les identifiants à modifier. Ensuite : **Phase 4** (Supabase, multijoueur réel).
 
 ---
 
@@ -45,7 +45,9 @@
 | 1.8 | Plan de test | ✅ | `TEST_PLAN.md` |
 | 1.9 | Organisation des fichiers | ✅ | `FICHIERS.md`, `.gitignore`, `.env.example` |
 | 1.10 | Charte éditoriale du contenu (D-C2) | ✅ | Principes dans DECISIONS D-C2 |
-| 1.11 | Banque de cartes v1 (~180 cartes) (D-C1) | ⬜ | Rédaction par Claude, relecture par le PO ; 10 cartes d'exemple déjà dans la démo |
+| 1.11 | Banque de cartes v1 (D-C1) | ✅ | 180 cartes + 6 départages, `supabase/seed/cards/` ; validateur `npm run cards:check` (exécuté à chaque build) |
+| 1.13 | Relecture de la banque par le PO | ⬜ | `docs/CARTES.md` ; la démo pioche dans la vraie banque |
+| 1.14 | Algorithme de tirage d'une partie | ✅ | `src/lib/deck.ts` (spécification exécutable, portée en SQL en Phase 5) ; 2 000 tirages aléatoires testés |
 | 1.12 | Intégrer les arbitrages du PO dans tous les documents | ✅ | 2026-12-09 |
 
 ## Phase 2 — Identité visuelle et design system
@@ -59,13 +61,13 @@
 | 2.6 | Animations et micro-interactions | ✅ | Révélation des cartes, intro de niveau, mascotte ; respect du mouvement réduit |
 | 2.7 | Mascotte : 7 expressions | ✅ | SVG volumétrique (D-A1) |
 | 2.8 | 12 avatars | ✅ | Créatures originales |
-| 2.9 | Validation visuelle par le PO | ⬜ | Sur l'URL Vercel, route `/design` |
+| 2.9 | Validation visuelle par le PO | ✅ | 2026-12-10 |
 
 ## Phase 3 — Fondations frontend
 | # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 3.1 | Initialiser Vite + React + TS | 🔄 | Fichiers écrits ; compilé et testé avec esbuild. `npm install` + `vite build` à confirmer (registre npm indisponible pour l'agent) |
-| 3.2 | Connecter Vercel au dépôt, premier déploiement | ⬜ | PO ; `vercel.json` prêt (réécriture SPA, en-têtes de sécurité) |
+| 3.1 | Initialiser Vite + React + TS | ✅ | Build Vite confirmé par Vercel (2026-12-10) |
+| 3.2 | Connecter Vercel au dépôt, premier déploiement | ✅ | Déploiement automatique à chaque push sur `main` |
 | 3.3 | CI GitHub Actions (lint, typecheck, build) | ⬜ | À ajouter quand le build Vite est confirmé |
 | 3.4 | Routing et squelette des écrans | ✅ | Mini-routeur (D-T9) ; routes `/`, `/rejoindre`, `/profil`, `/salle/:code`, `/design` |
 | 3.5 | Jetons du design system dans le code | ✅ | |
@@ -73,6 +75,7 @@
 | 3.7 | Responsive + tests visuels initiaux | ✅ | 320, 390, 1440 px ; aucun débordement |
 | 3.8 | Moteur de démo local (provisoire) | ✅ | `features/game/demoEngine.ts`, supprimé en Phase 5 |
 | 3.9 | Mise en page desktop enrichie (chat en colonne) | ⬜ | Avec le chat, Phase 6 |
+| 3.10 | PWA : manifest, icônes, service worker, bouton d'installation (D-P11) | ✅ | Testé : service worker actif, icônes servies, démarrage hors connexion de la coque |
 
 ## Phase 4 — Backend et multijoueur
 | # | Tâche | Statut | Dépend de |
@@ -102,7 +105,8 @@
 | 5.9 | Badges | ⬜ | D-G7, D-G14 |
 | 5.10 | Fin de partie + départage | ⬜ | D-G10 |
 | 5.11 | Rejouer | ⬜ | — |
-| 5.12 | Interface du jeu (E7–E14) | ⬜ | Phase 2 |
+| 5.12 | Brancher l'interface du jeu (E7–E14) sur le serveur | ⬜ | Écrans déjà réalisés en Phase 3 |
+| 5.13 | Réponse écrite éphémère (D-P10, option B) | ⬜ | Diffusion temps réel, jamais enregistrée |
 
 ## Phase 6 — Chat et compléments
 | # | Tâche | Statut | Dépend de |
@@ -132,8 +136,8 @@
 ## Décisions à valider
 
 Toutes les décisions bloquantes ont été tranchées le 2026-12-09 (voir `docs/DECISIONS.md`).
-Restent ouvertes, non bloquantes : D-T4 (fournisseur de GIF, Phase 6), D-A5 (sons, Phase 6).
-**À valider maintenant :** le rendu visuel (Phase 2) et les écrans (Phase 3).
+Restent ouvertes, non bloquantes : D-T4 (fournisseur de GIF, Phase 6), D-A5 (voix du rire de la mascotte, Phase 6).
+**À valider maintenant :** la banque de cartes (1.13).
 
 ## Problèmes identifiés
 
@@ -144,7 +148,7 @@ Restent ouvertes, non bloquantes : D-T4 (fournisseur de GIF, Phase 6), D-A5 (son
 | P-3 | Bonus du badge Roi/Reine circulaire (D-G7) | Moyenne | ✅ Résolu (honorifique) |
 | P-4 | Aucune banque de cartes existante | Bloquant pour la Phase 5 | Ouvert |
 | P-5 | Assets graphiques à produire (qualité premium exigée) | Haute | ✅ v1 vectorielle livrée ; 3D possible plus tard |
-| P-6 | Pas d'accès au registre npm pour l'agent : `tsc` et `vite build` non exécutés | Moyenne | Ouvert : vérification au premier déploiement Vercel |
+| P-6 | Pas d'accès au registre npm pour l'agent : `tsc` et `vite build` non exécutés localement | Moyenne | `vite build` ✅ confirmé par Vercel ; `tsc` reste à exécuter (CI, tâche 3.3) |
 
 ## Tests effectués
 Voir `docs/TEST_PLAN.md` §4.

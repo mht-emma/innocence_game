@@ -38,12 +38,21 @@ Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms e
 - Lecture : URL signées à courte durée (ex. 1 h), réservées aux membres de la salle.
 - Suppression de tous les fichiers de la salle lors de la purge.
 
-## 4. GIF
+## 4. Réponses écrites éphémères (D-P10)
+
+- Envoyées par **diffusion client** (*broadcast*) sur le canal privé de la salle : le message passe par le serveur temps réel sans être écrit dans une table, ni par nous, ni par Supabase.
+- Longueur maximale de 280 caractères, rendu en texte brut (pas de HTML).
+- Effacées de l'écran au changement de tour, et jamais conservées dans le stockage local du navigateur.
+- Accès au canal réservé aux membres de la salle (autorisation Realtime par RLS).
+- **Limite connue** : le contenu d'une diffusion client n'est pas signé par le serveur. Un membre de la salle pourrait techniquement afficher un faux message au nom du joueur désigné. Pour limiter ce risque, l'interface n'affiche que les réponses du joueur concerné par le tour (contrôle côté client) et le risque est restreint aux membres d'une salle privée. Une version signée (passage par une fonction serveur) est possible si le besoin apparaît.
+- Une capture d'écran par un autre joueur reste possible, comme dans toute messagerie. Un rappel est affiché la première fois qu'un joueur utilise la réponse écrite.
+
+## 5. GIF
 
 - Recherche via une fonction Edge qui garde la clé d'API côté serveur et applique le filtre de contenu du fournisseur.
 - `send_message` n'accepte que des URL du domaine du fournisseur (liste blanche).
 
-## 5. Confidentialité et conservation (D-S1)
+## 6. Confidentialité et conservation (D-S1)
 
 **Ce qui n'est jamais stocké :** les réponses, le contenu des défis réalisés, l'adresse IP en base, la localisation. L'email n'est stocké (par Supabase Auth) **que** si le joueur choisit l'option compte (D-T2).
 
@@ -59,17 +68,22 @@ Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms e
 
 Note : les journaux techniques de Supabase et de Vercel (requêtes, erreurs) sont conservés par ces services selon leurs propres règles. Ils ne contiennent aucune réponse, puisque les réponses ne transitent jamais par l'application.
 
-## 6. Âge et consentement (D-P1)
+## 7. Âge et consentement (D-P1)
 
 ✅ (D-P1 validée) Une confirmation 18+ est requise avant d'entrer dans une salle. Une option permet de limiter la partie au niveau 3. Le droit de refus est rappelé à l'écran avant les niveaux 4 et 5.
 
-## 7. En-têtes et configuration Vercel (Phase 8)
+## 8. En-têtes et configuration Vercel
 
 - `Content-Security-Policy` stricte (scripts du domaine uniquement ; connexions vers `*.supabase.co` et le fournisseur de GIF).
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimale.
 - `X-Frame-Options: DENY` (pas d'intégration dans une iframe).
 
-## 8. Gestion des secrets
+## 9. PWA
+
+- Le service worker ne met en cache que les fichiers de l'application (même origine) : jamais les requêtes Supabase, jamais de données de partie.
+- Navigation « réseau d'abord » : la version en ligne est toujours prioritaire ; le cache ne sert qu'à démarrer plus vite et en cas de coupure.
+
+## 10. Gestion des secrets
 
 - `.env.local` est ignoré par Git ; `.env.example` ne contient que des noms de variables.
 - Les secrets sont stockés dans Vercel (variables d'environnement) et dans Supabase (secrets des fonctions Edge).
