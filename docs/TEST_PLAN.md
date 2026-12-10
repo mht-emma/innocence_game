@@ -77,3 +77,8 @@
 | 2026-12-10 | 3.13 | Sons : moteur instrumenté (comptage des oscillateurs créés) pendant une partie | ✅ 19 sons déclenchés sur un tour, aucun plantage. ⚠ Le rendu à l'oreille reste à juger par le PO sur téléphone |
 | 2026-12-10 | 1.11 | Banque 360 cartes : validateur + 2 000 tirages + 6 parties consécutives | ✅ 0 répétition sur 6 parties |
 | 2026-12-10 | 3.14 | Mémoire des cartes vues après une partie courte | ✅ 15 identifiants enregistrés, rien d'autre |
+| 2026-12-10 | 4 | Suite SQL (`supabase/tests/run.sh`) sur PostgreSQL 16 + imitation de Supabase : identité, validation, anti-triche (accès direct aux tables, fonctions internes), rejoindre, pseudo pris, salle pleine, étrangers et canal temps réel, prêt, paramètres, expulsion, départ et retour, déconnexion → absent → retour, transfert d'hôte, fermeture, purge, invités abandonnés | ✅ 61/61 ; migrations ré-exécutables |
+| 2026-12-10 | 4 | Concurrence (`concurrency.sh`) : 6 candidats simultanés pour 1 place, 5 tours | ✅ Toujours 1 entrée, 5 refus, 4 sièges distincts |
+| 2026-12-10 | 4 | Bout en bout, 3 navigateurs (passerelle locale vers la vraie base + faux client Supabase) : création, lien d'invitation, pseudo pris, prêt, paramètres, expulsion, déconnexion, retour, fermeture | ✅ Synchronisation < 0,4 s en local ; **1 défaut trouvé et corrigé** (deux réglages rapides s'écrasaient) |
+| 2026-12-10 | 4 | Bout en bout, 5 navigateurs : 5e joueur refusé, départ de l'hôte → couronne à Bob, démo toujours accessible | ✅ |
+| 2026-12-10 | 4 | ⚠ **Non testé** : vrai Supabase (temps réel, emails de connexion) — pas d'accès de l'agent (option B) | ⬜ Checklist du guide, étape 6 |

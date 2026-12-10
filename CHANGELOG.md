@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté — 2026-12-10 (nuit) · Phase 4 : multijoueur réel (salle d'attente)
+- **Base Supabase** : tables `rooms`, `players`, `cards` (366 cartes), 9 fonctions RPC (créer, rejoindre, prêt, paramètres, expulser, quitter, fermer, signal de vie, état de la salle), canal temps réel privé par salle, maintenance planifiée (déconnectés, absents, transfert d'hôte, purge des salles et des invités abandonnés).
+- **Sécurité** : aucun accès direct aux tables, joueur déduit de la session, fonctions internes inaccessibles, anti-abus.
+- `supabase/INSTALL.sql` : installation en un seul collage, ré-exécutable ; guide `docs/INSTALL_SUPABASE.md`.
+- **Frontend** : connexion invité automatique, option compte par email (lien de confirmation, place conservée), salle d'attente synchronisée en temps réel, statut en ligne, expulsion, fermeture de salle pour tous, écrans d'erreur clairs. Démo toujours disponible (`/demo`).
+- **Tests** : 61 vérifications SQL, test de concurrence (6 candidats pour 1 place), parcours à 3 et 5 navigateurs sur une passerelle locale.
+
+### Corrigé
+- Deux réglages de partie modifiés très vite ne s'écrasent plus.
+
+
 ### Ajouté — 2026-12-10 (soir) · Navigation, sons, banque étendue
 - **Navigation** : barre en bas (Accueil, Rejoindre, Comment jouer, Réglages) hors partie ; **menu de partie** toujours visible dans une salle (Reprendre, Comment jouer, Réglages, Quitter avec confirmation). Le bouton retour d'Android ou du navigateur ouvre la confirmation au lieu de quitter.
 - Écran **Comment jouer** et page **Réglages** (sons, vibrations, animations, installation).

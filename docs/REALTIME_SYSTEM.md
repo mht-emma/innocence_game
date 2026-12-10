@@ -1,6 +1,8 @@
 # Système temps réel et multijoueur — INNOCENCE
 
-> Statut : **proposition à valider** (Phase 4).
+> Statut : **implémenté en Phase 4** (salle d'attente). Code : `src/lib/realtime/useLiveRoom.ts`, `supabase/migrations/20261211000001_rooms_players.sql`.
+>
+> Valeurs retenues : signal de vie toutes les **15 s** ; sans signal depuis **45 s** → « déconnecté » ; **2 min** de délai de grâce → « absent » ; contrôle global chaque minute (`pg_cron`) et à chaque signal de vie. Chaque événement provoque le rechargement du snapshot versionné (D-T10).
 
 ## 1. Modèle : état serveur + notifications
 

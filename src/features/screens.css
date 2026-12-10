@@ -896,3 +896,64 @@
   color: var(--paper);
   font-family: var(--font-display);
 }
+
+/* ————————————————————— Lobby : expulsion, erreurs, attente ————————————————————— */
+.seat {
+  position: relative;
+}
+.seat__kick {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-700);
+  color: var(--mist);
+  font-size: 18px;
+}
+.seat__kick:hover {
+  color: var(--danger);
+}
+.seat .player {
+  padding-right: 60px;
+}
+.lobby__error {
+  margin-bottom: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--danger) 16%, var(--ink-800));
+  color: var(--paper);
+  font-size: var(--fs-sm);
+}
+.lobby__wait {
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+.live-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--mist);
+}
+.live-flag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+.live-flag.is-on .dot {
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+.center-screen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s-4);
+}

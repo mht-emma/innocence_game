@@ -13,7 +13,8 @@ Une mascotte malicieuse, maître du jeu, guide les joueurs à travers 5 niveaux 
 |---|---|
 | Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (frontend en mode démo, PWA, navigation, sons) · banque de 366 cartes |
 | À valider par le PO | Banque de cartes (`docs/CARTES.md`) |
-| Prochaine phase | Phase 4 : backend Supabase et multijoueur réel |
+| Phase 4 | Multijoueur réel (salle d'attente) développé et testé ; **à installer** : [`docs/INSTALL_SUPABASE.md`](docs/INSTALL_SUPABASE.md) |
+| Prochaine phase | Phase 5 : moteur de jeu en ligne |
 | Dépôt GitHub `innocence_game` | Créé, vide avant ce premier commit |
 | Supabase « Jeu de l'innocence » | Créé, vide (aucune migration, aucune table) |
 | Vercel | Créé, aucun déploiement |
@@ -39,6 +40,7 @@ Le suivi détaillé se trouve dans [`PLAN.md`](PLAN.md). Les décisions en atten
 | [`docs/SECURITY.md`](docs/SECURITY.md) | Sécurité, confidentialité, conservation des données |
 | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Stratégie et scénarios de test |
 | [`docs/CARTES.md`](docs/CARTES.md) | Banque de cartes, version lisible pour la relecture |
+| [`docs/INSTALL_SUPABASE.md`](docs/INSTALL_SUPABASE.md) | Installer le multijoueur : Supabase et Vercel, pas à pas |
 
 ## Stack
 
@@ -59,11 +61,12 @@ npm run build      # build de production dans dist/
 npm run typecheck  # vérification TypeScript
 npm run cards:check   # vérifie la banque de cartes
 npm run cards:report  # régénère docs/CARTES.md après modification des cartes
+npm run db:build      # régénère la migration des cartes et supabase/INSTALL.sql
 ```
 
 ### Modifier une carte
 
-Les cartes sont dans `supabase/seed/cards/level-N.json`. Après modification : `npm run cards:check`, puis `npm run cards:report`. Le build refuse une banque invalide.
+Les cartes sont dans `supabase/seed/cards/level-N.json`. Après modification : `npm run cards:check`, `npm run cards:report`, puis `npm run db:build` et recoller `supabase/INSTALL.sql` dans Supabase. Le build refuse une banque invalide.
 
 ### Ce que l'on voit aujourd'hui (mode démo)
 
@@ -74,7 +77,8 @@ L'application tourne **sans serveur** : la salle se remplit de trois joueurs sim
 | `/` | Accueil |
 | `/rejoindre` | Saisie d'un code de salle |
 | `/profil` | Âge, invité ou compte, pseudo, avatar |
-| `/salle/CODE` | Salle d'attente → partie → écran final |
+| `/salle/CODE` | Salle réelle (si Supabase est configuré), sinon démo |
+| `/demo` | Démo locale avec joueurs simulés |
 | `/regles` | Comment jouer |
 | `/reglages` | Réglages (sons, vibrations, animations, installation) |
 | `/design` | Référence du design system (couleurs, typo, mascotte, avatars, composants) |

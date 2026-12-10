@@ -10,9 +10,11 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "cards:check": "node scripts/validate-cards.mjs",
-    "cards:report": "node scripts/cards-report.mjs"
+    "cards:report": "node scripts/cards-report.mjs",
+    "db:build": "node scripts/build-sql.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.50.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-icons": "^5.5.0"

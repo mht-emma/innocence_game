@@ -76,12 +76,14 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 |---|---|---|
 | D-T1 | 🟢 | **Vite + React + TypeScript** (SPA). |
 | D-T2 | 🟢 **modifiée par le PO** | **Le joueur choisit** : (a) **jouer en invité** (session anonyme Supabase, aucune donnée personnelle) ou (b) **utiliser un compte** (lien magique par email, via Supabase Auth). Le compte permet de retrouver son pseudo et son avatar sur un autre appareil, et de reprendre sa place depuis un autre appareil. Un invité peut convertir sa session en compte sans perdre sa place (liaison d'identité Supabase). **Aucun historique de parties, aucune réponse** n'est attaché au compte : le principe de confidentialité est inchangé. |
-| D-T3 | 🟢 | Migrations SQL dans `supabase/migrations/`, appliquées par la CLI Supabase. |
+| D-T3 | 🟢 (mis à jour 2026-12-10) | Migrations SQL versionnées dans `supabase/migrations/`. **Installation manuelle par le PO (option B)** : un fichier unique généré, `supabase/INSTALL.sql`, collé dans l'éditeur SQL de Supabase. Migrations ré-exécutables. Guide : `docs/INSTALL_SUPABASE.md`. |
 | D-T4 | 🟡 | Fournisseur de GIF : à évaluer en Phase 6. |
 | D-T5 | 🟢 | Domaine Vercel par défaut en V1. |
 | D-T6 | 🔵 | **CSS natif + variables CSS** au lieu de Tailwind. Le design system est sur mesure et très expressif : des feuilles de style par composant, branchées sur des jetons, restent plus lisibles qu'une longue liste de classes utilitaires, sans dépendance de build. |
 | D-T7 | 🔵 | **Animations CSS** (keyframes, transitions) au lieu de Motion en Phase 3. Motion pourra être ajouté pour les animations complexes (réordonnancement du classement) si le besoin apparaît. |
 | D-T8 | 🔵 | Icônes via **react-icons**, qui contient les jeux **Lucide** (`react-icons/lu`) et **Phosphor** (`react-icons/pi`) : les deux bibliothèques autorisées dans un seul paquet. |
+| D-T10 | 🔵 (2026-12-10) | **Synchronisation par rechargement de l'état** : chaque événement temps réel déclenche le rechargement du snapshot complet (avec numéro de version) plutôt que l'application de deltas. Plus simple et plus robuste pour 4 joueurs au maximum ; aucun état n'est déduit côté client. |
+| D-T11 | 🔵 (2026-12-10) | **Aucun accès direct aux tables**, même en lecture : tout passe par les fonctions RPC (le document initial prévoyait des lectures filtrées par RLS ; c'est encore plus strict). |
 | D-T9 | 🔵 | **Mini-routeur maison** (≈ 60 lignes) au lieu de React Router : moins de 10 routes, un seul écran à états pour la salle. Remplaçable sans impact si le besoin grandit. |
 
 ### 2.5 Confidentialité
@@ -111,4 +113,5 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | 2026-12-09 | D-T6 à D-T9 | Choix techniques signalés | Lead Developer |
 | 2026-12-10 | D-P10, D-P11 | Réponses à distance A + B + C ; PWA | Product Owner |
 | 2026-12-10 | Ordre | Banque de cartes avant la Phase 4 | Product Owner |
+| 2026-12-10 | Phase 4 | Option B : installation manuelle de Supabase par le PO | Product Owner |
 | 2026-12-10 | D-P12, D-C4, D-A5 | Navigation, banque 360 + mémoire des cartes vues, sons avancés | Product Owner → Lead Developer |

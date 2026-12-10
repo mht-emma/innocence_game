@@ -1,37 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { LuCopy, LuShare2, LuSlidersHorizontal, LuFlaskConical } from 'react-icons/lu';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { LuFlaskConical, LuRotateCcw } from 'react-icons/lu';
+import { Mascot } from '../../components/mascot/Mascot';
 import { Button } from '../../components/ui/Button';
-import { GameMenu, useBackGuard } from '../../components/ui/Nav';
-import { Segmented, Sheet, Toggle } from '../../components/ui/Controls';
-import { MascotSays, PlayerChip } from '../../components/ui/GameBits';
+import { Toggle } from '../../components/ui/Controls';
+import { useBackGuard } from '../../components/ui/Nav';
 import { getLevel } from '../../lib/levels';
+import { useLiveRoom } from '../../lib/realtime/useLiveRoom';
 import { navigate } from '../../lib/router';
+import { play } from '../../lib/sound';
 import { profile, useStore } from '../../lib/storage';
-import { useDemoGame, type Settings } from '../game/demoEngine';
+import { api, ensureSession, GameError, type ServerSettings } from '../../lib/supabase/api';
+import { isLive } from '../../lib/supabase/client';
+import { useDemoGame } from '../game/demoEngine';
 import { GameView } from '../game/GameView';
 import { ResultsView } from '../results/ResultsView';
-import { play } from '../../lib/sound';
+import { LobbyView, type LobbyPlayer, type LobbySettings } from './LobbyView';
 
-/**
- * Écran unique de la salle : lobby → partie → résultats, piloté par l'état (SCREENS_AND_FLOWS §1).
- * Phase 3 : branché sur le moteur de démonstration local.
- */
-export function RoomScreen({ code }: { code: string }) {
-  const me = useStore(profile);
-  useEffect(() => {
-    if (!me.nickname || !me.ageConfirmed) navigate(`/profil?suite=rejoindre&code=${code}`, { replace: true });
-  }, [me.nickname, me.ageConfirmed, code]);
-  if (!me.nickname || !me.ageConfirmed) return null;
-  return <Room code={code} nickname={me.nickname} avatarId={me.avatarId} />;
-}
-
-function Room({ code, nickname, avatarId }: { code: string; nickname: string; avatarId: string }) {
-  const { state, dispatch } = useDemoGame({ nickname, avatarId });
-  useBackGuard();
-  const levelId = state.phase === 'lobby' ? 1 : state.deck[state.cardIndex]?.level ?? 5;
+/** Applique la couleur du niveau à la lueur ambiante. */
+function useLevelGlow(levelId: number) {
   const level = getLevel(levelId);
-
-  // La lueur ambiante prend la couleur du niveau
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty('--level', level.color);
@@ -41,147 +28,248 @@ function Room({ code, nickname, avatarId }: { code: string; nickname: string; av
       root.style.removeProperty('--level-on');
     };
   }, [level.color, level.onColor]);
+  return level;
+}
 
-  if (state.phase === 'lobby') return <Lobby code={code} state={state} dispatch={dispatch} />;
+/** Profil requis (pseudo, avatar, 18+) avant d'entrer dans une salle. */
+function useProfileGate(next: string) {
+  const me = useStore(profile);
+  const ok = !!me.nickname && !!me.avatarId && me.ageConfirmed;
+  useEffect(() => {
+    if (!ok) navigate(next, { replace: true });
+  }, [ok, next]);
+  return ok ? me : null;
+}
+
+/* ═══════════════════════ Salle réelle (Supabase) ═══════════════════════ */
+
+export function RoomScreen({ code }: { code: string }) {
+  if (!isLive) return <DemoRoomScreen code={code} />;
+  return <LiveRoomScreen code={code} />;
+}
+
+function LiveRoomScreen({ code }: { code: string }) {
+  const me = useProfileGate(`/profil?suite=rejoindre&code=${code}`);
+  const [ids, setIds] = useState<{ roomId: string; playerId: string } | null>(null);
+  const [joinError, setJoinError] = useState<GameError | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  // Entrer dans la salle (ou y revenir : le serveur reconnaît le joueur et lui rend sa place)
+  useEffect(() => {
+    if (!me) return;
+    let cancelled = false;
+    setJoinError(null);
+    (async () => {
+      try {
+        await ensureSession();
+        const r = await api.joinRoom(code, me.nickname, me.avatarId, me.ageConfirmed);
+        if (!cancelled) setIds({ roomId: r.room_id, playerId: r.player_id });
+      } catch (e) {
+        if (!cancelled) setJoinError(e instanceof GameError ? e : new GameError('UNKNOWN', 'Impossible d’entrer dans la salle.'));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [code, me, attempt]);
+
+  if (!me) return null;
+  if (joinError) {
+    return (
+      <EndScreen
+        expression={joinError.code === 'NETWORK' ? 'sleepy' : 'surprise'}
+        title="Impossible d’entrer"
+        message={joinError.message}
+        retry={joinError.code === 'NETWORK' || joinError.code === 'UNKNOWN' ? () => setAttempt((n) => n + 1) : undefined}
+        extra={
+          joinError.code === 'NICKNAME_TAKEN' ? (
+            <Button variant="quiet" block onClick={() => navigate(`/profil?suite=rejoindre&code=${code}`)}>
+              Changer de pseudo
+            </Button>
+          ) : undefined
+        }
+      />
+    );
+  }
+  if (!ids) return <LoadingScreen text="Connexion à la salle…" />;
+  return <LiveRoom roomId={ids.roomId} playerId={ids.playerId} />;
+}
+
+function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
+  useBackGuard();
+  useLevelGlow(1);
+  const { snapshot, online, connected, ended } = useLiveRoom(roomId, playerId);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  // Paramètres en cours d'envoi : cumulés pour que deux réglages rapides ne s'écrasent pas
+  const [draft, setDraft] = useState<LobbySettings | null>(null);
+  const server = snapshot?.room.settings;
+  useEffect(() => {
+    if (draft && server && server.timer_seconds === draft.timer && server.max_level === draft.maxLevel && server.surprises === draft.surprises) setDraft(null);
+  }, [server, draft]);
+
+  const act = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e instanceof GameError ? e.message : 'Action impossible. Réessaie.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const players: LobbyPlayer[] = useMemo(() => {
+    if (!snapshot) return [];
+    return snapshot.players.map((p) => ({
+      id: p.id,
+      nickname: p.nickname,
+      avatarId: p.avatar_id,
+      isHost: p.is_host,
+      ready: p.is_ready,
+      // Presence donne un indicateur immédiat ; le serveur reste la référence pour l'absence
+      status: p.status === 'connected' && connected && online.size > 0 && !online.has(p.id) && p.id !== snapshot.you ? 'disconnected' : p.status,
+      isYou: p.id === snapshot.you,
+    }));
+  }, [snapshot, online, connected]);
+
+  if (ended) return <EndScreen expression={ended.kind === 'kicked' ? 'smug' : 'sleepy'} title={ended.kind === 'kicked' ? 'Tu as été expulsé' : 'La salle est fermée'} message={ended.message} />;
+  if (!snapshot) return <LoadingScreen text="Chargement de la salle…" />;
+
+  const s = snapshot.room.settings;
+  const settings: LobbySettings = draft ?? { timer: s.timer_seconds, maxLevel: s.max_level, surprises: s.surprises };
+  const you = players.find((p) => p.isYou);
+
+  if (snapshot.room.status !== 'lobby') {
+    return (
+      <EndScreen
+        expression="wink"
+        title="La partie est lancée"
+        message="Le moteur de jeu en ligne arrive à la prochaine étape (Phase 5). La salle, les joueurs et la synchronisation sont déjà réels."
+      />
+    );
+  }
+
+  return (
+    <LobbyView
+      code={snapshot.room.code}
+      players={players}
+      settings={settings}
+      busy={busy}
+      error={error}
+      flag={
+        <span className={`live-flag ${connected ? 'is-on' : ''}`}>
+          <span className="dot" aria-hidden="true" />
+          {connected ? 'En ligne' : 'Reconnexion…'}
+        </span>
+      }
+      onToggleReady={() => act(() => api.setReady(roomId, !you?.ready))}
+      onSettings={(patch) => {
+        const merged = { ...settings, ...patch };
+        setDraft(merged);
+        const next: ServerSettings = { timer_seconds: merged.timer, max_level: merged.maxLevel, surprises: merged.surprises };
+        void act(() => api.updateSettings(roomId, next)).then(() => undefined);
+      }}
+      onKick={(id) => act(() => api.kick(roomId, id))}
+      onCloseRoom={() => act(async () => {
+        await api.close(roomId);
+        navigate('/');
+      })}
+      onQuit={() => act(async () => {
+        await api.leave(roomId).catch(() => undefined);
+        navigate('/');
+      })}
+      onStart={() => undefined}
+      startUnavailable="Lancement : bientôt disponible"
+    />
+  );
+}
+
+/* ═══════════════════════ Démo locale ═══════════════════════ */
+
+export function DemoRoomScreen({ code = 'DEMO42' }: { code?: string }) {
+  const me = useProfileGate('/profil?suite=demo');
+  if (!me) return null;
+  return <DemoRoom code={code} nickname={me.nickname} avatarId={me.avatarId} />;
+}
+
+function DemoRoom({ code, nickname, avatarId }: { code: string; nickname: string; avatarId: string }) {
+  const { state, dispatch } = useDemoGame({ nickname, avatarId });
+  useBackGuard();
+  const level = useLevelGlow(state.phase === 'lobby' ? 1 : state.deck[state.cardIndex]?.level ?? 5);
+
+  if (state.phase === 'lobby') {
+    const s = state.settings;
+    return (
+      <LobbyView
+        code={code}
+        players={state.players.map((p) => ({ id: p.id, nickname: p.nickname, avatarId: p.avatarId, isHost: p.isHost, ready: p.ready, status: p.status, isYou: p.isYou }))}
+        settings={{ timer: s.timer, maxLevel: s.maxLevel, surprises: s.surprises }}
+        settingsSuffix={s.shortGame ? ', partie courte' : ', partie complète'}
+        flag={
+          <span className="demo-flag">
+            <LuFlaskConical aria-hidden="true" /> Démo locale, joueurs simulés
+          </span>
+        }
+        extraSettings={
+          <Toggle label="Démo : partie courte" description="3 cartes par niveau au lieu de 10, pour tester vite." checked={s.shortGame} onChange={(shortGame) => dispatch({ type: 'settings', patch: { shortGame } })} />
+        }
+        onSettings={(patch) => dispatch({ type: 'settings', patch })}
+        onToggleReady={() => dispatch({ type: 'toggleReady' })}
+        onStart={() => dispatch({ type: 'start' })}
+        onKick={(id) => dispatch({ type: 'kick', playerId: id })}
+        onQuit={() => navigate('/')}
+      />
+    );
+  }
   if (state.phase === 'finished') return <ResultsView state={state} onReplay={() => dispatch({ type: 'replay' })} onQuit={() => navigate('/')} />;
   return <GameView state={state} dispatch={dispatch} level={level} />;
 }
 
-type Game = ReturnType<typeof useDemoGame>;
+/* ═══════════════════════ Écrans d'état ═══════════════════════ */
 
-function Lobby({ code, state, dispatch }: { code: string; state: Game['state']; dispatch: Game['dispatch'] }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  // Son d'arrivée d'un joueur
-  const count = useRef(state.players.length);
-  useEffect(() => {
-    if (state.players.length > count.current) play('join');
-    count.current = state.players.length;
-  }, [state.players.length]);
-  const [copied, setCopied] = useState(false);
-  const you = state.players.find((p) => p.isYou)!;
-  const allReady = state.players.length >= 2 && state.players.every((p) => p.ready);
-  const link = `${window.location.origin}/salle/${code}`;
-  const empty = 4 - state.players.length;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* presse-papiers indisponible */
-    }
-  };
-  const share = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Innocence', text: 'Rejoins ma salle sur Innocence', url: link });
-      } catch {
-        /* partage annulé */
-      }
-    } else copy();
-  };
-
-  const s = state.settings;
-  const settingsSummary = `${s.timer ? `${s.timer} s par carte` : 'Sans chrono'}, jusqu’au niveau ${s.maxLevel}${s.surprises ? ', surprises activées' : ''}${s.shortGame ? ', partie courte' : ', partie complète'}`;
-
+function LoadingScreen({ text }: { text: string }) {
   return (
-    <main className="screen lobby">
-      <div className="topbar">
-        <span className="demo-flag">
-          <LuFlaskConical aria-hidden="true" /> Démo locale, joueurs simulés
-        </span>
-        <GameMenu onQuit={() => navigate('/')} quitNote="Tu quittes la salle d’attente. Tu pourras revenir avec le code tant que la partie n’a pas commencé." />
-      </div>
+    <main className="screen center-screen" aria-busy="true">
+      <Mascot expression="sleepy" size={160} />
+      <p className="muted">{text}</p>
+    </main>
+  );
+}
 
-      <section className="invite">
-        <p className="invite__label">Code de la salle</p>
-        <p className="invite__code tabular" aria-label={code.split('').join(' ')}>
-          {code.split('').map((c, i) => (
-            <span key={i}>{c}</span>
-          ))}
-        </p>
-        <div className="invite__actions">
-          <Button variant="quiet" icon={<LuCopy />} onClick={copy}>
-            {copied ? 'Lien copié' : 'Copier le lien'}
-          </Button>
-          <Button variant="quiet" icon={<LuShare2 />} onClick={share}>
-            Inviter
-          </Button>
-        </div>
-      </section>
-
-      <section className="seats" aria-label="Joueurs">
-        <div className="seats__head">
-          <h2 className="section-title">Autour de la table</h2>
-          <span className="muted tabular">{state.players.length} / 4</span>
-        </div>
-        <ul className="seats__list">
-          {state.players.map((p) => (
-            <li key={p.id}>
-              <PlayerChip nickname={p.nickname} avatarId={p.avatarId} isHost={p.isHost} ready={p.ready} status={p.status} you={p.isYou} />
-            </li>
-          ))}
-          {Array.from({ length: empty }, (_, i) => (
-            <li key={`empty-${i}`} className="seat-empty">
-              <span className="seat-empty__ring" aria-hidden="true" />
-              Place libre
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {you.isHost && (
-        <button className="host-settings" onClick={() => setSettingsOpen(true)}>
-          <LuSlidersHorizontal aria-hidden="true" />
-          <span>
-            <span className="host-settings__title">Paramètres de la partie</span>
-            <span className="host-settings__summary">{settingsSummary}</span>
-          </span>
-        </button>
-      )}
-
-      <div className="lobby__footer stack">
-        {!allReady && state.players.length >= 2 && you.ready && <MascotSays expression="sleepy" size={72}>On attend les retardataires…</MascotSays>}
-        <Button variant={you.ready ? 'ghost' : 'paper'} size="lg" block onClick={() => {
-            play(you.ready ? 'pass' : 'points');
-            dispatch({ type: 'toggleReady' });
-          }}>
-          {you.ready ? 'Je ne suis plus prêt' : 'Je suis prêt'}
-        </Button>
-        {you.isHost && (
-          <Button variant="turquoise" size="lg" block disabled={!allReady} onClick={() => dispatch({ type: 'start' })}>
-            {allReady ? 'Lancer la partie' : state.players.length < 2 ? 'En attente d’un joueur' : 'En attente des joueurs'}
+function EndScreen({
+  expression,
+  title,
+  message,
+  retry,
+  extra,
+}: {
+  expression: 'surprise' | 'sleepy' | 'smug' | 'wink';
+  title: string;
+  message: string;
+  retry?: () => void;
+  extra?: ReactNode;
+}) {
+  useEffect(() => play(expression === 'wink' ? 'boing' : 'pass'), [expression]);
+  return (
+    <main className="screen center-screen">
+      <Mascot expression={expression} size={180} />
+      <h1 className="page-title">{title}</h1>
+      <p className="muted" style={{ maxWidth: '34ch' }}>
+        {message}
+      </p>
+      <div className="stack" style={{ width: '100%' }}>
+        {retry && (
+          <Button variant="turquoise" size="lg" block icon={<LuRotateCcw />} onClick={retry}>
+            Réessayer
           </Button>
         )}
-      </div>
-
-      <Sheet open={settingsOpen} title="Paramètres de la partie" onClose={() => setSettingsOpen(false)}>
-        <Segmented<number>
-          label="Temps par carte"
-          value={s.timer}
-          onChange={(timer) => dispatch({ type: 'settings', patch: { timer } })}
-          options={[15, 30, 45, 60, 90].map((v) => ({ value: v, label: `${v} s` })).concat({ value: 0, label: 'Sans' })}
-        />
-        <p className="muted" style={{ fontSize: 'var(--fs-sm)', marginTop: 'calc(var(--s-3) * -1)' }}>
-          Les défis ont le double de temps.
-        </p>
-        <Segmented<Settings['maxLevel']>
-          label="Jusqu’où aller ?"
-          value={s.maxLevel}
-          onChange={(maxLevel) => dispatch({ type: 'settings', patch: { maxLevel } })}
-          options={[
-            { value: 3, label: 'Attraction' },
-            { value: 4, label: 'Sans filtre' },
-            { value: 5, label: 'Zone rouge' },
-          ]}
-        />
-        <Toggle label="Cartes surprises" description="Une ou deux par niveau, à la place d’une question." checked={s.surprises} onChange={(surprises) => dispatch({ type: 'settings', patch: { surprises } })} />
-        <Toggle label="Démo : partie courte" description="3 cartes par niveau au lieu de 10, pour tester vite." checked={s.shortGame} onChange={(shortGame) => dispatch({ type: 'settings', patch: { shortGame } })} />
-        <Button variant="turquoise" block onClick={() => setSettingsOpen(false)}>
-          Enregistrer
+        {extra}
+        <Button variant={retry ? 'ghost' : 'turquoise'} size="lg" block onClick={() => navigate('/')}>
+          Retour à l’accueil
         </Button>
-      </Sheet>
+      </div>
     </main>
   );
 }

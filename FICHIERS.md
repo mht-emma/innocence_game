@@ -19,8 +19,13 @@ innocence_game/
 ├── .gitignore / .env.example     Exclusions Git / noms des variables d'environnement
 ├── scripts/
 │   ├── validate-cards.mjs        Vérifie la banque de cartes (exécuté avant chaque build)
-│   └── cards-report.mjs          Génère docs/CARTES.md pour la relecture
-├── supabase/seed/cards/          Banque de cartes (source de vérité) : level-1…5.json, tiebreak.json
+│   ├── cards-report.mjs          Génère docs/CARTES.md pour la relecture
+│   └── build-sql.mjs             Génère la migration des cartes et supabase/INSTALL.sql
+├── supabase/
+│   ├── INSTALL.sql               ⭐ Installation complète de la base (à coller dans Supabase), généré
+│   ├── migrations/               Migrations SQL horodatées (1 salles/joueurs/sécurité, 2 maintenance, 3 cartes générée)
+│   ├── seed/cards/               Banque de cartes (source de vérité) : level-1…5.json, tiebreak.json
+│   └── tests/                    Tests SQL locaux : imitation de Supabase, suite de tests, concurrence, run.sh
 ├── public/
 │   ├── favicon.svg               Médaillon (spirale + étincelle)
 │   ├── manifest.webmanifest      Manifeste PWA
@@ -35,6 +40,8 @@ innocence_game/
 │   │   ├── tokens.css            Jetons du design system (couleurs, typo, espacements, ombres, mouvement)
 │   │   └── base.css              Reset, coque « table de nuit » + lueur du niveau, mise en page des écrans
 │   ├── lib/
+│   │   ├── supabase/             client.ts (mode réel ou démo), api.ts (appels RPC, erreurs en français, invité/compte)
+│   │   ├── realtime/             useLiveRoom.ts (snapshot, canal privé, présence, signal de vie)
 │   │   ├── router.tsx            Mini-routeur (navigate, useLocation, matchPath, Link)
 │   │   ├── storage.ts            Préférences, profil local, cartes déjà vues (localStorage protégé)
 │   │   ├── levels.ts             Les 5 niveaux : nom, couleur, réplique d'intro
@@ -50,7 +57,7 @@ innocence_game/
 │   └── features/
 │       ├── home/                 E1 Accueil
 │       ├── profile/              E2–E4 Profil (18+, invité/compte, pseudo, avatar), Rejoindre
-│       ├── lobby/                E5–E6 Salle : écran unique à états (lobby → partie → fin)
+│       ├── lobby/                Salle : LobbyView (commun), RoomScreen (mode réel + démo), écrans d'état
 │       ├── game/                 E7–E12 Intro de niveau, tour, fin de niveau + moteur de DÉMO provisoire
 │       ├── results/              E14 Écran final (podium, scores, badges, rejouer)
 │       ├── rules/                Comment jouer (écran /regles + contenu réutilisé dans le menu)
@@ -64,12 +71,8 @@ innocence_game/
 
 | Dossier | Phase | Contenu |
 |---|---|---|
-| `src/lib/supabase/` | 4 | Client Supabase, types générés, appels RPC typés ← **SERVICES** |
-| `src/lib/realtime/` | 4 | Abonnements, presence, reconnexion ← **SERVICES** |
 | `src/features/chat/` | 6 | Chat de salle |
-| `supabase/migrations/` | 4 | Migrations SQL horodatées ← **MIGRATIONS** |
 | `supabase/functions/` | 6 | Fonction Edge proxy GIF |
-| `supabase/tests/` | 4 | Tests pgTAP ← **TESTS SQL** |
 | `tests/unit/`, `tests/e2e/` | 4–7 | Vitest, Playwright multijoueur ← **TESTS** |
 
 ## 3. Où trouver quoi

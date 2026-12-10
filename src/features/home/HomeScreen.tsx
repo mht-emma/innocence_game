@@ -2,6 +2,8 @@ import { LuDownload } from 'react-icons/lu';
 import { Mascot } from '../../components/mascot/Mascot';
 import { Button } from '../../components/ui/Button';
 import { useInstall } from '../../lib/install';
+import { isLive } from '../../lib/supabase/client';
+import { LuFlaskConical } from 'react-icons/lu';
 import { navigate } from '../../lib/router';
 import { play } from '../../lib/sound';
 
@@ -28,6 +30,11 @@ export function HomeScreen() {
         <Button variant="ghost" size="lg" block onClick={() => navigate('/rejoindre')}>
           Rejoindre avec un code
         </Button>
+        {isLive && (
+          <button className="demo-link" onClick={() => navigate('/profil?suite=demo')}>
+            <LuFlaskConical aria-hidden="true" /> Essayer seul en démo, avec des joueurs simulés
+          </button>
+        )}
         <p className="home__fine muted">De 2 à 4 joueurs, réservé aux adultes. Chaque joueur sur son téléphone, ensemble ou à distance.</p>
         {(status === 'prompt' || status === 'ios') && (
           <button className="demo-link home__install" onClick={() => navigate('/reglages')}>

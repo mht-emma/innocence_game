@@ -4,7 +4,7 @@ import { Button } from '../components/ui/Button';
 import { BottomNav } from '../components/ui/Nav';
 import { DesignScreen } from '../features/design/DesignScreen';
 import { HomeScreen } from '../features/home/HomeScreen';
-import { RoomScreen } from '../features/lobby/RoomScreen';
+import { DemoRoomScreen, RoomScreen } from '../features/lobby/RoomScreen';
 import { JoinScreen } from '../features/profile/JoinScreen';
 import { ProfileScreen } from '../features/profile/ProfileScreen';
 import { RulesScreen } from '../features/rules/RulesScreen';
@@ -32,6 +32,7 @@ export function App() {
   else if (pathname === '/regles') screen = <RulesScreen />;
   else if (pathname === '/reglages') screen = <SettingsScreen />;
   else if (pathname === '/design') screen = <DesignScreen />;
+  else if (pathname === '/demo') screen = <DemoRoomScreen />;
   else if (room) screen = <RoomScreen key={room.code} code={room.code.toUpperCase()} />;
   else screen = <NotFound />;
 

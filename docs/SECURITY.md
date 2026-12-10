@@ -13,22 +13,15 @@
 | Spam du chat | Flot de messages | Limite de débit par joueur (ex. 5 messages / 5 s), longueur ≤ 500 caractères |
 | Fuite de secrets | Clé `service_role` dans le dépôt | `.gitignore`, aucune clé secrète côté client, analyse des secrets sur GitHub |
 
-## 2. Row Level Security (principes)
+## 2. Row Level Security et droits (implémenté en Phase 4)
 
-RLS est **activée sur toutes les tables**.
-
-| Table | SELECT | INSERT / UPDATE / DELETE (client) |
-|---|---|---|
-| rooms | Membres de la salle | ❌ (RPC uniquement) |
-| players | Membres de la salle | ❌ |
-| turns | Membres de la salle, tours déjà démarrés uniquement | ❌ |
-| turn_results, level_validations, player_badges, challenge_votes | Membres de la salle | ❌ |
-| chat_messages | Membres de la salle | ❌ (RPC `send_message`) |
-| cards | ❌ | ❌ |
-
-Fonction utilitaire : `private.is_room_member(room_id)`, qui teste l'existence d'une ligne `players` où `user_id = auth.uid()`, avec un statut autre que `kicked` et `left`.
-
-Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms entièrement qualifiés, pour éviter le détournement du chemin de recherche.
+- RLS est **activée sur toutes les tables** (`rooms`, `players`, `cards`) et **tous les droits sont retirés** aux rôles `anon` et `authenticated` (Supabase les accorde par défaut sur le schéma `public`). Les joueurs ne peuvent **ni lire ni écrire** directement les tables.
+- Tout passe par 9 fonctions RPC (`create_room`, `join_room`, `set_ready`, `update_settings`, `kick_player`, `leave_room`, `close_room`, `heartbeat`, `get_room_snapshot`) : `security definer`, `search_path` vide, exécutables uniquement par `authenticated` (une session invité ou un compte).
+- Le joueur est toujours déduit de `auth.uid()`, jamais d'un paramètre.
+- Les fonctions internes sont dans le schéma `private` (non exposé par l'API), sans droit d'exécution, y compris celles ajoutées plus tard (privilèges par défaut révoqués).
+- **Temps réel** : canal privé `room:<id>`. Les politiques RLS sur `realtime.messages` réservent la réception et l'envoi (presence, broadcast) aux membres actifs de la salle (`private.can_access_topic`). Un joueur expulsé perd l'accès immédiatement.
+- Anti-abus : 3 salles ouvertes maximum par personne ; pseudo nettoyé (caractères de contrôle et chevrons retirés) ; avatar vérifié dans une liste fermée ; paramètres vérifiés dans des listes fermées.
+- Tests : `supabase/tests/10_rooms.test.sql` (61 vérifications, dont les tentatives de triche) et `supabase/tests/concurrency.sh`.
 
 ## 3. Storage (chat)
 

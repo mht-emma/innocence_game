@@ -5,6 +5,8 @@ import { AVATARS } from '../../components/avatars/avatars';
 import { Button, IconButton } from '../../components/ui/Button';
 import { TextField } from '../../components/ui/Controls';
 import { navigate, useLocation } from '../../lib/router';
+import { api, ensureSession, GameError, linkOrSignInEmail } from '../../lib/supabase/api';
+import { isLive } from '../../lib/supabase/client';
 import { profile, useStore } from '../../lib/storage';
 import { CODE_ALPHABET } from './JoinScreen';
 
@@ -24,25 +26,80 @@ export function ProfileScreen() {
   const [email, setEmail] = useState(p.email);
   const [age, setAge] = useState(p.ageConfirmed);
   const [touched, setTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [mailSent, setMailSent] = useState<{ email: string; kind: 'linked' | 'sign_in'; next: string } | null>(null);
 
   const nickOk = nickname.trim().length >= 2 && nickname.trim().length <= 20;
   const emailOk = identity === 'guest' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const valid = nickOk && emailOk && age;
 
-  const submit = () => {
+  const suite = query.get('suite');
+
+  const submit = async () => {
     setTouched(true);
+    setServerError(null);
     if (!valid) return;
-    profile.set({ nickname: nickname.trim(), avatarId, identity, email: identity === 'account' ? email : '', ageConfirmed: true });
-    const code = query.get('suite') === 'rejoindre' && query.get('code') ? query.get('code')! : randomCode();
-    navigate(`/salle/${code}`);
+    const nick = nickname.trim();
+    profile.set({ nickname: nick, avatarId, identity, email: identity === 'account' ? email : '', ageConfirmed: true });
+
+    // Démo locale (serveur non configuré, ou démo demandée)
+    if (suite === 'demo') {
+      navigate('/demo');
+      return;
+    }
+    if (!isLive) {
+      navigate(suite === 'rejoindre' && query.get('code') ? `/salle/${query.get('code')}` : `/salle/${randomCode()}`);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await ensureSession();
+      let next = '/';
+      if (suite === 'rejoindre' && query.get('code')) {
+        next = `/salle/${query.get('code')}`;
+      } else {
+        const room = await api.createRoom(nick, avatarId, true);
+        next = `/salle/${room.code}`;
+      }
+      if (identity === 'account' && email) {
+        // Compte facultatif (D-T2) : on n'attend pas le clic sur le lien pour jouer
+        const kind = await linkOrSignInEmail(email.trim());
+        setMailSent({ email: email.trim(), kind, next });
+        return;
+      }
+      navigate(next);
+    } catch (e) {
+      setServerError(e instanceof GameError ? e.message : 'Une erreur est survenue. Réessaie.');
+    } finally {
+      setBusy(false);
+    }
   };
+
+  if (mailSent) {
+    return (
+      <main className="screen profile center-screen">
+        <Avatar id={avatarId} size={120} />
+        <h1 className="page-title">Vérifie ta boîte mail</h1>
+        <p className="muted" style={{ maxWidth: '36ch' }}>
+          {mailSent.kind === 'linked'
+            ? `Un lien de confirmation a été envoyé à ${mailSent.email}. Clique dessus pour activer ton compte. En attendant, tu peux déjà jouer : ta place est gardée.`
+            : `Un compte existe déjà avec ${mailSent.email}. Ouvre le lien reçu sur ce téléphone pour te connecter. Tu peux aussi continuer en invité.`}
+        </p>
+        <Button variant="turquoise" size="lg" block onClick={() => navigate(mailSent.next)}>
+          Continuer vers la salle
+        </Button>
+      </main>
+    );
+  }
 
   const selected = AVATARS.find((a) => a.id === avatarId)!;
 
   return (
     <main className="screen profile">
       <div className="topbar">
-        <IconButton label="Retour" onClick={() => navigate(query.get('suite') === 'rejoindre' ? '/rejoindre' : '/')}>
+        <IconButton label="Retour" onClick={() => navigate(suite === 'rejoindre' ? '/rejoindre' : '/')}>
           <LuArrowLeft />
         </IconButton>
       </div>
@@ -52,7 +109,7 @@ export function ProfileScreen() {
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          submit();
+          void submit();
         }}
       >
         <div className="profile__hero">
@@ -114,7 +171,7 @@ export function ProfileScreen() {
               placeholder="toi@exemple.fr"
               autoComplete="email"
               error={touched && !emailOk ? 'Cette adresse ne semble pas valide.' : undefined}
-              hint="Démo : l’envoi du lien de connexion sera branché en Phase 4. Seul ton email est conservé, jamais tes réponses."
+              hint={isLive ? "Tu recevras un lien de connexion. Seul ton email est conservé, jamais tes réponses." : "Démo : aucun email n’est envoyé. Seul ton email serait conservé, jamais tes réponses."}
             />
           )}
         </fieldset>
@@ -129,8 +186,13 @@ export function ProfileScreen() {
           </span>
         </label>
 
-        <Button type="submit" variant="turquoise" size="lg" block>
-          {query.get('suite') === 'rejoindre' ? 'Entrer dans la salle' : 'Créer la salle'}
+        {serverError && (
+          <p className="lobby__error" role="alert">
+            {serverError}
+          </p>
+        )}
+        <Button type="submit" variant="turquoise" size="lg" block loading={busy}>
+          {busy ? 'Connexion…' : suite === 'rejoindre' ? 'Entrer dans la salle' : suite === 'demo' ? 'Lancer la démo' : 'Créer la salle'}
         </Button>
       </form>
     </main>

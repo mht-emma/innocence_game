@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { LuBookOpen, LuDoorOpen, LuHouse, LuKeyRound, LuMenu, LuPlay, LuSettings2 } from 'react-icons/lu';
+import { LuBookOpen, LuDoorClosed, LuDoorOpen, LuHouse, LuKeyRound, LuMenu, LuPlay, LuSettings2 } from 'react-icons/lu';
 import { Link, useLocation } from '../../lib/router';
 import { RulesContent } from '../../features/rules/RulesContent';
 import { PrefsPanel } from '../../features/settings/PrefsSheet';
@@ -53,9 +53,9 @@ export function useBackGuard() {
  * Évite qu'un joueur soit bloqué, en particulier dans l'application installée,
  * où il n'y a pas de bouton « retour » du navigateur.
  */
-export function GameMenu({ onQuit, quitNote }: { onQuit: () => void; quitNote?: string }) {
+export function GameMenu({ onQuit, quitNote, onCloseRoom }: { onQuit: () => void; quitNote?: string; onCloseRoom?: () => void }) {
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<'menu' | 'rules' | 'prefs' | 'quit'>('menu');
+  const [view, setView] = useState<'menu' | 'rules' | 'prefs' | 'quit' | 'close'>('menu');
 
   // Le bouton « retour » (Android, navigateur) ouvre la confirmation au lieu de quitter brutalement
   useEffect(() => {
@@ -71,7 +71,7 @@ export function GameMenu({ onQuit, quitNote }: { onQuit: () => void; quitNote?: 
     setOpen(false);
     setView('menu');
   };
-  const titles = { menu: 'Menu', rules: 'Comment jouer', prefs: 'Réglages', quit: 'Quitter la salle ?' };
+  const titles = { menu: 'Menu', rules: 'Comment jouer', prefs: 'Réglages', quit: 'Quitter la salle ?', close: 'Fermer la salle pour tous ?' };
 
   return (
     <>
@@ -99,6 +99,11 @@ export function GameMenu({ onQuit, quitNote }: { onQuit: () => void; quitNote?: 
             <button className="menu-list__item menu-list__item--danger" onClick={() => setView('quit')}>
               <LuDoorOpen aria-hidden="true" /> Quitter la salle
             </button>
+            {onCloseRoom && (
+              <button className="menu-list__item menu-list__item--danger" onClick={() => setView('close')}>
+                <LuDoorClosed aria-hidden="true" /> Fermer la salle pour tous
+              </button>
+            )}
           </div>
         )}
         {view === 'rules' && (
@@ -115,6 +120,27 @@ export function GameMenu({ onQuit, quitNote }: { onQuit: () => void; quitNote?: 
             <Button variant="quiet" block onClick={() => setView('menu')}>
               Retour au menu
             </Button>
+          </>
+        )}
+        {view === 'close' && (
+          <>
+            <p className="muted">Tous les joueurs seront renvoyés à l’accueil, et la salle sera supprimée avec tout son contenu.</p>
+            <div className="stack">
+              <Button variant="turquoise" block onClick={close}>
+                Annuler
+              </Button>
+              <Button
+                variant="ghost"
+                block
+                icon={<LuDoorClosed />}
+                onClick={() => {
+                  close();
+                  onCloseRoom?.();
+                }}
+              >
+                Fermer la salle
+              </Button>
+            </div>
           </>
         )}
         {view === 'quit' && (

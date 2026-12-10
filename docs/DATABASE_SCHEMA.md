@@ -1,6 +1,8 @@
 # Schéma de base de données — INNOCENCE
 
-> Statut : **base validée** (arbitrages du 2026-12-09) ; affinée en Phase 4. Aucune migration n'a été appliquée.
+> Statut : **Phase 4 implémentée** pour `rooms`, `players`, `cards` et les fonctions de salle (`supabase/migrations/`, installation via `supabase/INSTALL.sql`). Les tables de partie (`turns`, `turn_results`, `challenge_votes`, `level_validations`, `player_badges`) et `chat_messages` arrivent en Phases 5 et 6.
+>
+> Écarts avec la proposition initiale : `rooms.created_by` (anti-abus), `rooms.finished_at` (purge), siège unique uniquement parmi les joueurs actifs ; les joueurs n'ont aucun accès direct aux tables (D-T11).
 > Base : PostgreSQL (Supabase). Schéma applicatif : `public`. Fonctions internes : schéma `private` (non exposé par l'API).
 
 ## 1. Règle d'or

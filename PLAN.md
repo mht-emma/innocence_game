@@ -13,13 +13,13 @@
 | 1 | Documentation et architecture | ✅ Arbitrée ; banque de cartes rédigée, **relecture PO en attente** | 0 |
 | 2 | Identité visuelle et design system | ✅ v1 validée par le PO (« le projet fonctionne bien ») ; sons en Phase 6 | 1 |
 | 3 | Fondations frontend | ✅ Validées par le PO (2026-12-10) ; déployées sur Vercel ; PWA ajoutée | 2 |
-| 4 | Backend et infrastructure multijoueur | ⬜ | 1, D-T2 |
+| 4 | Backend et infrastructure multijoueur | 🔄 Développée et testée localement ; **installation par le PO en attente** (`docs/INSTALL_SUPABASE.md`) | 1 |
 | 5 | Moteur de jeu | ⬜ | 4, 1.11 |
 | 6 | Chat et fonctionnalités complémentaires | ⬜ | 4, D-T4 |
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le PO teste la navigation et les sons sur téléphone, et relit les cartes (`docs/CARTES.md`). Ensuite : **Phase 4** (Supabase, multijoueur réel).
+**Prochaine action :** le PO installe Supabase en suivant `docs/INSTALL_SUPABASE.md`, puis teste à deux téléphones. Ensuite : **Phase 5** (moteur de jeu en ligne).
 
 ---
 
@@ -83,18 +83,20 @@
 | 3.15 | Rythme réaliste de la démo | ✅ | Joueurs simulés : 5 à 9 s pour répondre |
 
 ## Phase 4 — Backend et multijoueur
-| # | Tâche | Statut | Dépend de |
+| # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 4.1 | Configurer la CLI Supabase et les migrations dans le dépôt | ⬜ | D-T3 |
-| 4.2 | Activer l'authentification anonyme | ⬜ | D-T2 |
-| 4.3 | Migration : types, tables, index | ⬜ | Schéma validé |
-| 4.4 | Politiques RLS + tests pgTAP « attaquant » | ⬜ | 4.3 |
-| 4.5 | RPC salles : create / join / ready / settings / kick / leave / close | ⬜ | 4.4 |
-| 4.6 | Diffusion Realtime (déclencheurs, canal privé, autorisation) | ⬜ | 4.3 |
-| 4.7 | Presence + heartbeat + statut absent (`pg_cron`) | ⬜ | 4.6 |
-| 4.8 | Transfert d'hôte | ⬜ | 4.7 |
-| 4.9 | Brancher le lobby frontend | ⬜ | 3.x, 4.5–4.8 |
-| 4.10 | Tests E2E lobby à 2–4 navigateurs | ⬜ | 4.9 |
+| 4.1 | Migrations versionnées + fichier d'installation | ✅ | `supabase/migrations/`, `supabase/INSTALL.sql` généré (`npm run db:build`), ré-exécutable |
+| 4.2 | Connexion invité + compte par email | ✅ code / ⬜ activation | Activation à faire dans Supabase (guide, étape 2) ; le lien email reste à tester en réel |
+| 4.3 | Tables, types, index | ✅ | `rooms`, `players`, `cards` (366 cartes importées) |
+| 4.4 | Sécurité : RLS, droits, fonctions internes + tests « attaquant » | ✅ | Aucun accès direct aux tables ; testé |
+| 4.5 | Fonctions des salles : créer, rejoindre, prêt, paramètres, expulser, quitter, fermer | ✅ | Testées (SQL + 3 navigateurs) |
+| 4.6 | Diffusion temps réel (canal privé par salle, autorisation) | ✅ local / ⬜ réel | Testée via une passerelle locale ; à confirmer sur Supabase |
+| 4.7 | Présence, signal de vie, déconnecté → absent, maintenance planifiée | ✅ | pg_cron chaque minute |
+| 4.8 | Transfert d'hôte | ✅ | Départ immédiat, absence après 2 min |
+| 4.9 | Salle d'attente en ligne (frontend) | ✅ | Mode réel si variables présentes, démo sinon ; démo toujours sur `/demo` |
+| 4.10 | Tests de bout en bout multi-navigateurs | ✅ local / ⬜ réel | 3 navigateurs sur la passerelle locale ; checklist réelle dans le guide (étape 6) |
+| 4.11 | Installation sur le projet Supabase + variables Vercel | ⬜ | **Product Owner** (guide) |
+| 4.12 | Validation à deux téléphones | ⬜ | Product Owner, checklist du guide |
 
 ## Phase 5 — Moteur de jeu
 | # | Tâche | Statut | Dépend de |
@@ -153,6 +155,7 @@ Restent ouvertes, non bloquantes : D-T4 (fournisseur de GIF, Phase 6), D-A5 (voi
 | P-3 | Bonus du badge Roi/Reine circulaire (D-G7) | Moyenne | ✅ Résolu (honorifique) |
 | P-4 | Aucune banque de cartes existante | Bloquant pour la Phase 5 | Ouvert |
 | P-5 | Assets graphiques à produire (qualité premium exigée) | Haute | ✅ v1 vectorielle livrée ; 3D possible plus tard |
+| P-7 | Pas d'accès de l'agent au projet Supabase (option B) : le temps réel et les emails n'ont été testés que localement | Moyenne | Validation par le PO (4.12) |
 | P-6 | Pas d'accès au registre npm pour l'agent : `tsc` et `vite build` non exécutés localement | Moyenne | `vite build` ✅ confirmé par Vercel ; `tsc` reste à exécuter (CI, tâche 3.3) |
 
 ## Tests effectués

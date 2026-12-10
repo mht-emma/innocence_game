@@ -96,7 +96,8 @@ type Action =
   | { type: 'levelReady'; playerId: string }
   | { type: 'finish' }
   | { type: 'replay' }
-  | { type: 'toggleDisconnect'; playerId: string };
+  | { type: 'toggleDisconnect'; playerId: string }
+  | { type: 'kick'; playerId: string };
 
 function buildDeck(s: Settings, seen: string[]) {
   return buildGameDeck(BANK, { maxLevel: s.maxLevel, surprises: s.surprises, cardsPerLevel: s.shortGame ? 3 : 10, exclude: new Set(seen) });
@@ -227,6 +228,8 @@ function reducer(state: DemoState, action: Action): DemoState {
         cardIndex: 0,
         players: state.players.map((p) => ({ ...p, score: 0, jokers: 2, designations: 0, ready: p.isYou ? false : true })),
       };
+    case 'kick':
+      return { ...state, players: state.players.filter((p) => p.id !== action.playerId || p.isYou) };
     case 'toggleDisconnect':
       return {
         ...state,
