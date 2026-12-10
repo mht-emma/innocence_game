@@ -1,5 +1,7 @@
 # Installer le multijoueur (Supabase + Vercel) — guide pas à pas
 
+> **Mise à jour (Phase 5a et suivantes)** : seule l'**étape 1** est à refaire. Recolle la dernière version de `supabase/INSTALL.sql` dans l'éditeur SQL, puis **Run**. Les réglages des étapes 2 à 5 sont déjà en place. Pousse aussi le code (Vercel redéploie tout seul).
+
 > Pour la Phase 4 (option B : installation manuelle par le Product Owner).
 > Durée : environ 10 minutes. Aucune clé secrète n'est nécessaire ni ne doit être copiée nulle part.
 

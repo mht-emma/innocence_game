@@ -60,7 +60,8 @@ Valider le tour reste une action séparée : écrire une réponse ne valide pas 
 
 - ✅ Défi réussi : **+3**.
 - ✅ **D-G2** (arbitré) : qui juge qu'un défi est réussi ? Le mandat précise que « les autres joueurs peuvent également effectuer les actions de validation prévues par le jeu ».
-  💡 Proposition : le joueur déclare « Défi relevé », puis les autres joueurs **confirment** (majorité simple des joueurs connectés hors joueur concerné ; à 2 joueurs, l'autre joueur confirme). Sans réponse avant la fin du chronomètre de confirmation, le défi est **accordé par défaut** (bienveillance).
+  ✅ **Défi collectif** (« Tout le monde : … ») : relevé tous ensemble, **sans vote** ; chacun valide sa participation et gagne +3 (précisé le 2026-12-10, Phase 5a).
+  💡 Proposition (défi individuel) : le joueur déclare « Défi relevé », puis les autres joueurs **confirment** (majorité simple des joueurs connectés hors joueur concerné ; à 2 joueurs, l'autre joueur confirme). Sans réponse avant la fin du chronomètre de confirmation, le défi est **accordé par défaut** (bienveillance).
 
 ## 6. Désignation équilibrée
 

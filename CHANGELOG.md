@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté — 2026-12-10 (nuit) · Phase 5a : partie en ligne jouable
+- **Moteur de jeu serveur** (migration 4) : tirage des cartes par le serveur (règles de composition, cartes déjà vues évitées), désignation équilibrée, chrono calculé par le serveur, valider / joker avec renvoi / refus, vote de confirmation des défis, points, fins de niveau à valider ensemble, fin de partie.
+- **Partie en ligne** : intro de niveau, carte face cachée puis révélée en même temps sur tous les téléphones, signal « à toi » (son et vibration), votes, bulles de résultats, fin de niveau, podium et scores.
+- Les chronos oubliés sont clos par la tâche planifiée, même si plus personne n'est connecté.
+- Tests : 66 vérifications SQL de plus (127 au total), concurrence (4 validations et fin de chrono simultanées), partie complète à 3 navigateurs.
+
+### Corrigé — 2026-12-10 (nuit)
+- Défi collectif : le premier joueur qui validait bloquait les autres (le vote est désormais réservé aux défis individuels, D-G15).
+- La fin du chrono n'était jamais signalée au serveur (délai annulé à chaque rafraîchissement de l'horloge).
+
+
 ### Ajouté — 2026-12-10 (nuit) · Phase 4 : multijoueur réel (salle d'attente)
 - **Base Supabase** : tables `rooms`, `players`, `cards` (366 cartes), 9 fonctions RPC (créer, rejoindre, prêt, paramètres, expulser, quitter, fermer, signal de vie, état de la salle), canal temps réel privé par salle, maintenance planifiée (déconnectés, absents, transfert d'hôte, purge des salles et des invités abandonnés).
 - **Sécurité** : aucun accès direct aux tables, joueur déduit de la session, fonctions internes inaccessibles, anti-abus.

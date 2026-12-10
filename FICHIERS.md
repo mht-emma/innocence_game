@@ -23,7 +23,7 @@ innocence_game/
 │   └── build-sql.mjs             Génère la migration des cartes et supabase/INSTALL.sql
 ├── supabase/
 │   ├── INSTALL.sql               ⭐ Installation complète de la base (à coller dans Supabase), généré
-│   ├── migrations/               Migrations SQL horodatées (1 salles/joueurs/sécurité, 2 maintenance, 3 cartes générée)
+│   ├── migrations/               Migrations SQL : 1 salles/joueurs/sécurité, 2 maintenance, 3 cartes (générée), 4 moteur de jeu
 │   ├── seed/cards/               Banque de cartes (source de vérité) : level-1…5.json, tiebreak.json
 │   └── tests/                    Tests SQL locaux : imitation de Supabase, suite de tests, concurrence, run.sh
 ├── public/
@@ -58,7 +58,7 @@ innocence_game/
 │       ├── home/                 E1 Accueil
 │       ├── profile/              E2–E4 Profil (18+, invité/compte, pseudo, avatar), Rejoindre
 │       ├── lobby/                Salle : LobbyView (commun), RoomScreen (mode réel + démo), écrans d'état
-│       ├── game/                 E7–E12 Intro de niveau, tour, fin de niveau + moteur de DÉMO provisoire
+│       ├── game/                 LiveGame (partie en ligne) ; GameView + demoEngine (démo locale)
 │       ├── results/              E14 Écran final (podium, scores, badges, rejouer)
 │       ├── rules/                Comment jouer (écran /regles + contenu réutilisé dans le menu)
 │       ├── settings/             Réglages (écran /reglages + panneau réutilisé dans le menu)

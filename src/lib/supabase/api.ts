@@ -25,6 +25,45 @@ export interface ServerSettings {
   surprises: boolean;
 }
 
+export type Outcome = 'pending' | 'claimed' | 'success' | 'rejected' | 'joker' | 'refusal' | 'timeout';
+
+export interface TurnResult {
+  player_id: string;
+  outcome: Outcome;
+  points: number;
+}
+
+export interface GameTurn {
+  id: string;
+  level: number;
+  index: number;
+  card_id: string;
+  kind: 'question' | 'challenge' | 'surprise';
+  format: 'individual' | 'collective' | 'nomination';
+  personal: boolean;
+  points: number;
+  effect: string | null;
+  text: string | null;
+  designated: string | null;
+  passed_from: string | null;
+  status: 'pending' | 'active' | 'confirming' | 'resolved';
+  started_at: string;
+  ends_at: string | null;
+  confirm_ends_at: string | null;
+  results: TurnResult[];
+  votes: number;
+  your_vote: boolean | null;
+}
+
+export interface GameState {
+  level: number;
+  level_size: number;
+  max_level: number;
+  level_validated: string[];
+  turn: GameTurn | null;
+  last: { id: string; card_id: string; results: TurnResult[] | null } | null;
+}
+
 export interface Snapshot {
   room: {
     id: string;
@@ -39,6 +78,7 @@ export interface Snapshot {
   };
   you: string;
   server_time: string;
+  game: GameState | null;
   players: SnapshotPlayer[];
 }
 
@@ -59,6 +99,18 @@ const MESSAGES: Record<string, string> = {
   CANNOT_KICK_SELF: 'Tu ne peux pas t’expulser toi-même.',
   PLAYER_NOT_FOUND: 'Ce joueur n’est plus dans la salle.',
   NOT_AUTHENTICATED: 'Connexion impossible. Vérifie ta connexion internet et réessaie.',
+  NOT_ENOUGH_PLAYERS: 'Il faut au moins 2 joueurs connectés pour lancer la partie.',
+  PLAYERS_NOT_READY: 'Tout le monde doit être prêt avant de lancer la partie.',
+  TURN_OVER: 'Trop tard : ce tour est terminé.',
+  TURN_NOT_STARTED: 'Patience, la carte n’est pas encore révélée.',
+  NOT_YOUR_TURN: 'Ce n’est pas ton tour.',
+  ALREADY_PLAYED: 'Tu as déjà joué ce tour.',
+  NO_JOKER_LEFT: 'Tu n’as plus de joker.',
+  NOT_PERSONAL: 'Cette carte n’est pas personnelle : utilise un joker pour la passer.',
+  CANNOT_VOTE_SELF: 'Tu ne peux pas voter pour ton propre défi.',
+  NOT_LEVEL_END: 'Le niveau n’est pas encore terminé.',
+  TURN_NOT_FOUND: 'Ce tour n’existe plus.',
+  INVALID_ACTION: 'Action inconnue.',
 };
 
 export class GameError extends Error {
@@ -137,6 +189,11 @@ export const api = {
   kick: (roomId: string, playerId: string) => rpc<void>('kick_player', { p_room_id: roomId, p_player_id: playerId }),
   leave: (roomId: string) => rpc<void>('leave_room', { p_room_id: roomId }),
   close: (roomId: string) => rpc<void>('close_room', { p_room_id: roomId }),
+  startGame: (roomId: string, seen: string[]) => rpc<void>('start_game', { p_room_id: roomId, p_seen: seen }),
+  act: (turnId: string, action: 'validate' | 'joker' | 'refuse') => rpc<void>('submit_action', { p_turn_id: turnId, p_action: action }),
+  vote: (turnId: string, approved: boolean) => rpc<void>('vote_challenge', { p_turn_id: turnId, p_approved: approved }),
+  resolveTimeout: (roomId: string) => rpc<boolean>('resolve_timeout', { p_room_id: roomId }),
+  validateLevel: (roomId: string) => rpc<void>('validate_level', { p_room_id: roomId }),
 };
 
 export { toGameError };

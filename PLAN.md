@@ -13,13 +13,13 @@
 | 1 | Documentation et architecture | ✅ Arbitrée ; banque de cartes rédigée, **relecture PO en attente** | 0 |
 | 2 | Identité visuelle et design system | ✅ v1 validée par le PO (« le projet fonctionne bien ») ; sons en Phase 6 | 1 |
 | 3 | Fondations frontend | ✅ Validées par le PO (2026-12-10) ; déployées sur Vercel ; PWA ajoutée | 2 |
-| 4 | Backend et infrastructure multijoueur | 🔄 Développée et testée localement ; **installation par le PO en attente** (`docs/INSTALL_SUPABASE.md`) | 1 |
-| 5 | Moteur de jeu | ⬜ | 4, 1.11 |
+| 4 | Backend et infrastructure multijoueur | ✅ Installée et **validée par le PO** le 2026-12-10 (test réel) | 1 |
+| 5 | Moteur de jeu | 🔄 **5a livrée** (partie jouable de bout en bout), à installer et tester ; 5b à faire | 4 |
 | 6 | Chat et fonctionnalités complémentaires | ⬜ | 4, D-T4 |
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le PO installe Supabase en suivant `docs/INSTALL_SUPABASE.md`, puis teste à deux téléphones. Ensuite : **Phase 5** (moteur de jeu en ligne).
+**Prochaine action :** le PO recolle `supabase/INSTALL.sql` dans Supabase (Phase 5a), pousse le code, puis joue une vraie partie à 2–4 téléphones. Ensuite : **Phase 5b**.
 
 ---
 
@@ -90,30 +90,40 @@
 | 4.3 | Tables, types, index | ✅ | `rooms`, `players`, `cards` (366 cartes importées) |
 | 4.4 | Sécurité : RLS, droits, fonctions internes + tests « attaquant » | ✅ | Aucun accès direct aux tables ; testé |
 | 4.5 | Fonctions des salles : créer, rejoindre, prêt, paramètres, expulser, quitter, fermer | ✅ | Testées (SQL + 3 navigateurs) |
-| 4.6 | Diffusion temps réel (canal privé par salle, autorisation) | ✅ local / ⬜ réel | Testée via une passerelle locale ; à confirmer sur Supabase |
+| 4.6 | Diffusion temps réel (canal privé par salle, autorisation) | ✅ | Confirmée sur Supabase par le PO |
 | 4.7 | Présence, signal de vie, déconnecté → absent, maintenance planifiée | ✅ | pg_cron chaque minute |
 | 4.8 | Transfert d'hôte | ✅ | Départ immédiat, absence après 2 min |
 | 4.9 | Salle d'attente en ligne (frontend) | ✅ | Mode réel si variables présentes, démo sinon ; démo toujours sur `/demo` |
-| 4.10 | Tests de bout en bout multi-navigateurs | ✅ local / ⬜ réel | 3 navigateurs sur la passerelle locale ; checklist réelle dans le guide (étape 6) |
-| 4.11 | Installation sur le projet Supabase + variables Vercel | ⬜ | **Product Owner** (guide) |
-| 4.12 | Validation à deux téléphones | ⬜ | Product Owner, checklist du guide |
+| 4.10 | Tests de bout en bout multi-navigateurs | ✅ | Local (3 et 5 navigateurs) + réel (PO) |
+| 4.11 | Installation sur le projet Supabase + variables Vercel | ✅ | Product Owner, 2026-12-10 |
+| 4.12 | Validation à plusieurs appareils | ✅ | « Tout fonctionne » : présence, déconnecté/absent, transfert d'hôte |
+| 4.13 | Email de confirmation de l'option compte | ⬜ | À vérifier en réel par le PO |
 
 ## Phase 5 — Moteur de jeu
-| # | Tâche | Statut | Dépend de |
+
+### 5a — Partie jouable (livrée le 2026-12-10, à installer)
+| # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 5.1 | Import de la banque de cartes | ⬜ | 1.11 |
-| 5.2 | `start_game` : tirage des 50 tours | ⬜ | 5.1, D-G5 |
-| 5.3 | Désignation équilibrée | ⬜ | — |
-| 5.4 | Chronomètre serveur + `resolve_timeout` + filet `pg_cron` | ⬜ | — |
-| 5.5 | Actions : valider / joker / refuser | ⬜ | D-G1 |
-| 5.6 | Défis et confirmation | ⬜ | D-G2 |
-| 5.7 | Cartes surprises | ⬜ | D-G6 |
-| 5.8 | Validation de fin de niveau | ⬜ | D-G8 |
-| 5.9 | Badges | ⬜ | D-G7, D-G14 |
-| 5.10 | Fin de partie + départage | ⬜ | D-G10 |
-| 5.11 | Rejouer | ⬜ | — |
-| 5.12 | Brancher l'interface du jeu (E7–E14) sur le serveur | ⬜ | Écrans déjà réalisés en Phase 3 |
-| 5.13 | Réponse écrite éphémère (D-P10, option B) | ⬜ | Diffusion temps réel, jamais enregistrée |
+| 5.1 | Banque de cartes en base | ✅ | Phase 4 (366 cartes) |
+| 5.2 | `start_game` : tirage serveur (règles §2, cartes déjà vues évitées) | ✅ | Migration 4 ; testé |
+| 5.3 | Désignation équilibrée, jamais un joueur non connecté | ✅ | |
+| 5.4 | Chrono serveur (défi ×2, vérité éclair 10 s, sans chrono) ; fin déclenchée par les joueurs + filet pg_cron | ✅ | 1 bug trouvé et corrigé en test (fin de chrono jamais envoyée) |
+| 5.5 | Valider / joker (renvoi unique) / refus (cartes personnelles) | ✅ | |
+| 5.6 | Défis : vote de confirmation (individuel), sans vote (collectif, D-G15) | ✅ | 1 défaut de conception trouvé et corrigé |
+| 5.7 | Cartes surprises | 🔄 | 5a : jouées comme cartes simples + joker cadeau + chrono de la vérité éclair ; effets vote/échange/double en 5b |
+| 5.8 | Fins de niveau (joueurs connectés uniquement) | ✅ | |
+| 5.10 | Fin de partie (podium, scores, rang partagé) | ✅ | Départage en 5b |
+| 5.12 | Interface de la partie en ligne | ✅ | `src/features/game/LiveGame.tsx` |
+| 5.14 | Installation (recoller `INSTALL.sql`) + test réel à 2–4 téléphones | ⬜ | Product Owner |
+
+### 5b — À faire
+| # | Tâche | Statut |
+|---|---|---|
+| 5.7b | Effets des cartes surprises : vote, échange de rôle, double ou rien, tous ensemble | ⬜ |
+| 5.9 | Badges (critères GAME_RULES §12) et bonus | ⬜ |
+| 5.10b | Mini-défi de départage | ⬜ |
+| 5.11 | Rejouer avec les mêmes joueurs | ⬜ |
+| 5.13 | Réponse écrite éphémère (D-P10) | ⬜ |
 
 ## Phase 6 — Chat et compléments
 | # | Tâche | Statut | Dépend de |

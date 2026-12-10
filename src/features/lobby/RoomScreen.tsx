@@ -8,11 +8,12 @@ import { getLevel } from '../../lib/levels';
 import { useLiveRoom } from '../../lib/realtime/useLiveRoom';
 import { navigate } from '../../lib/router';
 import { play } from '../../lib/sound';
-import { profile, useStore } from '../../lib/storage';
+import { profile, seenCards, useStore } from '../../lib/storage';
 import { api, ensureSession, GameError, type ServerSettings } from '../../lib/supabase/api';
 import { isLive } from '../../lib/supabase/client';
 import { useDemoGame } from '../game/demoEngine';
 import { GameView } from '../game/GameView';
+import { LiveGame } from '../game/LiveGame';
 import { ResultsView } from '../results/ResultsView';
 import { LobbyView, type LobbyPlayer, type LobbySettings } from './LobbyView';
 
@@ -98,7 +99,7 @@ function LiveRoomScreen({ code }: { code: string }) {
 function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
   useBackGuard();
   useLevelGlow(1);
-  const { snapshot, online, connected, ended } = useLiveRoom(roomId, playerId);
+  const { snapshot, online, connected, ended, clockOffset, reload } = useLiveRoom(roomId, playerId);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Paramètres en cours d'envoi : cumulés pour que deux réglages rapides ne s'écrasent pas
@@ -141,12 +142,19 @@ function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
   const settings: LobbySettings = draft ?? { timer: s.timer_seconds, maxLevel: s.max_level, surprises: s.surprises };
   const you = players.find((p) => p.isYou);
 
-  if (snapshot.room.status !== 'lobby') {
+  if (snapshot.room.status !== 'lobby' && snapshot.game) {
     return (
-      <EndScreen
-        expression="wink"
-        title="La partie est lancée"
-        message="Le moteur de jeu en ligne arrive à la prochaine étape (Phase 5). La salle, les joueurs et la synchronisation sont déjà réels."
+      <LiveGame
+        snapshot={snapshot}
+        roomId={roomId}
+        clockOffset={clockOffset}
+        reload={reload}
+        // En pleine partie, quitter ne libère pas la place : le joueur passe « déconnecté » puis « absent »
+        onQuit={() => navigate('/')}
+        onCloseRoom={() => act(async () => {
+          await api.close(roomId);
+          navigate('/');
+        })}
       />
     );
   }
@@ -180,8 +188,7 @@ function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
         await api.leave(roomId).catch(() => undefined);
         navigate('/');
       })}
-      onStart={() => undefined}
-      startUnavailable="Lancement : bientôt disponible"
+      onStart={() => act(() => api.startGame(roomId, seenCards.get().ids))}
     />
   );
 }

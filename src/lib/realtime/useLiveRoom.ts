@@ -21,6 +21,8 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
   const [online, setOnline] = useState<Set<string>>(new Set());
   const [connected, setConnected] = useState(false);
   const [ended, setEnded] = useState<LiveEnd>(null);
+  // Décalage entre l'horloge du serveur et celle du téléphone (chrono identique pour tous)
+  const [clockOffset, setClockOffset] = useState(0);
   const version = useRef(0);
   const loading = useRef<Promise<void> | null>(null);
   const again = useRef(false);
@@ -36,7 +38,11 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
       do {
         again.current = false;
         try {
+          const sent = Date.now();
           const s = await api.snapshot(roomId);
+          const received = Date.now();
+          // Heure serveur ≈ milieu de l'aller-retour
+          setClockOffset(Date.parse(s.server_time) - (sent + received) / 2);
           if (s.room.version >= version.current) {
             version.current = s.room.version;
             setSnapshot(s);
@@ -125,5 +131,5 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
     };
   }, [roomId, playerId, load]);
 
-  return { snapshot, online, connected, ended, reload: load };
+  return { snapshot, online, connected, ended, clockOffset, reload: load };
 }
