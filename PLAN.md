@@ -1,7 +1,7 @@
 # PLAN — Feuille de route INNOCENCE
 
 > **Source de vérité de l'avancement.** Mis à jour à chaque étape.
-> Dernière mise à jour : 2026-12-09 — Claude (Lead Developer)
+> Dernière mise à jour : 2026-12-10 — Claude (Lead Developer)
 
 **Statuts :** ⬜ À faire · 🔄 En cours · ⛔ Bloqué · ✅ Terminé (= vérifié, pas seulement écrit)
 
@@ -10,16 +10,16 @@
 | Phase | Intitulé | Statut | Dépend de |
 |---|---|---|---|
 | 0 | Audit et prise de connaissance | ✅ (accès directs indisponibles ; état confirmé par le PO) | — |
-| 1 | Documentation et architecture | 🔄 Livrée, **en attente de validation** | 0 |
-| 2 | Identité visuelle et design system | ⬜ | 1, D-A1 |
-| 3 | Fondations frontend | ⬜ | 1, 2 (jetons), D-T1 |
+| 1 | Documentation et architecture | ✅ Arbitrée par le PO le 2026-12-09 (reste : banque de cartes 1.11) | 0 |
+| 2 | Identité visuelle et design system | 🔄 v1 livrée, **à valider par le PO** (route `/design`) | 1 |
+| 3 | Fondations frontend | 🔄 Livrées en mode démo, **à valider** ; build Vite à confirmer sur Vercel | 2 |
 | 4 | Backend et infrastructure multijoueur | ⬜ | 1, D-T2 |
-| 5 | Moteur de jeu | ⬜ | 4, D-G1, D-G2, D-G5, D-G7, D-C1 |
+| 5 | Moteur de jeu | ⬜ | 4, 1.11 |
 | 6 | Chat et fonctionnalités complémentaires | ⬜ | 4, D-T4 |
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le Product Owner pousse le dépôt, puis relit `docs/DECISIONS.md` et tranche les décisions 🔴.
+**Prochaine action :** le PO pousse le dépôt, connecte Vercel, ouvre l'URL de déploiement et valide le design (Phase 2) et les écrans (Phase 3). Ensuite : banque de cartes (1.11) et Phase 4 (backend).
 
 ---
 
@@ -35,42 +35,44 @@
 ## Phase 1 — Documentation et architecture
 | # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 1.1 | Formaliser les décisions fonctionnelles | 🔄 | `PRODUCT_SPEC.md`, `GAME_RULES.md` — à valider |
-| 1.2 | Registre des décisions et contradictions | 🔄 | `DECISIONS.md` — 9 décisions 🔴 à trancher |
-| 1.3 | Architecture technique | 🔄 | `TECHNICAL_ARCHITECTURE.md` — à valider (D-T1, D-T2) |
-| 1.4 | Schéma de base de données | 🔄 | `DATABASE_SCHEMA.md` — proposition |
-| 1.5 | Flux multijoueurs | 🔄 | `REALTIME_SYSTEM.md` |
-| 1.6 | Sécurité et confidentialité | 🔄 | `SECURITY.md` |
-| 1.7 | Écrans et parcours | 🔄 | `SCREENS_AND_FLOWS.md` |
-| 1.8 | Plan de test | 🔄 | `TEST_PLAN.md` |
+| 1.1 | Formaliser les décisions fonctionnelles | ✅ | Arbitrages intégrés le 2026-12-09 |
+| 1.2 | Registre des décisions et contradictions | ✅ | Toutes tranchées sauf D-T4 (GIF) et D-A5 (sons), non bloquantes |
+| 1.3 | Architecture technique | ✅ | Invité ou compte (D-T2 modifiée) intégré |
+| 1.4 | Schéma de base de données | ✅ | Base validée, affinée en Phase 4 |
+| 1.5 | Flux multijoueurs | ✅ | `REALTIME_SYSTEM.md` |
+| 1.6 | Sécurité et confidentialité | ✅ | `SECURITY.md` |
+| 1.7 | Écrans et parcours | ✅ | `SCREENS_AND_FLOWS.md` |
+| 1.8 | Plan de test | ✅ | `TEST_PLAN.md` |
 | 1.9 | Organisation des fichiers | ✅ | `FICHIERS.md`, `.gitignore`, `.env.example` |
-| 1.10 | Charte éditoriale du contenu (D-C2) | ⬜ | Après validation de D-P1 |
-| 1.11 | Banque de cartes v1 (~180 cartes) (D-C1) | ⬜ | Rédacteur à décider ; peut avancer en parallèle des Phases 2–4 |
-| 1.12 | Intégrer les arbitrages du PO dans tous les documents | ⬜ | Après revue |
+| 1.10 | Charte éditoriale du contenu (D-C2) | ✅ | Principes dans DECISIONS D-C2 |
+| 1.11 | Banque de cartes v1 (~180 cartes) (D-C1) | ⬜ | Rédaction par Claude, relecture par le PO ; 10 cartes d'exemple déjà dans la démo |
+| 1.12 | Intégrer les arbitrages du PO dans tous les documents | ✅ | 2026-12-09 |
 
 ## Phase 2 — Identité visuelle et design system
-| # | Tâche | Statut | Dépend de |
+| # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 2.1 | Palette globale + couleurs par niveau | ⬜ | D-A2 |
-| 2.2 | Couple typographique et échelle | ⬜ | D-A3 |
-| 2.3 | Jetons (espacements, rayons, ombres, durées) | ⬜ | 2.1, 2.2 |
-| 2.4 | Maquettes des écrans clés (E1, E5, E8, E12, E14) mobile + desktop | ⬜ | 2.3 |
-| 2.5 | Spécification des composants et de leurs états | ⬜ | 2.4 |
-| 2.6 | Spécification des animations et micro-interactions | ⬜ | 2.4 |
-| 2.7 | Cahier des charges des assets de la mascotte (poses M1–M9) | ⬜ | D-A1 |
-| 2.8 | Cahier des charges des avatars | ⬜ | D-A1, D-A4 |
-| 2.9 | Lancement de la production des assets | ⬜ | 2.7, 2.8 |
+| 2.1 | Palette globale + couleurs par niveau | ✅ | Vérifiée à l'écran ; à valider par le PO |
+| 2.2 | Couple typographique et échelle | ✅ | Gelasio + DM Sans, auto-hébergées |
+| 2.3 | Jetons (espacements, rayons, ombres, durées) | ✅ | `src/styles/tokens.css` |
+| 2.4 | Écrans clés mobile + desktop | ✅ | Réalisés directement dans le code (E1–E5, E7, E8, E12, E14, 404) ; captures vérifiées |
+| 2.5 | Composants et leurs états | ✅ | Voir DESIGN_SYSTEM §3 |
+| 2.6 | Animations et micro-interactions | ✅ | Révélation des cartes, intro de niveau, mascotte ; respect du mouvement réduit |
+| 2.7 | Mascotte : 7 expressions | ✅ | SVG volumétrique (D-A1) |
+| 2.8 | 12 avatars | ✅ | Créatures originales |
+| 2.9 | Validation visuelle par le PO | ⬜ | Sur l'URL Vercel, route `/design` |
 
 ## Phase 3 — Fondations frontend
-| # | Tâche | Statut | Dépend de |
+| # | Tâche | Statut | Notes |
 |---|---|---|---|
-| 3.1 | Initialiser Vite + React + TS + Tailwind + ESLint/Prettier | ⬜ | D-T1 |
-| 3.2 | Connecter Vercel au dépôt, premier déploiement | ⬜ | 3.1 |
-| 3.3 | CI GitHub Actions (lint, typecheck, tests) | ⬜ | 3.1 |
-| 3.4 | Routing et squelette des écrans | ⬜ | 3.1 |
-| 3.5 | Jetons du design system dans le code | ⬜ | 2.3 |
-| 3.6 | Composants UI de base | ⬜ | 2.5 |
-| 3.7 | Responsive + tests visuels initiaux | ⬜ | 3.6 |
+| 3.1 | Initialiser Vite + React + TS | 🔄 | Fichiers écrits ; compilé et testé avec esbuild. `npm install` + `vite build` à confirmer (registre npm indisponible pour l'agent) |
+| 3.2 | Connecter Vercel au dépôt, premier déploiement | ⬜ | PO ; `vercel.json` prêt (réécriture SPA, en-têtes de sécurité) |
+| 3.3 | CI GitHub Actions (lint, typecheck, build) | ⬜ | À ajouter quand le build Vite est confirmé |
+| 3.4 | Routing et squelette des écrans | ✅ | Mini-routeur (D-T9) ; routes `/`, `/rejoindre`, `/profil`, `/salle/:code`, `/design` |
+| 3.5 | Jetons du design system dans le code | ✅ | |
+| 3.6 | Composants UI de base | ✅ | |
+| 3.7 | Responsive + tests visuels initiaux | ✅ | 320, 390, 1440 px ; aucun débordement |
+| 3.8 | Moteur de démo local (provisoire) | ✅ | `features/game/demoEngine.ts`, supprimé en Phase 5 |
+| 3.9 | Mise en page desktop enrichie (chat en colonne) | ⬜ | Avec le chat, Phase 6 |
 
 ## Phase 4 — Backend et multijoueur
 | # | Tâche | Statut | Dépend de |
@@ -127,21 +129,22 @@
 
 ---
 
-## Décisions à valider (résumé — détail dans `docs/DECISIONS.md`)
+## Décisions à valider
 
-🔴 **Bloquantes :** D-P1 (18+ / consentement) · D-G1 (joker = refus ?) · D-G2 (validation des défis) · D-G5 (surprise remplace quoi ?) · D-G7 (Roi/Reine circulaire) · D-C1 (banque de cartes) · D-T1 (Vite vs Next.js) · D-T2 (auth anonyme) · D-A1 (production des assets 3D)
-
-🟡 **Ouvertes :** D-P6 à D-P9, D-G3, D-G4, D-G6, D-G8 à D-G14, D-C2, D-C3, D-T3 à D-T5, D-S1, D-A2 à D-A5
+Toutes les décisions bloquantes ont été tranchées le 2026-12-09 (voir `docs/DECISIONS.md`).
+Restent ouvertes, non bloquantes : D-T4 (fournisseur de GIF, Phase 6), D-A5 (sons, Phase 6).
+**À valider maintenant :** le rendu visuel (Phase 2) et les écrans (Phase 3).
 
 ## Problèmes identifiés
 
 | # | Problème | Gravité | Statut |
 |---|---|---|---|
 | P-1 | L'agent n'a aucun accès direct à GitHub, Supabase ou Vercel | Moyenne | Contourné : le PO pousse le code. Accès recommandés dans AUDIT_PHASE0 §5 |
-| P-2 | Le joker et le refus ont le même effet (D-G1) | Haute (game design) | Ouvert |
-| P-3 | Bonus du badge Roi/Reine circulaire (D-G7) | Moyenne | Ouvert |
+| P-2 | Le joker et le refus ont le même effet (D-G1) | Haute (game design) | ✅ Résolu (joker = renvoi) |
+| P-3 | Bonus du badge Roi/Reine circulaire (D-G7) | Moyenne | ✅ Résolu (honorifique) |
 | P-4 | Aucune banque de cartes existante | Bloquant pour la Phase 5 | Ouvert |
-| P-5 | Assets graphiques à produire (qualité premium exigée) | Haute | Ouvert |
+| P-5 | Assets graphiques à produire (qualité premium exigée) | Haute | ✅ v1 vectorielle livrée ; 3D possible plus tard |
+| P-6 | Pas d'accès au registre npm pour l'agent : `tsc` et `vite build` non exécutés | Moyenne | Ouvert : vérification au premier déploiement Vercel |
 
 ## Tests effectués
 Voir `docs/TEST_PLAN.md` §4.

@@ -45,7 +45,7 @@ Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms e
 
 ## 5. Confidentialité et conservation (D-S1)
 
-**Ce qui n'est jamais stocké :** les réponses, le contenu des défis réalisés, l'adresse IP en base, l'email, la localisation.
+**Ce qui n'est jamais stocké :** les réponses, le contenu des défis réalisés, l'adresse IP en base, la localisation. L'email n'est stocké (par Supabase Auth) **que** si le joueur choisit l'option compte (D-T2).
 
 **Ce qui est stocké temporairement :** voir le cahier des charges §4.
 
@@ -55,12 +55,13 @@ Toutes les RPC sont `security definer` avec `set search_path = ''` et des noms e
 | Salle inactive (aucune activité) | Après **2 h** |
 | Partie terminée, pas de nouvelle partie | Après **1 h** |
 | Utilisateurs anonymes Supabase sans salle | Purge hebdomadaire |
+| Compte (option email) | Conservé jusqu'à suppression à la demande du joueur (bouton « Supprimer mon compte ») |
 
 Note : les journaux techniques de Supabase et de Vercel (requêtes, erreurs) sont conservés par ces services selon leurs propres règles. Ils ne contiennent aucune réponse, puisque les réponses ne transitent jamais par l'application.
 
 ## 6. Âge et consentement (D-P1)
 
-💡 Une confirmation 18+ est requise avant d'entrer dans une salle. Une option permet de limiter la partie au niveau 3. Le droit de refus est rappelé à l'écran avant les niveaux 4 et 5.
+✅ (D-P1 validée) Une confirmation 18+ est requise avant d'entrer dans une salle. Une option permet de limiter la partie au niveau 3. Le droit de refus est rappelé à l'écran avant les niveaux 4 et 5.
 
 ## 7. En-têtes et configuration Vercel (Phase 8)
 

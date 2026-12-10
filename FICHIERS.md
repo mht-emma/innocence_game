@@ -1,60 +1,66 @@
 # FICHIERS — Organisation du dépôt
 
 > Mis à jour à chaque ajout ou déplacement de fichier important.
-> Dernière mise à jour : 2026-12-09
+> Dernière mise à jour : 2026-12-10
 
 ## 1. Arborescence actuelle
 
 ```
 innocence_game/
-├── README.md                     Présentation, état, liens vers la documentation
+├── README.md                     Présentation, état, installation
 ├── PLAN.md                       Feuille de route et statuts (source de vérité)
 ├── FICHIERS.md                   Ce fichier
 ├── CHANGELOG.md                  Historique des changements
-├── .gitignore                    Exclusions Git (secrets, builds, dépendances)
-├── .env.example                  Noms des variables d'environnement (sans valeur)
-└── docs/
-    ├── AUDIT_PHASE0.md           Rapport d'audit de l'infrastructure
-    ├── DECISIONS.md              Décisions validées / ouvertes / contradictions
-    ├── PRODUCT_SPEC.md           Cahier des charges fonctionnel
-    ├── GAME_RULES.md             Règles détaillées du jeu
-    ├── TECHNICAL_ARCHITECTURE.md Stack, responsabilités, environnements
-    ├── DATABASE_SCHEMA.md        Tables, RPC, tâches planifiées
-    ├── REALTIME_SYSTEM.md        Synchronisation, présence, reconnexion
-    ├── DESIGN_SYSTEM.md          Direction artistique, mascotte, composants
-    ├── SCREENS_AND_FLOWS.md      Écrans et parcours
-    ├── SECURITY.md               Sécurité, RLS, confidentialité, conservation
-    └── TEST_PLAN.md              Stratégie et scénarios de test
-```
-
-## 2. Arborescence cible (à partir de la Phase 3)
-
-```
-innocence_game/
-├── src/                          Application frontend (React + TypeScript)
-│   ├── app/                      Routes, layout, providers
-│   ├── features/                 Une fonctionnalité par dossier
-│   │   ├── lobby/
-│   │   ├── game/
-│   │   ├── chat/
-│   │   └── results/
-│   ├── components/ui/            Composants du design system
+├── package.json                  Dépendances et scripts (dev, build, preview, typecheck)
+├── vite.config.ts                Configuration Vite
+├── tsconfig.json                 Configuration TypeScript (strict)
+├── vercel.json                   Déploiement : réécriture SPA, en-têtes de sécurité, cache des polices
+├── index.html                    Page d'entrée (préchargement des polices)
+├── .gitignore / .env.example     Exclusions Git / noms des variables d'environnement
+├── public/
+│   ├── favicon.svg               Médaillon (spirale + étincelle)
+│   └── fonts/                    Gelasio et DM Sans (WOFF, sous-ensemble latin) + licences OFL
+├── src/
+│   ├── main.tsx                  Point d'entrée React, import des styles globaux
+│   ├── vite-env.d.ts             Types des variables d'environnement
+│   ├── app/App.tsx               Table des routes, page 404
+│   ├── styles/
+│   │   ├── tokens.css            Jetons du design system (couleurs, typo, espacements, ombres, mouvement)
+│   │   └── base.css              Reset, coque « table de nuit » + lueur du niveau, mise en page des écrans
 │   ├── lib/
-│   │   ├── supabase/             Client, types générés, appels RPC typés  ← SERVICES
-│   │   └── realtime/             Abonnements, presence, reconnexion       ← SERVICES
-│   ├── assets/                   Mascotte, avatars, sons, polices
-│   └── styles/                   Jetons et thème
-├── supabase/
-│   ├── migrations/               Migrations SQL horodatées                ← MIGRATIONS
-│   ├── seed/                     Banque de cartes (JSON) et scripts d'import
-│   ├── functions/                Fonctions Edge (proxy GIF)
-│   └── tests/                    Tests pgTAP                              ← TESTS SQL
-├── tests/
-│   ├── unit/                     Vitest
-│   └── e2e/                      Playwright multijoueur                   ← TESTS E2E
-├── public/                       Fichiers statiques (favicon, manifest)
-└── docs/                         Spécifications                           ← SPÉCIFICATIONS
+│   │   ├── router.tsx            Mini-routeur (navigate, useLocation, matchPath, Link)
+│   │   ├── storage.ts            Préférences et profil local (localStorage protégé)
+│   │   ├── levels.ts             Les 5 niveaux : nom, couleur, réplique d'intro
+│   │   └── color.ts              Utilitaires de couleur pour l'ombrage des illustrations
+│   ├── components/
+│   │   ├── mascot/               Mascotte Innocence (SVG, 7 expressions) + animations CSS
+│   │   ├── avatars/              Catalogue des 12 avatars + composant de rendu
+│   │   └── ui/                   Button, champs, Segmented, Toggle, Sheet, GameCard, TimerRing,
+│   │                             JokerTokens, PlayerChip, MascotSays + ui.css
+│   └── features/
+│       ├── home/                 E1 Accueil
+│       ├── profile/              E2–E4 Profil (18+, invité/compte, pseudo, avatar), Rejoindre
+│       ├── lobby/                E5–E6 Salle : écran unique à états (lobby → partie → fin)
+│       ├── game/                 E7–E12 Intro de niveau, tour, fin de niveau + moteur de DÉMO provisoire
+│       ├── results/              E14 Écran final (podium, scores, badges, rejouer)
+│       ├── settings/             E16 Préférences (sons, animations)
+│       ├── design/               Référence vivante du design system (route /design)
+│       └── screens.css           Styles des écrans
+└── docs/                         Spécifications (voir README)
 ```
+
+## 2. Dossiers à venir
+
+| Dossier | Phase | Contenu |
+|---|---|---|
+| `src/lib/supabase/` | 4 | Client Supabase, types générés, appels RPC typés ← **SERVICES** |
+| `src/lib/realtime/` | 4 | Abonnements, presence, reconnexion ← **SERVICES** |
+| `src/features/chat/` | 6 | Chat de salle |
+| `supabase/migrations/` | 4 | Migrations SQL horodatées ← **MIGRATIONS** |
+| `supabase/seed/cards/` | 1.11 / 5 | Banque de cartes en JSON |
+| `supabase/functions/` | 6 | Fonction Edge proxy GIF |
+| `supabase/tests/` | 4 | Tests pgTAP ← **TESTS SQL** |
+| `tests/unit/`, `tests/e2e/` | 4–7 | Vitest, Playwright multijoueur ← **TESTS** |
 
 ## 3. Où trouver quoi
 
@@ -77,7 +83,8 @@ innocence_game/
 | Composants React | PascalCase, un composant par fichier | `GameCard.tsx` |
 | Hooks | camelCase préfixé `use` | `useRoomSnapshot.ts` |
 | Utilitaires | camelCase | `formatTimer.ts` |
-| Dossiers | kebab-case | `level-transition/` |
+| Dossiers | kebab-case ou mot simple | `lobby/`, `level-transition/` |
+| Styles | Un fichier CSS par domaine, classes BEM légères | `.game-card__text`, `.is-on` |
 | Tables et colonnes SQL | snake_case, tables au pluriel | `turn_results.acted_at` |
 | Fonctions SQL | snake_case, verbe d'abord | `submit_action` |
 | Migrations | `AAAAMMJJHHMMSS_description.sql` | `20261215120000_create_rooms.sql` |

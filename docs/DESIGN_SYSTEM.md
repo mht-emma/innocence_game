@@ -1,7 +1,7 @@
 # Design system — INNOCENCE
 
-> Statut : **cadre de travail**. Le design system complet (palette, typographies, composants) sera produit et validé en **Phase 2**.
-> Aucune couleur de ce document n'est définitivement validée.
+> Statut : **v1 livrée (Phase 2, 2026-12-10)**, à valider par le PO. Référence vivante dans l'application : route **`/design`**.
+> Jetons : `src/styles/tokens.css`. Composants : `src/components/`.
 
 ## 1. Direction artistique validée
 
@@ -18,39 +18,51 @@ Interface expressive · typographie éditoriale élégante · personnages illust
 ### À éviter
 Minimalisme fade · dégradés violets génériques · esthétique de publicité de jeu mobile · emojis ou stickers à la place d'illustrations · composants standards sans personnalité · écrans « générés par IA ».
 
-## 2. Pistes pour la Phase 2 (propositions, non validées)
+## 2. Système retenu (v1)
+
+### Concept
+**Une table de jeu, la nuit.** Le fond est une encre bleu-vert profonde, avec un grain discret qui évoque une nappe. Une **lueur ambiante** prend la couleur du niveau en cours : le jeu « monte en température » visuellement. La carte de jeu est un objet physique (papier crème, épaisseur, liseré à la couleur du niveau) sur lequel la mascotte se penche. L'audace visuelle est concentrée sur la carte et la mascotte ; le reste de l'interface reste sobre.
 
 ### Palette
-- **Ancrage** : le turquoise et le crème de la mascotte comme signature de marque.
-- **Une couleur par niveau**, qui « monte en température » : par exemple, d'un ton frais et lumineux (Innocence) vers un rouge profond (Zone Rouge), en passant par des tons chauds. Chaque niveau peut ainsi être identifié d'un coup d'œil (fond, cartes, chronomètre).
-- Neutres chauds (crème, encre) plutôt que gris froids, pour le côté éditorial.
-- Contrastes AA vérifiés sur chaque paire texte/fond.
 
-### Typographies
-- **Titres** : une serif éditoriale à fort caractère, avec des contrastes marqués et un bel italique.
-- **Texte et interface** : une sans-serif géométrique ou humaniste très lisible sur petit écran.
-- **Chiffres** (scores, chrono) : chiffres tabulaires pour éviter les sauts visuels.
-- Polices auto-hébergées (performance, confidentialité), avec licence vérifiée.
+| Nom | Hex | Rôle |
+|---|---|---|
+| Encre de nuit | `#0F2629` | Fond de la table |
+| Encre 700 / 800 | `#163539` / `#0F2629` | Surfaces, panneaux |
+| Brume | `#A9C2C0` | Texte secondaire (contraste AA sur l'encre) |
+| Papier médaillon | `#F7EBD3` | Cartes, boutons principaux, code de salle |
+| Turquoise Innocence | `#2EC4B6` | Marque, action principale |
+| Or ancien | `#D4A24C` | Jokers, badges, couronne d'hôte |
 
-### Échelle et espacements
-- Espacements sur une base de 4 px ; rayons généreux pour les cartes ; ombres en couches pour la profondeur.
-- Jetons exposés en variables CSS et dans la configuration Tailwind.
+**Température des niveaux :** 1 Innocence `#2EC4B6` · 2 Curiosité `#F4B942` · 3 Attraction `#FF7F6E` · 4 Sans filtre `#E84A7F` · 5 Zone rouge `#C81D3A`.
+Pas de dégradé violet, pas de gris froid : les ombres sont teintées d'encre.
 
-## 3. Composants à concevoir (Phase 2), puis à construire (Phase 3)
+### Typographie
+- **Gelasio** (serif éditoriale, OFL) : titres, texte des cartes, répliques de la mascotte en italique.
+- **DM Sans** (sans-serif, OFL) : interface. Chiffres **tabulaires** pour les scores, le chrono et le code de salle.
+- Polices **auto-hébergées** (`public/fonts/`, sous-ensemble latin + français, format WOFF), licences OFL incluses.
+- Échelle modulaire 1,2 (base 16 px) ; casse de phrase partout, pas de libellés en capitales.
 
-| Composant | Notes |
-|---|---|
-| Button (primaire, secondaire, fantôme, danger) | États : pressé, chargement, désactivé ; retour haptique sur mobile |
-| GameCard | Recto/verso, retournement animé, couleur du niveau, étiquette du format |
-| Timer | Anneau ou barre, accélération visuelle dans les 5 dernières secondes |
-| PlayerChip / Avatar | Pseudo, avatar, statut (prêt, connecté, déconnecté, absent), couronne pour l'hôte |
-| JokerIndicator | 2 jetons visibles par tous, animation lors de l'utilisation |
-| ScoreBoard | Classement animé (réordonnancement) |
-| BadgeToast / BadgeCard | Révélation par rareté (effets croissants) |
-| LevelTransition | Écran plein, montée en température |
-| ChatPanel | Tiroir sur mobile, colonne sur desktop ; pastille de nouveaux messages |
-| Modal / Sheet | Confirmation, paramètres |
-| MascotSpeech | Bulle de dialogue de la mascotte, texte animé |
+### Formes et profondeur
+- Rayons hiérarchisés : pastilles (999 px), champs (16 px), panneaux (22 px), cartes (30 px).
+- Boutons « pressables » : une tranche de 4 px qui s'écrase au toucher.
+- Carte : reflet en haut à gauche, liseré intérieur, tranche papier, ombre portée profonde.
+
+## 3. Composants (état au 2026-12-10)
+
+| Composant | Notes | État |
+|---|---|---|
+| Button (primaire, secondaire, fantôme, danger) | États : pressé, chargement, désactivé ; retour haptique sur mobile | ✅ `Button.tsx` |
+| GameCard | Recto/verso, retournement animé, couleur du niveau, étiquette du format | ✅ |
+| Timer | Anneau ou barre, accélération visuelle dans les 5 dernières secondes | ✅ `TimerRing` |
+| PlayerChip / Avatar | Pseudo, avatar, statut (prêt, connecté, déconnecté, absent), couronne pour l'hôte | ✅ |
+| JokerIndicator | 2 jetons visibles par tous, animation lors de l'utilisation | ✅ `JokerTokens` |
+| ScoreBoard | Classement animé (réordonnancement) | 🟡 classement statique (réordonnancement animé à faire) |
+| BadgeToast / BadgeCard | Révélation par rareté (effets croissants) | 🟡 liste de badges ; notification animée en Phase 5 |
+| LevelTransition | Écran plein, montée en température | ✅ intro de niveau |
+| ChatPanel | Tiroir sur mobile, colonne sur desktop ; pastille de nouveaux messages | ⬜ Phase 6 |
+| Modal / Sheet | Confirmation, paramètres | ✅ `Sheet` |
+| MascotSpeech | Bulle de dialogue de la mascotte, texte animé | ✅ `MascotSays` |
 
 ## 4. Mascotte « Innocence » — concept validé
 
@@ -62,7 +74,7 @@ Minimalisme fade · dégradés violets génériques · esthétique de publicité
 - Rire signature : « Héhéhé… ». Phrase : « Je ne suis pas là pour vous juger… juste pour découvrir vos secrets. »
 - Rendu visé : **3D stylisée premium**, matériaux détaillés, éclairage soigné — jamais plastique, jouet ou générique.
 
-### Poses et expressions à produire (liste de commande proposée)
+### Poses et expressions — réalisées en SVG (`src/components/mascot/Mascot.tsx`)
 
 | # | Pose | Usage |
 |---|---|---|
@@ -76,12 +88,12 @@ Minimalisme fade · dégradés violets génériques · esthétique de publicité
 | M8 | Endormie / impatiente | Chronomètre presque écoulé, joueur absent |
 | M9 | Présentation complète (pleine page) | Accueil, écran final |
 
-Formats livrables 💡 : PNG/WebP transparents en 2 tailles, plus des séquences courtes (WebM avec transparence, ou animations Lottie/Rive) pour M1, M3 et M5. La 3D temps réel est évitée en V1 (poids et batterie sur mobile).
+**Réalisation (D-A1) :** illustration vectorielle volumétrique codée à la main, 7 expressions (`malice`, `wink`, `laugh`, `victory`, `surprise`, `smug`, `sleepy`) couvrant M1 à M8 ; M9 = `malice` en grand format. Animations CSS : flottement, frémissement d'oreille, saut de victoire, médaillon lumineux, mains qui se frottent, doigt pointé. Elles se coupent avec la préférence « Animations » et `prefers-reduced-motion`. Un rendu 3D commandé plus tard pourra remplacer le SVG derrière le même composant.
 
 ## 5. Avatars
 
-- 💡 12 personnages originaux, dans le même univers et le même rendu que la mascotte, variés (silhouettes, couleurs, attitudes), sans stéréotypes.
-- Format : buste détouré + version miniature ronde.
+- ✅ 12 créatures originales (`src/components/avatars/`) : Pistache, Grenadine, Mochi, Brindille, Cassis, Nuage, Praline, Orage, Figue, Zeste, Biscotte, Abysse.
+- Générées par combinaison de traits (oreilles, yeux, bouche, accessoire) avec le même ombrage volumétrique que la mascotte ; buste dans un médaillon teinté. L'identifiant est la valeur stockée en base.
 
 ## 6. Animations et accessibilité
 

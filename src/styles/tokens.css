@@ -1,0 +1,139 @@
+/*
+ * Jetons du design system INNOCENCE — voir docs/DESIGN_SYSTEM.md
+ * Concept : une table de jeu, la nuit. Le fond est une encre profonde ;
+ * la lueur ambiante prend la couleur du niveau en cours (--level).
+ */
+
+@font-face {
+  font-family: 'Gelasio';
+  src: url('/fonts/Gelasio-Variable.woff') format('woff');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gelasio';
+  src: url('/fonts/Gelasio-Italic-Variable.woff') format('woff');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Variable.woff') format('woff');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Italic-Variable.woff') format('woff');
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* — Encres (fond, surfaces) — */
+  --ink-950: #081619;
+  --ink-900: #0b1d20;
+  --ink-800: #0f2629;
+  --ink-700: #163539;
+  --ink-600: #1f4448;
+  --ink-500: #2c575b;
+  --mist: #a9c2c0; /* texte secondaire sur encre (contraste AA) */
+  --mist-strong: #d3e3e1;
+
+  /* — Papier (cartes, médaillon) — */
+  --paper: #f7ebd3;
+  --paper-light: #fff8ea;
+  --paper-shade: #e8d6b4;
+  --paper-ink: #2a2118; /* texte sur papier */
+  --paper-ink-soft: #6b5a45;
+
+  /* — Marque — */
+  --turquoise: #2ec4b6;
+  --turquoise-light: #8bebdd;
+  --turquoise-deep: #0f7c78;
+  --gold: #d4a24c;
+  --gold-light: #ffe9a8;
+  --gold-deep: #8e6224;
+
+  /* — Niveaux : la température monte — */
+  --level-1: #2ec4b6; /* Innocence */
+  --level-2: #f4b942; /* Curiosité */
+  --level-3: #ff7f6e; /* Attraction */
+  --level-4: #e84a7f; /* Sans filtre */
+  --level-5: #c81d3a; /* Zone rouge */
+  --level: var(--level-1);
+
+  /* — Statuts — */
+  --ok: #5fd39a;
+  --warn: #f4b942;
+  --off: #7c9593;
+  --danger: #ff6b6b;
+
+  /* — Typographie — */
+  --font-display: 'Gelasio', 'Georgia', serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Échelle modulaire 1,2 (tierce mineure), base 16 px */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.44rem;
+  --fs-2xl: 1.728rem;
+  --fs-3xl: 2.074rem;
+  --fs-4xl: 2.488rem;
+  --fs-5xl: clamp(2.6rem, 9vw, 4.3rem);
+
+  /* — Espacements (base 4 px) — */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* — Rayons : hiérarchisés, pas un rayon unique partout — */
+  --r-pill: 999px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-card: 30px;
+
+  /* — Ombres : colorées par l'encre, en couches — */
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 6px rgb(3 14 16 / 0.35);
+  --shadow-2: 0 2px 4px rgb(3 14 16 / 0.3), 0 12px 28px rgb(3 14 16 / 0.45);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 -3px 0 rgb(120 90 40 / 0.18) inset,
+    0 6px 0 var(--paper-shade), 0 10px 0 rgb(3 14 16 / 0.25), 0 30px 60px rgb(3 14 16 / 0.55);
+
+  /* — Mouvement — */
+  --dur-micro: 160ms;
+  --dur-screen: 380ms;
+  --dur-reveal: 780ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* — Mise en page — */
+  --content-max: 460px;
+  --tap: 48px;
+}
+
+:root[data-motion='off'] {
+  --dur-micro: 0ms;
+  --dur-screen: 0ms;
+  --dur-reveal: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-screen: 120ms;
+    --dur-reveal: 160ms;
+  }
+}

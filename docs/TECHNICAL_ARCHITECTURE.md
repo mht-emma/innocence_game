@@ -1,6 +1,6 @@
 # Architecture technique — INNOCENCE
 
-> Statut : **proposition à valider** (décisions D-T1, D-T2, D-T3).
+> Statut : **validée** le 2026-12-09 (D-T1, D-T2 modifiée, D-T3) ; choix techniques D-T6 à D-T9 signalés dans DECISIONS.md.
 
 ## 1. Principes directeurs
 
@@ -17,10 +17,10 @@
 | Langage | **TypeScript** (strict) | Fiabilité, types partagés avec le schéma de la base |
 | Framework UI | **React 19** | Écosystème, animations, compétences disponibles |
 | Bundler | **Vite** | Application temps réel 100 % côté client, sans besoin de SEO ni de rendu serveur ; démarrage et builds rapides ; déploiement statique trivial sur Vercel |
-| Routing | **React Router** | Quelques routes : accueil, salle, partie, fin |
-| Styles | **Tailwind CSS** + variables CSS (jetons du design system) | Rapidité, cohérence, thème centralisé |
-| Animations | **Motion** (ex-Framer Motion) | Transitions de cartes, micro-interactions, prise en charge de `prefers-reduced-motion` |
-| Icônes | **Lucide** (ou Phosphor) | Exigence de la direction artistique |
+| Routing | **Mini-routeur maison** (D-T9) | Moins de 10 routes ; écran de salle unique à états |
+| Styles | **CSS natif** + variables CSS (jetons du design system) (D-T6) | Design sur mesure, aucune dépendance de build |
+| Animations | **CSS** (keyframes, transitions) (D-T7) ; Motion en option plus tard | Prise en charge de `prefers-reduced-motion` et de la préférence du jeu |
+| Icônes | **react-icons** : jeux Lucide et Phosphor (D-T8) | Exigence de la direction artistique |
 | État serveur | **TanStack Query** + abonnements Realtime | Cache, resynchronisation, reconnexion |
 | État local | Zustand (léger) | Préférences (sons, animations), état d'interface |
 | Validation | **Zod** | Validation des entrées et des messages reçus |
@@ -53,13 +53,20 @@ Next.js resterait viable, mais Vite est **plus simple pour le même résultat**.
 └───────────────────────┘
 ```
 
-## 4. Identité sans compte (D-T2)
+## 4. Identité : invité ou compte (D-T2, choix du joueur)
 
-- Au premier lancement, le client appelle `supabase.auth.signInAnonymously()`.
-- Le joueur obtient un `auth.uid()` stable, conservé dans le stockage local du navigateur.
-- Ce `uid` relie le navigateur à sa ligne `players` et permet la **reconnexion** (fermeture d'onglet, perte de réseau).
-- Aucun email, aucun mot de passe, aucun profil persistant. Les utilisateurs anonymes inactifs sont purgés périodiquement.
-- Limite connue : changer de navigateur ou vider son stockage = nouvelle identité. Le joueur peut alors rejoindre une **nouvelle** partie, mais pas reprendre sa place. 💡 Évolution possible : un « code de reprise » affiché au joueur.
+Au premier lancement, l'écran de profil propose deux options :
+
+| Option | Mécanisme Supabase | Ce qui est stocké | Intérêt |
+|---|---|---|---|
+| **Jouer en invité** | `auth.signInAnonymously()` | Rien de personnel : un identifiant technique dans le navigateur | Immédiat, sans email |
+| **Utiliser un compte** | `auth.signInWithOtp({ email })` (lien magique) | L'email (identité de connexion) et, côté client, le dernier pseudo et le dernier avatar | Reprendre sa place depuis un autre appareil ; retrouver son profil |
+
+- Dans les deux cas, le joueur reçoit un `auth.uid()` qui sert à **toutes** les règles d'accès. Le reste de l'architecture ne fait aucune différence entre invité et compte.
+- **Conversion** : un invité peut ajouter un email à tout moment (`auth.updateUser({ email })`). Son `uid` est conservé, donc sa place dans la partie aussi.
+- **Aucun historique** de parties, aucun score et aucune réponse ne sont rattachés au compte. Le compte ne sert qu'à l'identité.
+- Limite des invités : changer de navigateur ou vider son stockage crée une nouvelle identité. Le joueur peut rejoindre une nouvelle partie, mais pas reprendre sa place. C'est précisément ce que règle l'option compte.
+- Configuration requise : activer « Anonymous Sign-ins » **et** le fournisseur Email (lien magique) dans Supabase ; protéger les inscriptions anonymes avec la limitation de débit intégrée (et un CAPTCHA si des abus apparaissent).
 
 ## 5. Responsabilités
 

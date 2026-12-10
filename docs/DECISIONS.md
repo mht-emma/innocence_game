@@ -1,17 +1,18 @@
 # Registre des décisions — INNOCENCE
 
 Ce registre trace toutes les décisions : validées, ouvertes, et contradictions relevées.
-**Toute décision ouverte doit être tranchée par le Product Owner avant le développement de la fonctionnalité concernée.**
 
-Statuts : 🟢 Validée · 🟡 Ouverte · 🔴 Bloquante pour la prochaine phase · 💡 Recommandation du Lead Developer
+Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Developer (signalée, révisable)
+
+> **Arbitrage du 9 décembre 2026 (Product Owner) :** validation des recommandations sur D-P1, D-G1, D-G2, D-G5, D-G7, D-C1 et D-T1. D-T2 est **modifiée** : chaque joueur choisit de jouer anonymement ou avec un compte. D-A1 : Claude crée les assets ou propose une alternative réaliste. Pour toutes les autres décisions ouvertes, délégation au Lead Developer (« fais ce qui te semble bon ») : ses recommandations sont donc adoptées.
 
 ---
 
-## 1. Décisions validées (issues du document de mission)
+## 1. Décisions validées issues du document de mission
 
 | ID | Décision |
 |---|---|
-| V-01 | 2 à 4 joueurs, pas de compte, pseudo + avatar |
+| V-01 | 2 à 4 joueurs, pas de compte **obligatoire**, pseudo + avatar |
 | V-02 | Salle privée avec code et lien ; hôte qui démarre, expulse, ferme et règle les paramètres |
 | V-03 | Transfert d'hôte au joueur connecté présent depuis le plus longtemps |
 | V-04 | Délai de grâce de 2 min à la déconnexion ; score, jokers et état conservés |
@@ -26,76 +27,72 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔴 Bloquante pour la prochaine phas
 | V-13 | Rejouer avec remise à zéro complète |
 | V-14 | Les réponses ne sont jamais enregistrées ; données temporaires uniquement |
 | V-15 | Direction artistique « Playful Premium + Editorial Moderne » |
-| V-16 | Concept de la mascotte Innocence (apparence, personnalité, animations) |
-| V-17 | Icônes Lucide ou Phosphor ; avatars en personnages illustrés ou 3D, pas d'emoji |
+| V-16 | Concept de la mascotte Innocence |
+| V-17 | Icônes Lucide ou Phosphor ; avatars illustrés, pas d'emoji |
 | V-18 | Outils : GitHub (`innocence_game`), Supabase, Vercel |
 
----
-
-## 2. Décisions ouvertes
+## 2. Décisions arbitrées le 9 décembre 2026
 
 ### 2.1 Produit
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| **D-P1** | 🔴 | **Restriction d'âge et consentement.** Les niveaux 4–5 abordent l'intimité. | Écran d'entrée « J'ai 18 ans ou plus » obligatoire pour chaque joueur. Avant les niveaux 4 et 5, l'hôte peut **arrêter la partie au niveau 3** (option « s'arrêter à Attraction » dans les paramètres). |
-| D-P6 | 🟡 | En présentiel, un appareil par joueur, ou un mode « appareil partagé » ? | Un appareil par joueur dans les deux cas (V1). Mode partagé envisageable plus tard. |
-| D-P7 | 🟡 | Peut-on rejoindre une partie en cours ? | Non. Seuls les joueurs déjà inscrits peuvent revenir. |
-| D-P8 | 🟡 | Liste des paramètres de partie modifiables par l'hôte | Durée du chronomètre (15/30/45/60/90 s ou désactivé), niveau maximal (3, 4 ou 5), cartes surprises activées oui/non. |
-| D-P9 | 🟡 | Langue : français uniquement ? | Français en V1, avec les textes centralisés pour permettre une traduction ultérieure. |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-P1 | 🟢 | Confirmation « J'ai 18 ans ou plus » obligatoire pour chaque joueur. L'hôte peut fixer le **niveau maximal** (3, 4 ou 5). Le droit de refus est rappelé avant les niveaux 4 et 5. |
+| D-P6 | 🟢 | Un appareil par joueur, en présentiel comme à distance (V1). |
+| D-P7 | 🟢 | Pas d'entrée en cours de partie ; seuls les joueurs inscrits peuvent revenir. |
+| D-P8 | 🟢 | Paramètres de l'hôte : chronomètre (15/30/45/60/90 s ou désactivé), niveau maximal (3/4/5), cartes surprises oui/non. |
+| D-P9 | 🟢 | Français en V1 ; textes centralisés pour une traduction future. |
 
 ### 2.2 Règles du jeu
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| **D-G1** | 🔴 | **Contradiction joker / refus** : les deux valent 0 point sans pénalité, donc le joker ne sert à rien. | Joker = passer **n'importe quelle** carte et la **renvoyer** à un autre joueur ; refus = gratuit, uniquement pour les cartes personnelles ou intimes. Voir GAME_RULES §8. |
-| **D-G2** | 🔴 | Qui juge qu'un défi est réussi ? | Le joueur déclare, les autres confirment (majorité) ; accordé par défaut sans réponse. |
-| D-G3 | 🟡 | Points d'une question collective | +2 à chaque joueur qui valide. |
-| D-G4 | 🟡 | Points d'une question avec nomination | +2 au joueur désigné uniquement. |
-| **D-G5** | 🔴 | Une surprise remplace-t-elle une question ou un défi ? | Une question. |
-| D-G6 | 🟡 | Catalogue des cartes surprises | Voir la proposition dans GAME_RULES §9. |
-| **D-G7** | 🔴 | Circularité « Roi/Reine du jeu » (bonus de +8 basé sur le score qu'il modifie) | Badge honorifique attribué après le classement, sans bonus. |
-| D-G8 | 🟡 | Fin de niveau avec un joueur absent | Seuls les joueurs connectés valident. |
-| D-G9 | 🟡 | Hôte déconnecté : transfert immédiat ou après 2 min ? | Transfert immédiat s'il **quitte** volontairement ; après 2 min s'il est **déconnecté**. |
-| D-G10 | 🟡 | Format du mini-défi de départage | Carte de départage + vote des autres joueurs. |
-| D-G11 | 🟡 | Durée du chronomètre pour les défis | 2 × la durée de base. |
-| D-G12 | 🟡 | Un joueur expulsé peut-il revenir ? | Non, pas dans la même salle. |
-| D-G13 | 🟡 | Nomination à 2 joueurs | Conservée (nomination forcée). |
-| D-G14 | 🟡 | Critères mesurables, rareté et moment d'attribution de chaque badge | Voir le tableau de GAME_RULES §12. |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-G1 | 🟢 | **Joker** : passe **n'importe quelle** carte et la **renvoie** à un autre joueur, qui peut gagner les points. **Refus** : gratuit, illimité, réservé aux cartes marquées personnelles ou intimes, sans renvoi. |
+| D-G2 | 🟢 | Défi : le joueur déclare « Défi relevé », les autres confirment à la majorité ; sans réponse dans le délai de confirmation, le défi est accordé. |
+| D-G3 | 🟢 | Question collective : +2 à chaque joueur qui valide. |
+| D-G4 | 🟢 | Question avec nomination : +2 au joueur désigné uniquement. |
+| D-G5 | 🟢 | Une carte surprise remplace une **question**. |
+| D-G6 | 🟢 | Catalogue de cartes surprises de GAME_RULES §9 adopté (ajustable avec la banque de cartes). |
+| D-G7 | 🟢 | « Roi/Reine du jeu » : badge **honorifique**, sans bonus, attribué après le classement. |
+| D-G8 | 🟢 | Fin de niveau : seuls les joueurs connectés valident. |
+| D-G9 | 🟢 | Hôte : transfert immédiat s'il quitte, après 2 min s'il est déconnecté. |
+| D-G10 | 🟢 | Départage : carte de départage, puis vote des autres joueurs ; sinon rang partagé. |
+| D-G11 | 🟢 | Chronomètre des défis = 2 × la durée de base. |
+| D-G12 | 🟢 | Un joueur expulsé ne peut pas revenir dans la même salle. |
+| D-G13 | 🟢 | Nomination forcée à 2 joueurs, conservée. |
+| D-G14 | 🟢 | Critères de badges de GAME_RULES §12 adoptés (ajustables après les tests). |
 
 ### 2.3 Contenu
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| **D-C1** | 🔴 | **Banque de cartes** : qui rédige, et quel volume ? Pour « Rejouer » sans répétition, il faut plusieurs parties de stock. | Minimum **3 parties sans répétition** : par niveau, ~21 questions, ~9 défis et ~6 surprises, soit environ **180 cartes**. Claude peut rédiger une première version, à relire et valider par le Product Owner. |
-| D-C2 | 🟡 | Ligne éditoriale et limites (ce qui est interdit, même en Zone Rouge) | Charte : jamais humiliant, jamais d'atteinte à un tiers absent, pas de contenu sexuel explicite, toujours refusable. À écrire en Phase 1 bis. |
-| D-C3 | 🟡 | Format de stockage des cartes | Fichiers JSON versionnés dans le dépôt, importés en base par migration (relecture facile via GitHub). |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-C1 | 🟢 | Claude rédige la banque v1 (~180 cartes, 3 parties sans répétition) ; le PO relit et valide. |
+| D-C2 | 🟢 | Charte : jamais humiliant, jamais d'atteinte à un tiers absent, pas de contenu sexuel explicite, toute carte personnelle ou intime refusable. |
+| D-C3 | 🟢 | Cartes en JSON versionnés dans `supabase/seed/cards/`, importées par script. |
 
 ### 2.4 Technique
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| **D-T1** | 🔴 | Framework frontend | **Vite + React + TypeScript** (SPA). Next.js n'apporte rien d'utile ici : pas de SEO, logique serveur dans Supabase. Voir TECHNICAL_ARCHITECTURE §2. |
-| **D-T2** | 🔴 | Identité technique sans compte | **Supabase Anonymous Sign-ins** : chaque navigateur reçoit un identifiant stable, invisible pour le joueur, qui sécurise toutes les règles d'accès. |
-| D-T3 | 🟡 | Application des migrations | Migrations SQL versionnées dans `supabase/migrations/`, appliquées via la CLI Supabase ou l'intégration GitHub de Supabase. |
-| D-T4 | 🟡 | Fournisseur de GIF | À évaluer en Phase 6 (GIPHY ou autre) : conditions d'utilisation, filtre de contenu, clé d'API côté serveur. |
-| D-T5 | 🟡 | Nom de domaine | Domaine Vercel par défaut en V1, domaine personnalisé ensuite. |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-T1 | 🟢 | **Vite + React + TypeScript** (SPA). |
+| D-T2 | 🟢 **modifiée par le PO** | **Le joueur choisit** : (a) **jouer en invité** (session anonyme Supabase, aucune donnée personnelle) ou (b) **utiliser un compte** (lien magique par email, via Supabase Auth). Le compte permet de retrouver son pseudo et son avatar sur un autre appareil, et de reprendre sa place depuis un autre appareil. Un invité peut convertir sa session en compte sans perdre sa place (liaison d'identité Supabase). **Aucun historique de parties, aucune réponse** n'est attaché au compte : le principe de confidentialité est inchangé. |
+| D-T3 | 🟢 | Migrations SQL dans `supabase/migrations/`, appliquées par la CLI Supabase. |
+| D-T4 | 🟡 | Fournisseur de GIF : à évaluer en Phase 6. |
+| D-T5 | 🟢 | Domaine Vercel par défaut en V1. |
+| D-T6 | 🔵 | **CSS natif + variables CSS** au lieu de Tailwind. Le design system est sur mesure et très expressif : des feuilles de style par composant, branchées sur des jetons, restent plus lisibles qu'une longue liste de classes utilitaires, sans dépendance de build. |
+| D-T7 | 🔵 | **Animations CSS** (keyframes, transitions) au lieu de Motion en Phase 3. Motion pourra être ajouté pour les animations complexes (réordonnancement du classement) si le besoin apparaît. |
+| D-T8 | 🔵 | Icônes via **react-icons**, qui contient les jeux **Lucide** (`react-icons/lu`) et **Phosphor** (`react-icons/pi`) : les deux bibliothèques autorisées dans un seul paquet. |
+| D-T9 | 🔵 | **Mini-routeur maison** (≈ 60 lignes) au lieu de React Router : moins de 10 routes, un seul écran à états pour la salle. Remplaçable sans impact si le besoin grandit. |
 
 ### 2.5 Confidentialité
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| D-S1 | 🟡 | Durées de conservation | Salle fermée : purge immédiate. Salle inactive : purge après **2 h**. Partie terminée sans rejouer : purge après **1 h**. Images du chat supprimées avec la salle. |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-S1 | 🟢 | Salle fermée : purge immédiate. Salle inactive : purge après 2 h. Partie terminée sans rejouer : purge après 1 h. Images du chat supprimées avec la salle. Compte (option b) : email et identité uniquement, supprimables à la demande. |
 
 ### 2.6 Direction artistique
-
-| ID | Statut | Question | 💡 Recommandation |
-|---|---|---|---|
-| **D-A1** | 🔴 | **Production des assets 3D** (mascotte, avatars) : illustrateur ou artiste 3D, modèle 3D maison (Blender), ou génération d'images assistée puis retouche ? | Commande à un illustrateur ou artiste 3D pour la mascotte (identité centrale). Pour les avatars, même artiste ou même pipeline, pour la cohérence. Prévoir des rendus PNG/WebP transparents par pose plutôt que de la 3D temps réel, plus léger sur mobile. |
-| D-A2 | 🟡 | Palette globale | Proposition en Phase 2, ancrée sur le turquoise et le crème de la mascotte. |
-| D-A3 | 🟡 | Typographies | Proposition en Phase 2 : une serif éditoriale pour les titres, une sans-serif lisible pour le texte. |
-| D-A4 | 🟡 | Nombre et style des avatars | 12 personnages originaux, variés, dans le même univers que la mascotte. |
-| D-A5 | 🟡 | Sons et voix de la mascotte (« Héhéhé… ») | Effets sonores courts ; voix enregistrée ou synthétique à décider. |
+| ID | Statut | Décision retenue |
+|---|---|---|
+| D-A1 | 🟢 | **Alternative réaliste retenue** : Claude ne peut pas produire de rendus 3D (pas de moteur 3D ni de génération d'images dans son environnement). La mascotte et les avatars sont donc créés en **illustration vectorielle « volumétrique »** (SVG codé à la main : dégradés de volume, lumière de contour, ombres portées, textures de fourrure). Avantages : poids minime, net à toutes les tailles, expressions et animations pilotées par le code. La mascotte vectorielle peut servir plus tard de **planche de référence** pour une commande 3D, sans changement de code (même composant, même liste d'expressions). |
+| D-A2 | 🟢 | Palette : voir DESIGN_SYSTEM §2. |
+| D-A3 | 🟢 | Typographies : **Gelasio** (titres, serif éditoriale) + **DM Sans** (interface), auto-hébergées, licence OFL. |
+| D-A4 | 🟢 | 12 avatars : créatures originales du même univers que la mascotte (pas d'humains, ce qui évite les stéréotypes et donne une identité de marque cohérente). |
+| D-A5 | 🟡 | Sons : à produire en Phase 6. |
 
 ---
 
@@ -103,4 +100,8 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔴 Bloquante pour la prochaine phas
 
 | Date | ID | Décision prise | Par |
 |---|---|---|---|
-| — | — | *(à compléter au fil des validations)* | — |
+| 2026-12-09 | D-P1, D-G1, D-G2, D-G5, D-G7, D-C1, D-T1 | Recommandations validées | Product Owner |
+| 2026-12-09 | D-T2 | Modifiée : choix invité / compte | Product Owner |
+| 2026-12-09 | D-A1 | Assets créés par Claude, alternative vectorielle | Product Owner → Lead Developer |
+| 2026-12-09 | Toutes les autres décisions 🟡 | Délégation au Lead Developer | Product Owner |
+| 2026-12-09 | D-T6 à D-T9 | Choix techniques signalés | Lead Developer |

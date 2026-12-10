@@ -1,6 +1,8 @@
 # Règles du jeu — INNOCENCE
 
-> Légende : ✅ règle validée par le Product Owner · 💡 proposition du Lead Developer, **à valider** · ⚠ décision ouverte (voir [`DECISIONS.md`](DECISIONS.md))
+> **Mise à jour du 2026-12-09 :** toutes les propositions 💡 et décisions ⚠ de ce document ont été **validées** (arbitrage du PO, voir [`DECISIONS.md`](DECISIONS.md) §2). Les marqueurs restent en place pour tracer l'origine de chaque règle.
+>
+> Légende : ✅ règle du document de mission · 💡 règle proposée par le Lead Developer, désormais validée · ⚠ point arbitré (identifiant de décision)
 
 ## 1. Joueurs
 
@@ -23,8 +25,7 @@
 - ✅ **10 tours par niveau**, 50 au total.
 - ✅ Composition de base d'un niveau : **7 questions et 3 défis**.
 - ✅ **1 à 2 cartes surprises** par niveau, tirées au hasard, qui **remplacent** des tours. Le total reste 10.
-- ⚠ **D-G5** : une carte surprise remplace-t-elle une question ou un défi ?
-  💡 Proposition : elle remplace une **question** (un niveau aurait donc 5 à 6 questions, 3 défis et 1 à 2 surprises), pour préserver les défis, qui sont les moments forts.
+- ✅ **D-G5** : une carte surprise remplace une **question** (un niveau aurait donc 5 à 6 questions, 3 défis et 1 à 2 surprises), pour préserver les défis, qui sont les moments forts.
 - 💡 Les cartes surprises n'apparaissent jamais au tour 1 d'un niveau, ni deux fois de suite.
 
 ## 3. Déroulement d'un tour
@@ -51,7 +52,7 @@
 ## 5. Défis
 
 - ✅ Défi réussi : **+3**.
-- ⚠ **D-G2** : qui juge qu'un défi est réussi ? Le mandat précise que « les autres joueurs peuvent également effectuer les actions de validation prévues par le jeu ».
+- ✅ **D-G2** (arbitré) : qui juge qu'un défi est réussi ? Le mandat précise que « les autres joueurs peuvent également effectuer les actions de validation prévues par le jeu ».
   💡 Proposition : le joueur déclare « Défi relevé », puis les autres joueurs **confirment** (majorité simple des joueurs connectés hors joueur concerné ; à 2 joueurs, l'autre joueur confirme). Sans réponse avant la fin du chronomètre de confirmation, le défi est **accordé par défaut** (bienveillance).
 
 ## 6. Désignation équilibrée
@@ -78,12 +79,10 @@
 - ✅ Un joker utilisé : **0 point** pour ce tour.
 - ✅ Jokers épuisés : le joueur **conserve le droit de refuser** une question ou un défi personnel ou intime, sans gain, sans perte, sans pénalité. Un refus n'est jamais un échec.
 
-> ⚠ **D-G1 — Contradiction à arbitrer.** Tel qu'écrit, un joker (0 point) et un refus (0 point, sans pénalité) ont **exactement le même effet**. Le joker n'apporte donc rien de plus qu'un refus. Trois pistes :
-> - **A.** Le joker sert à passer **n'importe quelle** carte (défi non intime compris), alors que le refus ne vaut que pour les cartes personnelles ou intimes. Les cartes portent alors une étiquette « personnelle/intime ».
-> - **B.** Le joker a un avantage : il **renvoie la carte** à un autre joueur (choisi ou tiré au hasard), qui peut gagner les points.
-> - **C.** Le joker **ne fait pas baisser** les statistiques de badges (« Audacieux »…), alors que le refus n'est pas récompensé. Le refus reste toutefois sans pénalité directe.
->
-> 💡 Recommandation : **A + B**. Le joker passe n'importe quelle carte et la renvoie à un autre joueur ; le refus est gratuit, toujours disponible, mais limité aux cartes personnelles ou intimes et sans renvoi.
+> ✅ **D-G1 — arbitré le 2026-12-09.**
+> - **Joker** : utilisable sur **n'importe quelle** carte (question, défi, surprise ciblée). La carte est **renvoyée** à un autre joueur connecté (tiré au hasard selon l'équilibrage), qui peut la relever et gagner les points. Le joueur qui utilise le joker obtient 0 point. Un joker n'est jamais consommé par une expiration du temps.
+> - **Refus** : gratuit et illimité, réservé aux cartes marquées **personnelles ou intimes** (`is_personal`). 0 point, aucune pénalité, aucun renvoi, aucun impact sur les badges « négatifs ».
+> - Une carte renvoyée par joker peut à son tour être refusée (si personnelle) ou passée par joker. Un **seul renvoi** par carte : au second joker, la carte est simplement passée.
 
 ## 9. Cartes surprises
 
@@ -139,9 +138,9 @@
 | Stratège | Épique | Fin de partie | Les 2 jokers utilisés et pourtant dans le top 2 du score de base |
 | Sans faute | Épique | Fin de partie | Aucun temps écoulé sur toute la partie (refus et jokers **ignorés**) |
 | Clown officiel | Rare | Fin de partie | Vote des joueurs à l'écran final : « Qui vous a le plus fait rire ? » |
-| Roi / Reine du jeu | Légendaire | Fin de partie | Meilleur score — voir D-G7 |
+| Roi / Reine du jeu | Honorifique (sans bonus) | Après le classement | Meilleur score final — voir D-G7 |
 
-> ⚠ **D-G7 — Circularité.** Si les bonus de badges comptent dans le score final, le badge « Roi/Reine du jeu » (+8) ne peut pas dépendre du score final, sinon il l'influence lui-même. 💡 Proposition : « Roi/Reine » est attribué **après** le calcul final, **sans bonus** (badge honorifique). Les autres badges de fin de partie sont calculés et leur bonus ajouté **avant** le classement.
+> ✅ **D-G7 — arbitré.** Si les bonus de badges comptent dans le score final, le badge « Roi/Reine du jeu » (+8) ne peut pas dépendre du score final, sinon il l'influence lui-même. Décision : « Roi/Reine » est attribué **après** le calcul final, **sans bonus** (badge honorifique). Les autres badges de fin de partie sont calculés et leur bonus ajouté **avant** le classement.
 
 ## 13. Égalité finale
 

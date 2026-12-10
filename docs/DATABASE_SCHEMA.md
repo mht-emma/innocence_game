@@ -1,6 +1,6 @@
 # Schéma de base de données — INNOCENCE
 
-> Statut : **proposition à valider** avant la Phase 4. Aucune migration n'a été appliquée.
+> Statut : **base validée** (arbitrages du 2026-12-09) ; affinée en Phase 4. Aucune migration n'a été appliquée.
 > Base : PostgreSQL (Supabase). Schéma applicatif : `public`. Fonctions internes : schéma `private` (non exposé par l'API).
 
 ## 1. Règle d'or
@@ -41,7 +41,8 @@ create type chat_kind         as enum ('text','image','gif','system');
 |---|---|---|
 | id | uuid PK | |
 | room_id | uuid → rooms (on delete cascade) | |
-| user_id | uuid → auth.users | Identité anonyme ; unique avec room_id |
+| user_id | uuid → auth.users | Identité invité **ou** compte (D-T2) ; unique avec room_id |
+| age_confirmed_at | timestamptz | Confirmation 18+ (D-P1), exigée par `join_room` / `create_room` |
 | nickname | text | 2–20 caractères, nettoyé |
 | avatar_id | text | Identifiant d'un avatar du catalogue |
 | seat | smallint | Ordre d'arrivée (sert au transfert d'hôte) |
@@ -81,6 +82,7 @@ create type chat_kind         as enum ('text','image','gif','system');
 | card_text | text null | **Révélé** (copié) seulement quand le tour devient actif |
 | designated_player_id | uuid null | |
 | nominee_player_id | uuid null | |
+| passed_from_player_id | uuid null | Joueur ayant passé la carte par joker (un seul renvoi, D-G1) |
 | status | turn_status null | null = pas encore joué |
 | started_at, ends_at, resolved_at | timestamptz | `ends_at` = vérité du chronomètre |
 
@@ -127,8 +129,8 @@ Stockés dans `players.stats jsonb` (ex. `{"chat_count": 12, "fast_validations":
 
 | Fonction | Appelant | Effet |
 |---|---|---|
-| `create_room(nickname, avatar_id)` | tout utilisateur anonyme | Crée la salle et le joueur hôte ; renvoie le code |
-| `join_room(code, nickname, avatar_id)` | tout utilisateur anonyme | Vérifie statut et capacité ; reprend la place si le `user_id` existe déjà |
+| `create_room(nickname, avatar_id, age_confirmed)` | tout utilisateur authentifié (invité ou compte) | Crée la salle et le joueur hôte ; renvoie le code |
+| `join_room(code, nickname, avatar_id, age_confirmed)` | tout utilisateur authentifié (invité ou compte) | Vérifie statut et capacité ; reprend la place si le `user_id` existe déjà |
 | `set_ready(room_id, ready)` | joueur | |
 | `update_settings(room_id, settings)` | hôte, statut `lobby` | Valide les bornes |
 | `kick_player(room_id, player_id)` | hôte | |
@@ -136,7 +138,7 @@ Stockés dans `players.stats jsonb` (ex. `{"chat_count": 12, "fast_validations":
 | `close_room(room_id)` | hôte | Passe en `closed` puis purge |
 | `start_game(room_id)` | hôte, tous prêts, ≥ 2 joueurs | Tire les 50 tours, initialise |
 | `heartbeat(room_id)` | joueur | Met à jour `last_seen_at`, rétablit `connected` |
-| `submit_action(turn_id, action)` | joueur concerné | `validate` / `joker` / `refuse` |
+| `submit_action(turn_id, action)` | joueur concerné | `validate` / `joker` (renvoi à un autre joueur, D-G1) / `refuse` (cartes `is_personal` uniquement) |
 | `vote_challenge(turn_id, approved)` | autres joueurs | |
 | `resolve_timeout(turn_id)` | n'importe quel joueur de la salle | Sans effet si l'échéance n'est pas atteinte |
 | `validate_level(room_id)` | joueur | Débloque le niveau suivant quand tous les joueurs connectés ont validé |

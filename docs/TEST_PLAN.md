@@ -63,3 +63,8 @@
 | Date | Phase | Tests | Résultat |
 |---|---|---|---|
 | 2026-12-09 | 0–1 | Revue de cohérence de la documentation (croisement règles / schéma / sécurité) | ✅ Aucune incohérence interne ; contradictions du mandat listées dans DECISIONS.md |
+| 2026-12-10 | 2–3 | Compilation de l'application (esbuild, équivalent au build Vite) | ✅ Aucune erreur, aucun import manquant (JS 260 Ko min., CSS 30 Ko) |
+| 2026-12-10 | 2–3 | Parcours automatisé Playwright, mobile 390×844 : accueil → profil (erreurs de validation, choix invité/compte, avatar, 18+) → lobby (arrivée des joueurs simulés, prêt, paramètres) → intro → tours → fin de niveau → écran final → rejouer | ✅ Aucune erreur console |
+| 2026-12-10 | 3 | Partie complète de démo jouée par l'automate (5 niveaux, joker avec renvoi, refus d'une carte personnelle, validations de fin de niveau) | ✅ Partie terminée ; rang partagé correct (1, 2, 2, 4) ; 2 défauts trouvés et corrigés (bulle du tour précédent persistante, 4e joueur absent de l'écran final) |
+| 2026-12-10 | 3 | Petit écran 320×640 + `prefers-reduced-motion` ; ordinateur 1440×900 | ✅ Aucun débordement horizontal ; libellés trop longs raccourcis |
+| 2026-12-10 | 3 | Vérification de type TypeScript (`tsc`) et build Vite réel | ⚠ **Non exécutés** : pas d'accès au registre npm dans l'environnement de l'agent (`@types/react` et `vite` absents). À exécuter au premier `npm install` / déploiement Vercel |

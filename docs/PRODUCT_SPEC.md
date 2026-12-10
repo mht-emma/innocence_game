@@ -1,7 +1,7 @@
 # Cahier des charges fonctionnel — INNOCENCE
 
 > Statut : **formalisation des décisions validées** par le Product Owner (document de mission).
-> Les points non tranchés sont marqués `⚠ D-xx` et renvoient à [`DECISIONS.md`](DECISIONS.md).
+> Les points marqués `⚠ D-xx` ont tous été arbitrés le 2026-12-09 (voir [`DECISIONS.md`](DECISIONS.md) §2).
 
 ## 1. Vision
 
@@ -20,7 +20,7 @@ Une expérience sociale **amusante, spontanée, parfois provocante, jamais malve
 
 ### 3.1 Identité sans compte
 - **F-01** Aucun compte obligatoire. Chaque joueur choisit un **pseudo** et un **avatar** (personnage illustré ou 3D, jamais un emoji).
-- **F-02** Le joueur est reconnu par son navigateur pour pouvoir se reconnecter (session anonyme technique, invisible pour lui).
+- **F-02** Le joueur **choisit** : jouer en **invité** (session anonyme, reconnue par son navigateur) ou utiliser un **compte facultatif** (lien magique par email), qui permet de retrouver son profil et de reprendre sa place depuis un autre appareil. Un invité peut passer en compte sans perdre sa place. (D-T2)
 
 ### 3.2 Salles
 - **F-03** Un joueur crée une salle privée et en devient l'**hôte**.
@@ -84,7 +84,7 @@ Règles complètes dans [`GAME_RULES.md`](GAME_RULES.md). En résumé :
 
 ## 6. Hors périmètre (V1)
 
-- Comptes utilisateurs, profils persistants, historique des parties.
+- Historique des parties, statistiques persistantes (le compte facultatif ne sert qu'à l'identité).
 - Messages privés.
 - Parties publiques ou matchmaking.
 - Plus de 4 joueurs.

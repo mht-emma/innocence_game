@@ -1,0 +1,95 @@
+.mascot {
+  display: block;
+  overflow: visible;
+}
+
+.mascot--animated .mascot__float {
+  animation: mascot-float 4.2s ease-in-out infinite;
+  transform-origin: 130px 250px;
+}
+
+.mascot--animated .mascot__shadow {
+  animation: mascot-shadow 4.2s ease-in-out infinite;
+  transform-origin: 130px 266px;
+}
+
+.mascot--animated .mascot__ear--left {
+  animation: mascot-ear 7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 90% 90%;
+}
+
+.mascot--animated.mascot--victory .mascot__float {
+  animation: mascot-jump 1.1s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.mascot--animated .mascot__glow {
+  animation: mascot-glow 1.4s ease-in-out infinite;
+}
+
+.mascot--animated .mascot__rub {
+  animation: mascot-rub 0.35s ease-in-out infinite alternate;
+}
+
+.mascot--animated .mascot__point {
+  animation: mascot-point 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+
+.mascot--animated .mascot__zzz {
+  animation: mascot-zzz 2.4s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.35; }
+  50% { transform: scaleX(0.88); opacity: 0.25; }
+}
+
+@keyframes mascot-ear {
+  0%, 86%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-7deg); }
+  94% { transform: rotate(3deg); }
+}
+
+@keyframes mascot-jump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.04, 0.95); }
+  45% { transform: translateY(-22px) scale(0.97, 1.03); }
+  75% { transform: translateY(0) scale(1.03, 0.97); }
+}
+
+@keyframes mascot-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes mascot-rub {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(2px); }
+}
+
+@keyframes mascot-point {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+@keyframes mascot-zzz {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+
+:root[data-motion='off'] .mascot * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot * {
+    animation: none !important;
+  }
+}
