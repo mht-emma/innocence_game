@@ -25,7 +25,7 @@ export interface ServerSettings {
   surprises: boolean;
 }
 
-export type Outcome = 'pending' | 'claimed' | 'success' | 'rejected' | 'joker' | 'refusal' | 'timeout';
+export type Outcome = 'pending' | 'claimed' | 'success' | 'rejected' | 'joker' | 'refusal' | 'timeout' | 'voted' | 'joined';
 
 export interface TurnResult {
   player_id: string;
@@ -46,6 +46,7 @@ export interface GameTurn {
   text: string | null;
   designated: string | null;
   passed_from: string | null;
+  partner: string | null;
   status: 'pending' | 'active' | 'confirming' | 'resolved';
   started_at: string;
   ends_at: string | null;
@@ -55,13 +56,33 @@ export interface GameTurn {
   your_vote: boolean | null;
 }
 
+export interface BadgeAward {
+  player_id: string;
+  code: string;
+  rarity: 'common' | 'rare' | 'epic' | 'legendary' | 'honorary';
+  bonus: number;
+}
+
+export interface FinalState {
+  vote_open: boolean;
+  vote_ends_at: string | null;
+  your_clown_vote: string | null;
+  clown_votes: number;
+  results_ready: boolean;
+  badges: BadgeAward[];
+  totals: Array<{ player_id: string; base: number; bonus: number; total: number }>;
+  tiebreak: { text: string; tied: string[]; ends_at: string; winner: string | null; votes: number; your_vote: string | null } | null;
+}
+
 export interface GameState {
+  your_double: boolean;
+  final: FinalState | null;
   level: number;
   level_size: number;
   max_level: number;
   level_validated: string[];
   turn: GameTurn | null;
-  last: { id: string; card_id: string; results: TurnResult[] | null } | null;
+  last: { id: string; card_id: string; effect: string | null; results: TurnResult[] | null } | null;
 }
 
 export interface Snapshot {
@@ -111,6 +132,11 @@ const MESSAGES: Record<string, string> = {
   NOT_LEVEL_END: 'Le niveau n’est pas encore terminé.',
   TURN_NOT_FOUND: 'Ce tour n’existe plus.',
   INVALID_ACTION: 'Action inconnue.',
+  MUST_VOTE: 'Sur cette carte, on vote pour un joueur.',
+  MUST_CHOOSE: 'Choisis d’abord à qui poser ta question.',
+  INVALID_TARGET: 'Choix impossible : sélectionne un autre joueur.',
+  VOTE_CLOSED: 'Le vote est terminé.',
+  GAME_NOT_FINISHED: 'La partie n’est pas encore terminée.',
 };
 
 export class GameError extends Error {
@@ -190,7 +216,10 @@ export const api = {
   leave: (roomId: string) => rpc<void>('leave_room', { p_room_id: roomId }),
   close: (roomId: string) => rpc<void>('close_room', { p_room_id: roomId }),
   startGame: (roomId: string, seen: string[]) => rpc<void>('start_game', { p_room_id: roomId, p_seen: seen }),
-  act: (turnId: string, action: 'validate' | 'joker' | 'refuse') => rpc<void>('submit_action', { p_turn_id: turnId, p_action: action }),
+  act: (turnId: string, action: 'validate' | 'joker' | 'refuse' | 'vote' | 'choose', target?: string) =>
+    rpc<void>('submit_action', { p_turn_id: turnId, p_action: action, p_target: target ?? null }),
+  finalVote: (roomId: string, kind: 'clown' | 'tiebreak', target: string) => rpc<void>('final_vote', { p_room_id: roomId, p_kind: kind, p_target: target }),
+  replay: (roomId: string) => rpc<void>('replay_room', { p_room_id: roomId }),
   vote: (turnId: string, approved: boolean) => rpc<void>('vote_challenge', { p_turn_id: turnId, p_approved: approved }),
   resolveTimeout: (roomId: string) => rpc<boolean>('resolve_timeout', { p_room_id: roomId }),
   validateLevel: (roomId: string) => rpc<void>('validate_level', { p_room_id: roomId }),

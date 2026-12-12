@@ -6,7 +6,7 @@ import type { Level } from '../../lib/levels';
 
 /* ——— Carte de jeu ——— */
 export type CardKind = 'question' | 'challenge' | 'surprise';
-const KIND_LABEL: Record<CardKind, string> = { question: 'Question', challenge: 'Défi', surprise: 'Carte surprise' };
+const KIND_LABEL: Record<CardKind, string> = { question: 'Question', challenge: 'Défi', surprise: 'Surprise' };
 
 export function GameCard({
   level,
@@ -17,6 +17,7 @@ export function GameCard({
   personal,
   footer,
   revealKey,
+  levelLabel,
 }: {
   level: Level;
   kind: CardKind;
@@ -27,18 +28,20 @@ export function GameCard({
   footer?: ReactNode;
   /** Change à chaque nouvelle carte pour rejouer l'animation de révélation. */
   revealKey?: string | number;
+  /** Remplace le nom du niveau en bas de carte (ex. « Départage »). */
+  levelLabel?: string;
 }) {
   return (
     <article key={revealKey} className={`game-card game-card--${kind}`} style={{ ['--card-level' as string]: level.color }}>
       <header className="game-card__head">
         <span className="game-card__kind">{KIND_LABEL[kind]}</span>
         {format && <span className="game-card__format">{format}</span>}
-        <span className="game-card__points tabular">+{points}</span>
+        {points > 0 && <span className="game-card__points tabular">+{points}</span>}
       </header>
       <p className="game-card__text">{text}</p>
       {personal && <p className="game-card__personal">Carte personnelle : tu peux la refuser librement.</p>}
       {footer && <div className="game-card__foot">{footer}</div>}
-      <span className="game-card__level">{level.name}</span>
+      <span className="game-card__level">{levelLabel ?? level.name}</span>
     </article>
   );
 }

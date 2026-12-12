@@ -19,6 +19,17 @@ create or replace function tests.go() returns void language sql as $$
 -- Agit au nom d'un joueur (même chemin que l'application : uniquement via les RPC)
 create or replace function tests.act(p_player uuid, p_action text) returns void language plpgsql as $$
 begin perform tests.as_uid(tests.uid_of(p_player)); perform public.submit_action((tests.turn()).id, p_action); end $$;
+-- Joue automatiquement pour un joueur en attente (gère les surprises « vote » et « échange » de la 5b)
+create or replace function tests.auto(p_player uuid) returns void language plpgsql as $$
+declare t public.turns := tests.turn(); nxt uuid;
+begin
+  select id into nxt from public.players where room_id = tests.room() and status = 'connected' and id <> p_player order by seat limit 1;
+  perform tests.as_uid(tests.uid_of(p_player));
+  if t.effect ->> 'type' = 'vote' then perform public.submit_action(t.id, 'vote', nxt);
+  elsif t.effect ->> 'type' = 'swap' and t.partner_player_id is null then perform public.submit_action(t.id, 'choose', nxt);
+  else perform public.submit_action(t.id, 'validate');
+  end if;
+end $$;
 create or replace function tests.pending() returns uuid[] language sql as $$
   select coalesce(array_agg(player_id), '{}') from public.turn_results where turn_id = (tests.turn()).id and outcome = 'pending' $$;
 
@@ -228,7 +239,7 @@ begin
       continue;
     end if;
     foreach p in array tests.pending() loop
-      perform tests.act(p, 'validate');
+      perform tests.auto(p);
     end loop;
   end loop;
   if guard > 200 then raise exception 'ÉCHEC : la partie ne se termine pas'; end if;
@@ -261,7 +272,7 @@ begin
       perform public.resolve_timeout(tests.room());
       continue;
     end if;
-    foreach p in array tests.pending() loop perform tests.act(p, 'validate'); end loop;
+    foreach p in array tests.pending() loop perform tests.auto(p); end loop;
   end loop;
 end $$;
 select tests.ok((select status::text from public.rooms where id = tests.room()) = 'level_transition', 'fin du niveau 1 : transition');

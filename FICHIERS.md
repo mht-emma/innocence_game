@@ -23,7 +23,7 @@ innocence_game/
 │   └── build-sql.mjs             Génère la migration des cartes et supabase/INSTALL.sql
 ├── supabase/
 │   ├── INSTALL.sql               ⭐ Installation complète de la base (à coller dans Supabase), généré
-│   ├── migrations/               Migrations SQL : 1 salles/joueurs/sécurité, 2 maintenance, 3 cartes (générée), 4 moteur de jeu
+│   ├── migrations/               Migrations SQL : 1 salles/joueurs/sécurité, 2 maintenance, 3 cartes (générée), 4 moteur de jeu, 5 surprises/badges/fin
 │   ├── seed/cards/               Banque de cartes (source de vérité) : level-1…5.json, tiebreak.json
 │   └── tests/                    Tests SQL locaux : imitation de Supabase, suite de tests, concurrence, run.sh
 ├── public/
@@ -45,6 +45,7 @@ innocence_game/
 │   │   ├── router.tsx            Mini-routeur (navigate, useLocation, matchPath, Link)
 │   │   ├── storage.ts            Préférences, profil local, cartes déjà vues (localStorage protégé)
 │   │   ├── levels.ts             Les 5 niveaux : nom, couleur, réplique d'intro
+│   │   ├── badges.ts             Noms et descriptions des badges (critères calculés par le serveur)
 │   │   ├── deck.ts               Banque de cartes + tirage d'une partie (règles §2)
 │   │   ├── install.ts            Installation PWA (invite Android, consigne iPhone)
 │   │   ├── sound.ts              Sons synthétisés (Web Audio) + vibrations

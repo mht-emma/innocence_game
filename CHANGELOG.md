@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté — 2026-12-12 · Phase 5b : règles complètes
+- **Cartes surprises** : vote de la mascotte (chacun désigne un joueur), échange de rôle (choix du partenaire, les deux gagnent), double ou rien (×2 sur la prochaine réussite, indicateur visible), tous ensemble (points seulement si tout le monde joue le jeu).
+- **Réponse écrite éphémère** : saisie facultative, affichée en direct sous la carte chez tous, effacée au tour suivant, jamais enregistrée.
+- **Fin de partie** : vote du Clown officiel, badges calculés par le serveur avec bonus et révélation animée, total points + bonus, départage arbitré par les autres joueurs (sinon rang partagé), couronne du Roi ou de la Reine.
+- **Rejouer ensemble** : retour en salle d'attente avec les mêmes joueurs, nouvelles cartes.
+- Tests : 2e suite SQL (5b), parcours complet à 3 navigateurs avec chaque effet, départage et rejouer.
+
+### Corrigé — 2026-12-12
+- Échange de rôle : la règle « choisis d'abord un partenaire » était contournable (comparaison avec une valeur vide).
+- Cartes surprises : libellé raccourci ; carte de départage sans « +0 ».
+
+
 ### Ajouté — 2026-12-10 (nuit) · Phase 5a : partie en ligne jouable
 - **Moteur de jeu serveur** (migration 4) : tirage des cartes par le serveur (règles de composition, cartes déjà vues évitées), désignation équilibrée, chrono calculé par le serveur, valider / joker avec renvoi / refus, vote de confirmation des défis, points, fins de niveau à valider ensemble, fin de partie.
 - **Partie en ligne** : intro de niveau, carte face cachée puis révélée en même temps sur tous les téléphones, signal « à toi » (son et vibration), votes, bulles de résultats, fin de niveau, podium et scores.

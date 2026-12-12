@@ -14,12 +14,12 @@
 | 2 | Identité visuelle et design system | ✅ v1 validée par le PO (« le projet fonctionne bien ») ; sons en Phase 6 | 1 |
 | 3 | Fondations frontend | ✅ Validées par le PO (2026-12-10) ; déployées sur Vercel ; PWA ajoutée | 2 |
 | 4 | Backend et infrastructure multijoueur | ✅ Installée et **validée par le PO** le 2026-12-10 (test réel) | 1 |
-| 5 | Moteur de jeu | 🔄 **5a livrée** (partie jouable de bout en bout), à installer et tester ; 5b à faire | 4 |
+| 5 | Moteur de jeu | 🔄 **5a et 5b livrées** ; test réel par le PO à faire | 4 |
 | 6 | Chat et fonctionnalités complémentaires | ⬜ | 4, D-T4 |
 | 7 | Tests complets | ⬜ | 5, 6 |
 | 8 | Déploiement et finalisation | ⬜ | 7 |
 
-**Prochaine action :** le PO recolle `supabase/INSTALL.sql` dans Supabase (Phase 5a), pousse le code, puis joue une vraie partie à 2–4 téléphones. Ensuite : **Phase 5b**.
+**Prochaine action :** le PO pousse le code, recolle `supabase/INSTALL.sql` (5 migrations), puis joue une vraie partie complète à 2–4 téléphones. Ensuite : **Phase 6** (chat, affichage ordinateur, voix de la mascotte).
 
 ---
 
@@ -114,16 +114,18 @@
 | 5.8 | Fins de niveau (joueurs connectés uniquement) | ✅ | |
 | 5.10 | Fin de partie (podium, scores, rang partagé) | ✅ | Départage en 5b |
 | 5.12 | Interface de la partie en ligne | ✅ | `src/features/game/LiveGame.tsx` |
-| 5.14 | Installation (recoller `INSTALL.sql`) + test réel à 2–4 téléphones | ⬜ | Product Owner |
+| 5.14 | Installation 5a + test réel | ⬜ | Product Owner (retour attendu) |
 
-### 5b — À faire
-| # | Tâche | Statut |
-|---|---|---|
-| 5.7b | Effets des cartes surprises : vote, échange de rôle, double ou rien, tous ensemble | ⬜ |
-| 5.9 | Badges (critères GAME_RULES §12) et bonus | ⬜ |
-| 5.10b | Mini-défi de départage | ⬜ |
-| 5.11 | Rejouer avec les mêmes joueurs | ⬜ |
-| 5.13 | Réponse écrite éphémère (D-P10) | ⬜ |
+### 5b — Règles complètes (livrée le 2026-12-12, à installer)
+| # | Tâche | Statut | Notes |
+|---|---|---|---|
+| 5.7b | Effets des surprises : vote, échange de rôle, double ou rien, tous ensemble | ✅ | Migration 5 ; testés en SQL et à 3 navigateurs |
+| 5.9 | Badges (10 critères + Clown) et bonus | ✅ | « Bavard » en Phase 6 (chat) |
+| 5.9b | Vote du Clown officiel avant le verdict | ✅ | |
+| 5.10b | Départage arbitré ; rang partagé sans arbitre | ✅ | |
+| 5.11 | Rejouer avec les mêmes joueurs, sans répétition de cartes | ✅ | |
+| 5.13 | Réponse écrite éphémère (D-P10) | ✅ local / ⬜ réel | Diffusion temps réel, jamais enregistrée ; à confirmer sur Supabase |
+| 5.15 | Installation (recoller `INSTALL.sql`) + partie réelle à 2–4 téléphones | ⬜ | Product Owner |
 
 ## Phase 6 — Chat et compléments
 | # | Tâche | Statut | Dépend de |

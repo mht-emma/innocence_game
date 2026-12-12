@@ -14,6 +14,16 @@ import { api, type Snapshot } from '../supabase/api';
  */
 export type LiveEnd = { kind: 'closed' | 'kicked' | 'gone'; message: string } | null;
 
+/**
+ * Réponse écrite éphémère (D-P10, option B) : diffusée aux joueurs de la salle par le canal
+ * temps réel, jamais écrite en base, oubliée au changement de tour.
+ */
+export interface LiveAnswer {
+  turnId: string;
+  playerId: string;
+  text: string;
+}
+
 const HEARTBEAT_MS = 15_000;
 
 export function useLiveRoom(roomId: string | null, playerId: string | null) {
@@ -23,6 +33,14 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
   const [ended, setEnded] = useState<LiveEnd>(null);
   // Décalage entre l'horloge du serveur et celle du téléphone (chrono identique pour tous)
   const [clockOffset, setClockOffset] = useState(0);
+  const [answers, setAnswers] = useState<LiveAnswer[]>([]);
+  const channelRef = useRef<RealtimeChannel | null>(null);
+  const addAnswer = useCallback((a: LiveAnswer) => {
+    const text = String(a.text ?? '').slice(0, 280);
+    if (!a.turnId || !a.playerId) return;
+    // Une réponse par joueur et par tour (la dernière remplace la précédente) ; on ne garde que le tour courant
+    setAnswers((prev) => [...prev.filter((x) => x.turnId === a.turnId && x.playerId !== a.playerId), ...(text.trim() ? [{ ...a, text }] : [])]);
+  }, []);
   const version = useRef(0);
   const loading = useRef<Promise<void> | null>(null);
   const again = useRef(false);
@@ -71,6 +89,11 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
       channel = supabase!
         .channel(`room:${roomId}`, { config: { private: true, presence: { key: playerId } } })
         .on('broadcast', { event: '*' }, (msg: { event: string; payload?: Record<string, unknown> }) => {
+          if (msg.event === 'answer') {
+            const p = msg.payload ?? {};
+            addAnswer({ turnId: String(p.turn_id ?? ''), playerId: String(p.player_id ?? ''), text: String(p.text ?? '') });
+            return;
+          }
           if (msg.event === 'room_closed') {
             setEnded({ kind: 'closed', message: msg.payload?.reason === 'closed_by_host' ? 'L’hôte a fermé la salle.' : 'La salle a été fermée.' });
             return;
@@ -84,16 +107,17 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
         })
         .on('presence', { event: 'sync' }, () => {
           setOnline(new Set(Object.keys(channel?.presenceState() ?? {})));
-        })
-        .subscribe(async (status: string) => {
-          if (status === 'SUBSCRIBED') {
-            setConnected(true);
-            await channel?.track({ since: Date.now() });
-            void load();
-          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-            setConnected(false);
-          }
         });
+      channelRef.current = channel;
+      channel.subscribe(async (status: string) => {
+        if (status === 'SUBSCRIBED') {
+          setConnected(true);
+          await channel?.track({ since: Date.now() });
+          void load();
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          setConnected(false);
+        }
+      });
     })();
 
     // Signal de vie : maintient « connecté » côté serveur et déclenche le contrôle des absents
@@ -127,9 +151,20 @@ export function useLiveRoom(roomId: string | null, playerId: string | null) {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('online', onOnline);
+      channelRef.current = null;
       if (channel) void supabase!.removeChannel(channel);
     };
-  }, [roomId, playerId, load]);
+  }, [roomId, playerId, load, addAnswer]);
 
-  return { snapshot, online, connected, ended, clockOffset, reload: load };
+  const sendAnswer = useCallback(
+    (turnId: string, text: string) => {
+      if (!playerId) return;
+      const clean = text.slice(0, 280);
+      addAnswer({ turnId, playerId, text: clean });
+      void channelRef.current?.send({ type: 'broadcast', event: 'answer', payload: { turn_id: turnId, player_id: playerId, text: clean } });
+    },
+    [playerId, addAnswer],
+  );
+
+  return { snapshot, online, connected, ended, clockOffset, reload: load, answers, sendAnswer };
 }

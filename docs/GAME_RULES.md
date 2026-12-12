@@ -106,6 +106,17 @@ Valider le tour reste une action séparée : écrire une réponse ne valide pas 
 | **Joker cadeau** | Le joueur désigné récupère un joker (dans la limite de 2) | +2 |
 | **Vérité éclair** | Question en 10 secondes chrono | +3 |
 
+### Effets implémentés (Phase 5b, 2026-12-12)
+
+| Carte | Fonctionnement | Points |
+|---|---|---|
+| **Vote de la mascotte** | Tous les joueurs votent pour un autre joueur (pas pour soi). Le ou les plus désignés gagnent | +3 au(x) plus désigné(s) |
+| **Échange de rôle** | Le joueur désigné choisit à qui poser sa question. Le partenaire répond (les deux gagnent) ou passe librement, sans pénalité | +2 aux deux si le partenaire répond |
+| **Double ou rien… sans rien** | Accepter rapporte tout de suite les points de la carte, et la **prochaine carte réussie** par ce joueur rapporte le double. Un refus, un joker ou un temps écoulé ne consomment pas le bonus | +2, puis ×2 une fois |
+| **Tous ensemble** | Chacun « joue le jeu ». Les points ne tombent que si **tous** les participants l'ont fait (un joker, un refus ou un temps écoulé annulent pour tout le monde) | +2 chacun, ou 0 pour tous |
+| **Vérité éclair** | Chrono de 10 secondes | +3 |
+| **Joker cadeau** | Réussir rend un joker (2 au maximum) | +2 |
+
 ## 10. Fin de niveau
 
 - ✅ **Tous les joueurs** doivent valider la fin d'un niveau pour débloquer le suivant.
@@ -150,10 +161,17 @@ Valider le tour reste une action séparée : écrire une réponse ne valide pas 
 
 > ✅ **D-G7 — arbitré.** Si les bonus de badges comptent dans le score final, le badge « Roi/Reine du jeu » (+8) ne peut pas dépendre du score final, sinon il l'influence lui-même. Décision : « Roi/Reine » est attribué **après** le calcul final, **sans bonus** (badge honorifique). Les autres badges de fin de partie sont calculés et leur bonus ajouté **avant** le classement.
 
+### Fin de partie (Phase 5b)
+1. **Vote du Clown officiel** (25 s) : chacun désigne qui l'a le plus fait rire (pas soi-même). Le ou les plus désignés reçoivent le badge (Rare, +3).
+2. **Badges** calculés par le serveur, puis total = points de jeu + bonus.
+3. **Égalité en tête** : départage (voir §13).
+4. **Roi ou reine du jeu** : meilleur total, badge honorifique sans bonus.
+« Bavard » dépend du chat : il sera attribué à partir de la Phase 6.
+
 ## 13. Égalité finale
 
 - ✅ Mini-défi de départage ; si l'égalité persiste, classement partagé.
-- ⚠ **D-G10** : format du mini-défi. 💡 Une carte « départage » spéciale (défi rapide), puis un **vote** des joueurs non concernés ; à 2 joueurs ex æquo sans tiers, classement partagé directement.
+- ✅ **D-G10, implémenté** : une carte de départage tirée au hasard (6 mini-défis), 45 secondes ; les joueurs **non concernés** votent pour un des ex æquo. Un vainqueur unique remporte la couronne ; sinon (égalité des votes, aucun vote, ou personne pour arbitrer) le rang est partagé.
 
 ## 14. Rejouer
 

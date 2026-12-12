@@ -957,3 +957,154 @@
   text-align: center;
   gap: var(--s-4);
 }
+
+/* ————————————————————— 5b : choix de joueur, réponses écrites, badges ————————————————————— */
+.picker__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  color: var(--paper);
+  text-align: center;
+}
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: var(--s-2);
+}
+.picker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-2);
+  border: 1.5px solid var(--ink-600);
+  border-radius: var(--r-lg);
+  background: var(--ink-800);
+  color: var(--paper);
+  font-weight: 650;
+  transition: transform var(--dur-micro) var(--ease-spring), border-color var(--dur-micro), background var(--dur-micro);
+}
+.picker__item:active {
+  transform: scale(0.96);
+}
+.picker__item.is-on {
+  border-color: var(--level);
+  background: color-mix(in srgb, var(--level) 18%, var(--ink-800));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--level) 35%, transparent);
+}
+.picker__item:disabled {
+  opacity: 0.5;
+}
+.picker__name {
+  font-size: var(--fs-sm);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.answer-open {
+  align-self: center;
+  border: 1.5px dashed var(--ink-500);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--paper);
+  padding: var(--s-2) var(--s-4);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.answer-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2);
+  align-items: center;
+}
+.answer-box__input {
+  min-height: 48px;
+  font-size: var(--fs-md);
+}
+.answer-box__send {
+  background: var(--level);
+  color: var(--level-on, var(--ink-900));
+}
+.answer-box__send:disabled {
+  opacity: 0.4;
+}
+.answer-box__note {
+  grid-column: 1 / -1;
+  font-size: var(--fs-xs);
+  color: var(--mist);
+}
+.answers {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.answers__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md) var(--r-md) var(--r-md) 4px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-1);
+  animation: flash-in var(--dur-screen) var(--ease-spring);
+  overflow-wrap: anywhere;
+}
+.answers__item strong {
+  color: var(--paper-ink);
+  margin-right: 4px;
+}
+.double-badge {
+  display: inline-block;
+  margin-left: var(--s-2);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--paper-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.final-vote {
+  gap: var(--s-5);
+}
+.final-vote__status {
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+.tiebreak .game-card {
+  min-height: 220px;
+}
+.badge--rare .badge__medal {
+  background: radial-gradient(circle at 35% 30%, #fff, var(--level-2) 60%, #8a5a07);
+}
+.badge--honorary .badge__medal,
+.badge--legendary .badge__medal {
+  background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 50%, transparent);
+}
+.badge--reveal {
+  animation: badge-in 620ms var(--ease-spring) both;
+}
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+.podium__avatar {
+  position: relative;
+  display: inline-flex;
+}
+.podium__crown {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  color: var(--gold);
+  font-size: 26px;
+  filter: drop-shadow(0 2px 4px rgb(3 14 16 / 0.6));
+}

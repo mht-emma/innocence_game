@@ -99,7 +99,7 @@ function LiveRoomScreen({ code }: { code: string }) {
 function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
   useBackGuard();
   useLevelGlow(1);
-  const { snapshot, online, connected, ended, clockOffset, reload } = useLiveRoom(roomId, playerId);
+  const { snapshot, online, connected, ended, clockOffset, reload, answers, sendAnswer } = useLiveRoom(roomId, playerId);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Paramètres en cours d'envoi : cumulés pour que deux réglages rapides ne s'écrasent pas
@@ -149,6 +149,8 @@ function LiveRoom({ roomId, playerId }: { roomId: string; playerId: string }) {
         roomId={roomId}
         clockOffset={clockOffset}
         reload={reload}
+        answers={answers}
+        sendAnswer={sendAnswer}
         // En pleine partie, quitter ne libère pas la place : le joueur passe « déconnecté » puis « absent »
         onQuit={() => navigate('/')}
         onCloseRoom={() => act(async () => {

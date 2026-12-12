@@ -63,6 +63,7 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | D-G13 | 🟢 | Nomination forcée à 2 joueurs, conservée. |
 | D-G15 | 🟢 (2026-12-10, Phase 5a) | **Défi collectif** : relevé tous ensemble, **sans vote** de confirmation ; chacun valide sa participation (+3). Le vote ne concerne que les défis individuels. |
 | D-G16 | 🔵 (2026-12-10) | **Rythme** : 4,5 s d'intro avant la 1re carte d'un niveau, 1,5 s entre deux cartes ; vote de confirmation d'un défi : 12 s ; dépouillement anticipé dès que la majorité est acquise. Quitter en pleine partie ne libère pas la place : le joueur passe « déconnecté » puis « absent », ses tours sont clos sans pénalité. |
+| D-G17 | 🔵 (2026-12-12, Phase 5b) | **Précisions des effets surprises** (GAME_RULES §9) : le partenaire d'un échange de rôle peut toujours passer (la question est libre) ; « double ou rien » rapporte ses points tout de suite et double la prochaine réussite ; « tous ensemble » n'attribue rien si un seul participant se défile. **Vote du Clown** avant le verdict (25 s) pour que son bonus compte dans le classement. **Bavard** reporté en Phase 6 (dépend du chat). À valider par le PO. |
 | D-G14 | 🟢 | Critères de badges de GAME_RULES §12 adoptés (ajustables après les tests). |
 
 ### 2.3 Contenu
@@ -118,4 +119,5 @@ Statuts : 🟢 Validée · 🟡 Ouverte · 🔵 Décision technique du Lead Deve
 | 2026-12-10 | Phase 4 | Option B : installation manuelle de Supabase par le PO | Product Owner |
 | 2026-12-10 | Phase 4 | **Validée** par le PO après test réel à plusieurs appareils (présence, déconnexion, transfert d'hôte) | Product Owner |
 | 2026-12-10 | Phase 5 | Découpage 5a (partie jouable) / 5b (surprises, réponse écrite, badges, départage, rejouer) | Product Owner |
+| 2026-12-12 | Phase 5b | Lancée (« go ») ; précisions D-G17 à valider | Product Owner → Lead Developer |
 | 2026-12-10 | D-P12, D-C4, D-A5 | Navigation, banque 360 + mémoire des cartes vues, sons avancés | Product Owner → Lead Developer |

@@ -14,8 +14,8 @@ Une mascotte malicieuse, maître du jeu, guide les joueurs à travers 5 niveaux 
 | Phases livrées | 0–1 (audit, documentation, arbitrages) · 2 (design system, mascotte, avatars) · 3 (frontend en mode démo, PWA, navigation, sons) · banque de 366 cartes |
 | À valider par le PO | Banque de cartes (`docs/CARTES.md`) |
 | Phase 4 | ✅ Multijoueur réel (salle d'attente), validé en conditions réelles |
-| Phase 5a | Partie en ligne jouable : **recoller `supabase/INSTALL.sql`** ([guide](docs/INSTALL_SUPABASE.md)) |
-| Prochaine phase | 5b : surprises, réponse écrite, badges, départage, rejouer |
+| Phase 5 | Partie en ligne complète (5a + 5b) : **recoller `supabase/INSTALL.sql`** ([guide](docs/INSTALL_SUPABASE.md)) |
+| Prochaine phase | 6 : chat, affichage ordinateur, voix de la mascotte |
 | Dépôt GitHub `innocence_game` | Créé, vide avant ce premier commit |
 | Supabase « Jeu de l'innocence » | Créé, vide (aucune migration, aucune table) |
 | Vercel | Créé, aucun déploiement |
